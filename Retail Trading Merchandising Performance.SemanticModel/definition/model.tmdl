@@ -1,0 +1,34 @@
+/// Retail Trading & Merchandising Performance. This Power BI report gives trading, merchandising and store operations teams one view of sales, gross margin and basket value across stores and Shopify online. SQL Server EPOS/ERP and Shopify data load through a Fabric Lakehouse medallion into a star schema, which supports target, prior-year and range analysis. Audience: Trading Director, Merchandising and Buying teams, Regional and Store Operations Managers.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FactSales","FactSalesTarget","DimDate","DimStore","DimProduct","DimCustomer","DimChannel","_Measures","SyntheticDataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table FactSales
+ref table FactSalesTarget
+ref table DimDate
+ref table DimStore
+ref table DimProduct
+ref table DimCustomer
+ref table DimChannel
+ref table _Measures
+
+ref role 'Region - London'
+ref role 'Region - South East'
+ref role 'Region - Midlands'
+ref role 'Region - North West'
+ref role 'Region - Scotland'
+ref role 'Region - Online'
+
+ref cultureInfo en-US
+

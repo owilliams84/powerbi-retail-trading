@@ -1,0 +1,1719 @@
+{
+  "$schema": "https://blueprint-bi.vercel.app/schema/blueprint-v1.json",
+  "specVersion": "1.0",
+  "currency": "GBP",
+  "generatedBy": "Blueprint BI",
+  "title": "Retail Trading & Merchandising Performance",
+  "summary": "This Power BI report gives trading, merchandising and store operations teams one view of sales, gross margin and basket value across stores and Shopify online. SQL Server EPOS/ERP and Shopify data load through a Fabric Lakehouse medallion into a star schema, which supports target, prior-year and range analysis.",
+  "audience": "Trading Director, Merchandising and Buying teams, Regional and Store Operations Managers",
+  "scope": {
+    "purpose": "Are we hitting monthly sales, gross margin and basket targets, and which departments, categories, SKUs, stores and channels are driving the gap?",
+    "defaultPeriod": "Latest complete calendar month, with 13-month trends; data refreshed daily by 06:00",
+    "columnMapping": [
+      {
+        "source": "OrderID",
+        "destinations": [
+          "FactSales[OrderID]"
+        ],
+        "note": "Kept as a degenerate key and distinct-counted for Orders. Shopify order names are prefixed 'WEB-' so they never collide with EPOS transaction IDs."
+      },
+      {
+        "source": "OrderDate",
+        "destinations": [
+          "FactSales[DateKey]",
+          "DimDate[Date]"
+        ],
+        "note": "The local UK date is converted to a yyyymmdd integer key. The time portion is dropped."
+      },
+      {
+        "source": "StoreCode",
+        "destinations": [
+          "FactSales[StoreKey]",
+          "DimStore[StoreCode]"
+        ],
+        "note": "Looked up to the SCD2 store row valid on the order date. Shopify orders map to virtual store code 'WEB'."
+      },
+      {
+        "source": "SKU",
+        "destinations": [
+          "FactSales[ProductKey]",
+          "DimProduct[SKU]"
+        ],
+        "note": "Shopify variant SKUs are matched to the ERP SKU master. Unmatched SKUs go to the -1 Unknown product row."
+      },
+      {
+        "source": "Quantity",
+        "destinations": [
+          "FactSales[Quantity]"
+        ],
+        "note": "Returns are negative quantities on their own lines."
+      },
+      {
+        "source": "UnitPrice",
+        "destinations": [
+          "FactSales[UnitPrice]"
+        ],
+        "note": "Assumed to be the VAT-exclusive selling price in GBP. Also used to derive FactSales[GrossSalesAmount]."
+      },
+      {
+        "source": "Discount",
+        "destinations": [
+          "FactSales[DiscountAmount]"
+        ],
+        "note": "Assumed to be the line-level discount amount in £, not a percentage. NetSalesAmount = Quantity × UnitPrice − DiscountAmount."
+      },
+      {
+        "source": "CustomerID",
+        "destinations": [
+          "FactSales[CustomerKey]",
+          "DimCustomer[CustomerID]"
+        ],
+        "note": "Anonymous till sales map to the -1 Guest customer row."
+      },
+      {
+        "source": "Channel",
+        "destinations": [
+          "FactSales[ChannelKey]",
+          "DimChannel[ChannelName]"
+        ],
+        "note": "Source values are standardised to Store, Online and Click & Collect."
+      }
+    ],
+    "businessRules": [
+      {
+        "name": "Net Sales",
+        "rule": "Net Sales = Quantity × UnitPrice − DiscountAmount. It excludes VAT and includes returns as negative lines.",
+        "calculatedIn": "Silver layer, FactSales[NetSalesAmount], every load"
+      },
+      {
+        "name": "Cost of Sales",
+        "rule": "Cost = Quantity × the ERP standard unit cost effective on the order date.",
+        "calculatedIn": "Silver layer, FactSales[CostAmount], every load"
+      },
+      {
+        "name": "Order (basket)",
+        "rule": "A basket is one distinct OrderID with Net Sales above zero. Return-only transactions do not count as baskets.",
+        "calculatedIn": "Measure [Orders]"
+      },
+      {
+        "name": "Like-for-like store",
+        "rule": "A store is LFL if it has traded a full 12 months before the period start and was not closed or refitted for more than 2 weeks.",
+        "calculatedIn": "Gold layer, DimStore[IsLFL], monthly"
+      }
+    ]
+  },
+  "architecture": {
+    "sources": [
+      {
+        "name": "EPOS & ERP",
+        "system": "SQL Server",
+        "category": "database",
+        "refresh": "Daily 01:00",
+        "description": "Store till transactions, the SKU master, standard costs and the store hierarchy."
+      },
+      {
+        "name": "Shopify Online Store",
+        "system": "Shopify Admin API",
+        "category": "saas",
+        "refresh": "Daily 01:30",
+        "description": "Online and click-and-collect orders, line items, discounts and customers."
+      },
+      {
+        "name": "Trading Plan Targets",
+        "system": "SQL Server (Finance planning schema)",
+        "category": "database",
+        "refresh": "Daily 01:00",
+        "description": "Monthly sales targets by store, signed off by Finance."
+      }
+    ],
+    "ingestion": {
+      "tool": "Microsoft Fabric Data Factory pipelines",
+      "pattern": "Incremental load using a watermark on the modified timestamp, plus a 7-day reload window for late Shopify edits",
+      "description": "A copy activity lands SQL Server data through the on-premises gateway; the Shopify REST connector paginates orders into Bronze."
+    },
+    "layers": [
+      {
+        "name": "Bronze",
+        "technology": "Fabric Lakehouse Delta tables",
+        "description": "Raw source copies, append-only, with load metadata."
+      },
+      {
+        "name": "Silver",
+        "technology": "Fabric Lakehouse with PySpark notebooks",
+        "description": "Cleans, deduplicates and conforms channels, SKUs and stores, and derives sales and cost amounts."
+      },
+      {
+        "name": "Gold",
+        "technology": "Fabric Lakehouse star schema (Delta)",
+        "description": "Conformed facts and SCD dimensions with surrogate keys, ready for the semantic model."
+      }
+    ],
+    "semanticLayer": {
+      "tool": "Power BI semantic model in Microsoft Fabric",
+      "storageMode": "Direct Lake",
+      "description": "Reads the Gold Delta tables directly, so no import refresh is needed after the pipeline completes.",
+      "caveats": [
+        "Views or RLS defined in the SQL endpoint force DirectQuery fallback, so RLS is defined in the semantic model only.",
+        "Calculated columns are not supported, so all derived columns are built in Gold.",
+        "Run V-Order optimisation and OPTIMIZE after each load to avoid slow cold-cache queries."
+      ]
+    },
+    "consumers": [
+      "Trading and Merchandising leadership - Power BI App",
+      "Regional and Store Managers - Power BI App on mobile",
+      "Analysts - Analyze in Excel against the semantic model"
+    ],
+    "governance": [
+      "Row-level security on DimStore[Region], mapped from the Entra ID group to region table maintained by HR.",
+      "Data quality checks in Silver: unmatched SKU/store rate below 0.5%, no null OrderDate, Shopify vs EPOS daily totals reconciled.",
+      "Failed or late pipelines raise Data Activator alerts to the BI support Teams channel.",
+      "Microsoft Purview sensitivity labels; customer IDs are pseudonymised and no PII is in the model.",
+      "Lineage tracked through the Fabric lineage view; measure definitions documented in the model."
+    ],
+    "readyBy": "Ready by 06:00 daily; failures alert the BI Support Teams channel and the on-call data engineer.",
+    "history": "3 complete years plus the current year to date, covering 13-month trends and the prior-year comparison.",
+    "lifecycle": {
+      "environments": "Dev, Test and Prod Fabric workspaces",
+      "deployment": "Fabric deployment pipelines with deployment rules for Lakehouse connections",
+      "sourceControl": "Semantic model and reports stored as PBIP/TMDL in Azure DevOps Git, with pull request review"
+    }
+  },
+  "dataModel": {
+    "schemaType": "Star schema (galaxy with two facts)",
+    "tables": [
+      {
+        "name": "FactSales",
+        "kind": "fact",
+        "grain": "One row per order line (OrderID + SKU)",
+        "source": "SQL Server EPOS and Shopify",
+        "columns": [
+          {
+            "name": "OrderID",
+            "type": "NVARCHAR(30)",
+            "role": "degenerate",
+            "description": "Order or till transaction number.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "DateKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Order date key.",
+            "references": "DimDate[DateKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "StoreKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Store as at the order date.",
+            "references": "DimStore[StoreKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "ProductKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Product SKU.",
+            "references": "DimProduct[ProductKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "CustomerKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Customer, or -1 for a guest.",
+            "references": "DimCustomer[CustomerKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "ChannelKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Sales channel.",
+            "references": "DimChannel[ChannelKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "Quantity",
+            "type": "INT",
+            "role": "additive",
+            "description": "Units sold, negative for returns.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "UnitPrice",
+            "type": "DECIMAL(18,2)",
+            "role": "non_additive",
+            "description": "Selling price per unit excluding VAT, in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "DiscountAmount",
+            "type": "DECIMAL(18,2)",
+            "role": "additive",
+            "description": "Line discount in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "GrossSalesAmount",
+            "type": "DECIMAL(18,2)",
+            "role": "additive",
+            "description": "Quantity × UnitPrice in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "NetSalesAmount",
+            "type": "DECIMAL(18,2)",
+            "role": "additive",
+            "description": "Gross sales less discount in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "CostAmount",
+            "type": "DECIMAL(18,2)",
+            "role": "additive",
+            "description": "Standard cost of the units in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "n/a",
+        "isDateTable": false
+      },
+      {
+        "name": "FactSalesTarget",
+        "kind": "fact",
+        "grain": "One row per store per calendar month",
+        "source": "SQL Server Finance planning schema",
+        "columns": [
+          {
+            "name": "DateKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "First day of the target month.",
+            "references": "DimDate[DateKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "StoreKey",
+            "type": "INT",
+            "role": "foreign_key",
+            "description": "Current store row.",
+            "references": "DimStore[StoreKey]",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "SalesTargetAmount",
+            "type": "DECIMAL(18,2)",
+            "role": "additive",
+            "description": "Monthly net sales target in £.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "n/a",
+        "isDateTable": false
+      },
+      {
+        "name": "DimDate",
+        "kind": "dimension",
+        "grain": "One row per calendar day",
+        "source": "Generated in the Gold layer",
+        "columns": [
+          {
+            "name": "DateKey",
+            "type": "INT",
+            "role": "primary_key",
+            "description": "yyyymmdd key.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "Date",
+            "type": "DATE",
+            "role": "date",
+            "description": "Calendar date.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Year",
+            "type": "INT",
+            "role": "attribute",
+            "description": "Calendar year.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "MonthNumber",
+            "type": "INT",
+            "role": "attribute",
+            "description": "Month number 1 to 12.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "MonthName",
+            "type": "NVARCHAR(10)",
+            "role": "attribute",
+            "description": "Short month name.",
+            "references": "",
+            "hidden": false,
+            "sortBy": "MonthNumber"
+          },
+          {
+            "name": "MonthYearSort",
+            "type": "INT",
+            "role": "attribute",
+            "description": "yyyymm sort key.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "MonthYear",
+            "type": "NVARCHAR(10)",
+            "role": "attribute",
+            "description": "Label such as Mar 2025.",
+            "references": "",
+            "hidden": false,
+            "sortBy": "MonthYearSort"
+          },
+          {
+            "name": "WeekStartDate",
+            "type": "DATE",
+            "role": "date",
+            "description": "Monday of the trading week.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "IsCompleteMonth",
+            "type": "BIT",
+            "role": "attribute",
+            "description": "True when the month has fully elapsed.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "n/a",
+        "isDateTable": true
+      },
+      {
+        "name": "DimStore",
+        "kind": "dimension",
+        "grain": "One row per store version",
+        "source": "SQL Server ERP store master",
+        "columns": [
+          {
+            "name": "StoreKey",
+            "type": "INT",
+            "role": "surrogate_key",
+            "description": "Surrogate key.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "StoreCode",
+            "type": "NVARCHAR(10)",
+            "role": "business_key",
+            "description": "ERP store code; WEB is the online store.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "StoreName",
+            "type": "NVARCHAR(100)",
+            "role": "attribute",
+            "description": "Store trading name.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Region",
+            "type": "NVARCHAR(50)",
+            "role": "attribute",
+            "description": "Trading region and RLS key.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "StoreFormat",
+            "type": "NVARCHAR(30)",
+            "role": "attribute",
+            "description": "High Street, Retail Park, Outlet or Online.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "OpenDate",
+            "type": "DATE",
+            "role": "date",
+            "description": "Store opening date.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "IsLFL",
+            "type": "BIT",
+            "role": "attribute",
+            "description": "Like-for-like flag.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "EffectiveFrom",
+            "type": "DATE",
+            "role": "date",
+            "description": "Version start date.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "EffectiveTo",
+            "type": "DATE",
+            "role": "date",
+            "description": "Version end date.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "IsCurrent",
+            "type": "BIT",
+            "role": "attribute",
+            "description": "Current version flag.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "2",
+        "isDateTable": false
+      },
+      {
+        "name": "DimProduct",
+        "kind": "dimension",
+        "grain": "One row per SKU",
+        "source": "SQL Server ERP item master",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "type": "INT",
+            "role": "surrogate_key",
+            "description": "Surrogate key.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "SKU",
+            "type": "NVARCHAR(30)",
+            "role": "business_key",
+            "description": "Stock keeping unit.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "ProductName",
+            "type": "NVARCHAR(150)",
+            "role": "attribute",
+            "description": "Product description.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Department",
+            "type": "NVARCHAR(50)",
+            "role": "attribute",
+            "description": "Merchandise department.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Category",
+            "type": "NVARCHAR(50)",
+            "role": "attribute",
+            "description": "Merchandise category.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Brand",
+            "type": "NVARCHAR(50)",
+            "role": "attribute",
+            "description": "Brand name.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "Season",
+            "type": "NVARCHAR(10)",
+            "role": "attribute",
+            "description": "Range season, e.g. SS25.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "1",
+        "isDateTable": false
+      },
+      {
+        "name": "DimCustomer",
+        "kind": "dimension",
+        "grain": "One row per customer",
+        "source": "Shopify customers and SQL Server loyalty",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "type": "INT",
+            "role": "surrogate_key",
+            "description": "Surrogate key; -1 is Guest.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "CustomerID",
+            "type": "NVARCHAR(30)",
+            "role": "business_key",
+            "description": "Pseudonymised customer ID.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "CustomerType",
+            "type": "NVARCHAR(20)",
+            "role": "attribute",
+            "description": "Loyalty Member, Registered or Guest.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          },
+          {
+            "name": "FirstOrderDate",
+            "type": "DATE",
+            "role": "date",
+            "description": "Date of first purchase.",
+            "references": "",
+            "hidden": false,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "1",
+        "isDateTable": false
+      },
+      {
+        "name": "DimChannel",
+        "kind": "dimension",
+        "grain": "One row per sales channel",
+        "source": "Gold layer reference table",
+        "columns": [
+          {
+            "name": "ChannelKey",
+            "type": "INT",
+            "role": "surrogate_key",
+            "description": "Surrogate key.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          },
+          {
+            "name": "ChannelName",
+            "type": "NVARCHAR(30)",
+            "role": "business_key",
+            "description": "Store, Online or Click & Collect.",
+            "references": "",
+            "hidden": false,
+            "sortBy": "ChannelSortOrder"
+          },
+          {
+            "name": "ChannelSortOrder",
+            "type": "INT",
+            "role": "attribute",
+            "description": "Display order.",
+            "references": "",
+            "hidden": true,
+            "sortBy": ""
+          }
+        ],
+        "scdType": "1",
+        "isDateTable": false
+      }
+    ],
+    "relationships": [
+      {
+        "from": "FactSales.DateKey",
+        "to": "DimDate.DateKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSales.StoreKey",
+        "to": "DimStore.StoreKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSales.ProductKey",
+        "to": "DimProduct.ProductKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSales.CustomerKey",
+        "to": "DimCustomer.CustomerKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSales.ChannelKey",
+        "to": "DimChannel.ChannelKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSalesTarget.DateKey",
+        "to": "DimDate.DateKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      },
+      {
+        "from": "FactSalesTarget.StoreKey",
+        "to": "DimStore.StoreKey",
+        "cardinality": "many-to-one",
+        "active": true,
+        "filterDirection": "single",
+        "reason": ""
+      }
+    ],
+    "measuresTable": "_Measures"
+  },
+  "measures": [
+    {
+      "name": "Gross Sales",
+      "expression": "SUM ( FactSales[GrossSalesAmount] )",
+      "format": "£#,0",
+      "folder": "Sales",
+      "description": "Sales before discount, excluding VAT."
+    },
+    {
+      "name": "Discount Amount",
+      "expression": "SUM ( FactSales[DiscountAmount] )",
+      "format": "£#,0",
+      "folder": "Sales",
+      "description": "Total line discounts given."
+    },
+    {
+      "name": "Sales",
+      "expression": "SUM ( FactSales[NetSalesAmount] )",
+      "format": "£#,0",
+      "folder": "Sales",
+      "description": "Net sales after discount, excluding VAT."
+    },
+    {
+      "name": "Discount Rate %",
+      "expression": "VAR _gross = [Gross Sales]\nRETURN IF ( _gross > 0, DIVIDE ( [Discount Amount], _gross ) )",
+      "format": "0.0%",
+      "folder": "Sales",
+      "description": "Discount as a share of gross sales."
+    },
+    {
+      "name": "Units Sold",
+      "expression": "SUM ( FactSales[Quantity] )",
+      "format": "#,0",
+      "folder": "Sales",
+      "description": "Net units sold after returns."
+    },
+    {
+      "name": "Orders",
+      "expression": "CALCULATE ( DISTINCTCOUNT ( FactSales[OrderID] ), FILTER ( VALUES ( FactSales[OrderID] ), CALCULATE ( SUM ( FactSales[NetSalesAmount] ) ) > 0 ) )",
+      "format": "#,0",
+      "folder": "Basket",
+      "description": "Distinct baskets with positive net sales."
+    },
+    {
+      "name": "Average Basket Value",
+      "expression": "VAR _orders = [Orders]\nRETURN IF ( _orders > 0, DIVIDE ( [Sales], _orders ) )",
+      "format": "£#,0.00",
+      "folder": "Basket",
+      "description": "Net sales per basket."
+    },
+    {
+      "name": "Cost of Sales",
+      "expression": "SUM ( FactSales[CostAmount] )",
+      "format": "£#,0",
+      "folder": "Margin",
+      "description": "Standard cost of goods sold."
+    },
+    {
+      "name": "Gross Margin",
+      "expression": "[Sales] - [Cost of Sales]",
+      "format": "£#,0",
+      "folder": "Margin",
+      "description": "Net sales less cost of sales."
+    },
+    {
+      "name": "Gross Margin %",
+      "expression": "VAR _sales = [Sales]\nRETURN IF ( _sales > 0, DIVIDE ( [Gross Margin], _sales ) )",
+      "format": "0.0%",
+      "folder": "Margin",
+      "description": "Gross margin as a share of net sales."
+    },
+    {
+      "name": "Sales PY",
+      "expression": "VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )\nVAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )\nRETURN\n    CALCULATE (\n        [Sales],\n        SAMEPERIODLASTYEAR ( DimDate[Date] ),\n        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day: a part-month or year to date compares with the same days last year\n    )",
+      "format": "£#,0",
+      "folder": "Time Intelligence",
+      "description": "Net sales for the same calendar period last year, cut off at the same day as the latest sales, so a part-month or year to date compares like with like."
+    },
+    {
+      "name": "Sales YoY %",
+      "expression": "VAR _py = [Sales PY]\nRETURN IF ( _py > 0, DIVIDE ( [Sales] - _py, _py ) )",
+      "format": "+0.0%;-0.0%;0.0%",
+      "folder": "Time Intelligence",
+      "description": "Year-on-year net sales growth."
+    },
+    {
+      "name": "Gross Margin % PY",
+      "expression": "VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )\nVAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )\nRETURN\n    CALCULATE (\n        [Gross Margin %],\n        SAMEPERIODLASTYEAR ( DimDate[Date] ),\n        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day as the latest sales\n    )",
+      "format": "0.0%",
+      "folder": "Time Intelligence",
+      "description": "Gross margin % for the same period last year, cut off at the same day as the latest sales."
+    },
+    {
+      "name": "Average Basket Value PY",
+      "expression": "VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )\nVAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )\nRETURN\n    CALCULATE (\n        [Average Basket Value],\n        SAMEPERIODLASTYEAR ( DimDate[Date] ),\n        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day as the latest sales\n    )",
+      "format": "£#,0.00",
+      "folder": "Time Intelligence",
+      "description": "Average basket value for the same period last year, cut off at the same day as the latest sales."
+    },
+    {
+      "name": "Sales Target",
+      "expression": "IF (\n    ISCROSSFILTERED ( DimProduct ) || ISCROSSFILTERED ( DimChannel ) || ISCROSSFILTERED ( DimCustomer ),\n    BLANK (),\n    SUM ( FactSalesTarget[SalesTargetAmount] )\n)",
+      "format": "£#,0",
+      "folder": "Targets",
+      "description": "Store-month sales target; blank when sliced by unrelated dimensions."
+    },
+    {
+      "name": "Sales vs Target %",
+      "expression": "VAR _target = [Sales Target]\nRETURN IF ( _target > 0, DIVIDE ( [Sales], _target ) )",
+      "format": "0.0%",
+      "folder": "Targets",
+      "description": "Net sales as a share of target."
+    },
+    {
+      "name": "Sales Variance to Target",
+      "expression": "VAR _target = [Sales Target]\nRETURN IF ( ISBLANK ( _target ), BLANK (), [Sales] - _target )",
+      "format": "£#,0;-£#,0",
+      "folder": "Targets",
+      "description": "Net sales minus target in £."
+    },
+    {
+      "name": "Gross Margin % Target",
+      "expression": "0.40",
+      "format": "0.0%",
+      "folder": "Targets",
+      "description": "Company gross margin target of 40%."
+    },
+    {
+      "name": "Gross Margin % Variance",
+      "expression": "VAR _gm = [Gross Margin %]\nRETURN IF ( ISBLANK ( _gm ), BLANK (), _gm - [Gross Margin % Target] )",
+      "format": "+0.0%;-0.0%;0.0%",
+      "folder": "Targets",
+      "description": "Gross margin % minus target, in percentage points."
+    },
+    {
+      "name": "Average Basket Value Target",
+      "expression": "42",
+      "format": "£#,0.00",
+      "folder": "Targets",
+      "description": "Company average basket value target of £42."
+    },
+    {
+      "name": "Average Basket Value Variance",
+      "expression": "VAR _abv = [Average Basket Value]\nRETURN IF ( ISBLANK ( _abv ), BLANK (), _abv - [Average Basket Value Target] )",
+      "format": "£#,0.00;-£#,0.00",
+      "folder": "Targets",
+      "description": "Average basket value minus the £42 target."
+    },
+    {
+      "name": "Selected Period Label",
+      "expression": "VAR _min = MIN ( DimDate[Date] )\nVAR _max = MAX ( DimDate[Date] )\nRETURN \"Period: \" & FORMAT ( _min, \"d mmm yyyy\" ) & \" to \" & FORMAT ( _max, \"d mmm yyyy\" )",
+      "format": "Text",
+      "folder": "Labels",
+      "description": "Text label for the selected date range."
+    },
+    {
+      "name": "Sales RAG",
+      "expression": "VAR _Value = [Sales]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( _Value ), BLANK (),\n        _Value >= 5000000, 1,    -- Green\n        _Value >= 4750000, 2,    -- Amber\n        3                    -- Red\n    )",
+      "format": "0",
+      "folder": "RAG",
+      "description": "1 Green (≥ £5,000,000), 2 Amber (≥ £4,750,000), 3 Red (< £4,750,000). Drives conditional formatting for Sales."
+    },
+    {
+      "name": "Gross Margin RAG",
+      "expression": "VAR _Value = [Gross Margin %]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( _Value ), BLANK (),\n        _Value >= 0.4, 1,    -- Green\n        _Value >= 0.38, 2,    -- Amber\n        3                    -- Red\n    )",
+      "format": "0",
+      "folder": "RAG",
+      "description": "1 Green (≥ 40.0%), 2 Amber (≥ 38.0%), 3 Red (< 38.0%). Drives conditional formatting for Gross Margin %."
+    },
+    {
+      "name": "Average Basket Value RAG",
+      "expression": "VAR _Value = [Average Basket Value]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( _Value ), BLANK (),\n        _Value >= 42, 1,    -- Green\n        _Value >= 40, 2,    -- Amber\n        3                    -- Red\n    )",
+      "format": "0",
+      "folder": "RAG",
+      "description": "1 Green (≥ £42.00), 2 Amber (≥ £40.00), 3 Red (< £40.00). Drives conditional formatting for Average Basket Value."
+    },
+    {
+      "name": "Sales vs Target RAG",
+      "expression": "VAR _Value = [Sales vs Target %]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( _Value ), BLANK (),\n        _Value >= 1, 1,       -- Green\n        _Value >= 0.95, 2,    -- Amber\n        3                     -- Red\n    )",
+      "format": "0",
+      "folder": "RAG",
+      "description": "1 Green (≥ 100%), 2 Amber (≥ 95%), 3 Red (< 95%). Drives conditional formatting for Sales vs Target %. Added after Step 0: the report design colours by it."
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Sales",
+      "definition": "Net sales after discount, excluding VAT, for the month, whole estate.",
+      "measure": "Sales",
+      "target": "£5M per month",
+      "direction": "higher_is_better",
+      "bands": {
+        "green": 5000000,
+        "amber": 4750000
+      },
+      "format": "£#,0",
+      "ragMeasure": "Sales RAG",
+      "green": "≥ £5,000,000",
+      "amber": "≥ £4,750,000",
+      "red": "< £4,750,000",
+      "sampleValue": "£4,860,000",
+      "sampleChange": "+3.8%",
+      "status": "amber"
+    },
+    {
+      "name": "Gross Margin %",
+      "definition": "(Net sales − standard cost) / net sales.",
+      "measure": "Gross Margin %",
+      "target": "40%",
+      "direction": "higher_is_better",
+      "bands": {
+        "green": 0.4,
+        "amber": 0.38
+      },
+      "format": "0.0%",
+      "ragMeasure": "Gross Margin RAG",
+      "green": "≥ 40.0%",
+      "amber": "≥ 38.0%",
+      "red": "< 38.0%",
+      "sampleValue": "41.2%",
+      "sampleChange": "+0.9 pts",
+      "status": "green"
+    },
+    {
+      "name": "Average Basket Value",
+      "definition": "Net sales / distinct baskets with positive sales.",
+      "measure": "Average Basket Value",
+      "target": "£42",
+      "direction": "higher_is_better",
+      "bands": {
+        "green": 42,
+        "amber": 40
+      },
+      "format": "£#,0.00",
+      "ragMeasure": "Average Basket Value RAG",
+      "green": "≥ £42.00",
+      "amber": "≥ £40.00",
+      "red": "< £40.00",
+      "sampleValue": "£39.40",
+      "sampleChange": "-2.1%",
+      "status": "red"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Executive Summary",
+      "purpose": "Shows monthly sales, margin and basket performance against target and last year.",
+      "audience": "Trading Director and senior leadership",
+      "defaultFilter": "Latest complete month",
+      "titleMeasure": "Selected Period Label",
+      "slicers": [
+        {
+          "field": "DimDate[MonthYear]",
+          "style": "dropdown",
+          "note": "Single select; defaults to the latest complete month. Trend visuals ignore this slicer."
+        },
+        {
+          "field": "DimStore[Region]",
+          "style": "dropdown",
+          "note": "RLS-restricted users see only their own region."
+        },
+        {
+          "field": "DimChannel[ChannelName]",
+          "style": "buttons",
+          "note": "Sales target visuals show blank when a channel is selected."
+        }
+      ],
+      "drillThroughFrom": "",
+      "visuals": [
+        {
+          "type": "kpi_strip",
+          "title": "Headline KPIs",
+          "measure": "Sales",
+          "dimension": "",
+          "width": "full",
+          "insight": "Are sales, margin and basket value on target this month?",
+          "categories": [],
+          "fields": [
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales YoY %]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales Target]"
+            }
+          ],
+          "formatting": [
+            "Card status from each KPI's RAG measure, shown as an icon plus the word",
+            "Subtext shows the change vs PY"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "line",
+          "title": "Sales vs Last Year - 13 Months",
+          "measure": "Sales",
+          "dimension": "DimDate[MonthYear]",
+          "width": "two_thirds",
+          "insight": "Is sales momentum ahead of last year?",
+          "categories": [
+            "Mar 2025",
+            "Apr 2025",
+            "May 2025",
+            "Jun 2025",
+            "Jul 2025",
+            "Aug 2025",
+            "Sep 2025",
+            "Oct 2025"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimDate[MonthYear]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales PY]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales Target]"
+            }
+          ],
+          "formatting": [
+            "PY as a dashed grey line, target as a dotted line",
+            "Data labels in £M on the last point only"
+          ],
+          "filter": "Relative date: last 13 complete months; MonthYear slicer interaction off",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "donut",
+          "title": "Sales Mix by Channel",
+          "measure": "Sales",
+          "dimension": "DimChannel[ChannelName]",
+          "width": "third",
+          "insight": "How much of the business is online versus in store?",
+          "categories": [
+            "Store",
+            "Online",
+            "Click & Collect"
+          ],
+          "fields": [
+            {
+              "well": "legend",
+              "field": "DimChannel[ChannelName]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales YoY %]"
+            }
+          ],
+          "formatting": [
+            "Data labels show % of total and category name"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "bar",
+          "title": "Sales vs Target by Region",
+          "measure": "Sales vs Target %",
+          "dimension": "DimStore[Region]",
+          "width": "half",
+          "insight": "Which regions are behind their sales target?",
+          "categories": [
+            "London",
+            "South East",
+            "Midlands",
+            "North West",
+            "Scotland",
+            "Online"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimStore[Region]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales vs Target %]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales Variance to Target]"
+            }
+          ],
+          "formatting": [
+            "Constant line at 100%",
+            "Bar colour from [Sales vs Target RAG] with % data labels",
+            "Sorted ascending"
+          ],
+          "filter": "",
+          "drillThroughTo": "Store & Channel Performance"
+        },
+        {
+          "type": "matrix",
+          "title": "Department Scorecard",
+          "measure": "Gross Margin %",
+          "dimension": "DimProduct[Department]",
+          "width": "half",
+          "insight": "Which departments drive sales and margin performance?",
+          "categories": [
+            "Womenswear",
+            "Menswear",
+            "Kidswear",
+            "Footwear",
+            "Accessories",
+            "Home"
+          ],
+          "fields": [
+            {
+              "well": "rows",
+              "field": "DimProduct[Department]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales YoY %]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin % Variance]"
+            }
+          ],
+          "formatting": [
+            "Icon set from [Gross Margin % RAG] on Gross Margin %",
+            "Sorted by Sales descending"
+          ],
+          "filter": "",
+          "drillThroughTo": "Merchandise Performance"
+        }
+      ]
+    },
+    {
+      "name": "Merchandise Performance",
+      "purpose": "Identifies the categories and SKUs that drive sales, margin and discount.",
+      "audience": "Merchandising, Buying and Planning teams",
+      "defaultFilter": "Latest complete month",
+      "titleMeasure": "Selected Period Label",
+      "slicers": [
+        {
+          "field": "DimDate[MonthYear]",
+          "style": "dropdown",
+          "note": "Single select."
+        },
+        {
+          "field": "DimProduct[Department]",
+          "style": "list",
+          "note": "Acts as a drill-through filter when reached from the Executive Summary."
+        },
+        {
+          "field": "DimProduct[Season]",
+          "style": "buttons",
+          "note": ""
+        }
+      ],
+      "drillThroughFrom": "Executive Summary",
+      "visuals": [
+        {
+          "type": "bar",
+          "title": "Top Categories by Sales",
+          "measure": "Sales",
+          "dimension": "DimProduct[Category]",
+          "width": "half",
+          "insight": "Which categories generate the most sales?",
+          "categories": [
+            "Dresses",
+            "Knitwear",
+            "Denim",
+            "Trainers",
+            "Outerwear",
+            "Bags"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimProduct[Category]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales YoY %]"
+            }
+          ],
+          "formatting": [
+            "Data labels in £K",
+            "Sorted descending"
+          ],
+          "filter": "Top 10 by [Sales]",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "scatter",
+          "title": "Category Sales vs Margin",
+          "measure": "Gross Margin %",
+          "dimension": "DimProduct[Category]",
+          "width": "half",
+          "insight": "Which high-selling categories are diluting margin?",
+          "categories": [
+            "Dresses",
+            "Knitwear",
+            "Denim",
+            "Trainers",
+            "Outerwear",
+            "Bags"
+          ],
+          "fields": [
+            {
+              "well": "details",
+              "field": "DimProduct[Category]"
+            },
+            {
+              "well": "x",
+              "field": "[Sales]"
+            },
+            {
+              "well": "y",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "size",
+              "field": "[Units Sold]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Discount Rate %]"
+            }
+          ],
+          "formatting": [
+            "Y constant line at 40% target",
+            "Point colour from [Gross Margin % RAG], with RAG named in the tooltip"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "line",
+          "title": "Gross Margin % Trend vs Target",
+          "measure": "Gross Margin %",
+          "dimension": "DimDate[MonthYear]",
+          "width": "half",
+          "insight": "Is margin holding at 40% through promotions?",
+          "categories": [
+            "Mar 2025",
+            "Apr 2025",
+            "May 2025",
+            "Jun 2025",
+            "Jul 2025",
+            "Aug 2025",
+            "Sep 2025",
+            "Oct 2025"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimDate[MonthYear]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin % PY]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin % Target]"
+            }
+          ],
+          "formatting": [
+            "Target as a dotted line, PY as a dashed grey line"
+          ],
+          "filter": "Relative date: last 13 complete months; MonthYear slicer interaction off",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "column",
+          "title": "Discount Rate by Department",
+          "measure": "Discount Rate %",
+          "dimension": "DimProduct[Department]",
+          "width": "half",
+          "insight": "Where are we giving away the most margin in discount?",
+          "categories": [
+            "Womenswear",
+            "Menswear",
+            "Kidswear",
+            "Footwear",
+            "Accessories",
+            "Home"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimProduct[Department]"
+            },
+            {
+              "well": "values",
+              "field": "[Discount Rate %]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Discount Amount]"
+            }
+          ],
+          "formatting": [
+            "Data labels as % to 1dp",
+            "Sorted descending"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "table",
+          "title": "SKU Detail",
+          "measure": "Sales",
+          "dimension": "DimProduct[SKU]",
+          "width": "full",
+          "insight": "Which individual SKUs are winners or margin risks?",
+          "categories": [
+            "WW-DRS-10421",
+            "MW-KNT-20877",
+            "FW-TRN-31002",
+            "AC-BAG-40556",
+            "KW-DNM-15230"
+          ],
+          "fields": [
+            {
+              "well": "values",
+              "field": "DimProduct[SKU]"
+            },
+            {
+              "well": "values",
+              "field": "DimProduct[ProductName]"
+            },
+            {
+              "well": "values",
+              "field": "DimProduct[Category]"
+            },
+            {
+              "well": "values",
+              "field": "[Units Sold]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales YoY %]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "values",
+              "field": "[Discount Rate %]"
+            }
+          ],
+          "formatting": [
+            "Icon from [Gross Margin % RAG] next to Gross Margin %",
+            "Sorted by Sales descending"
+          ],
+          "filter": "Top 50 by [Sales]",
+          "drillThroughTo": ""
+        }
+      ]
+    },
+    {
+      "name": "Store & Channel Performance",
+      "purpose": "Compares stores and channels against sales target and basket value.",
+      "audience": "Regional and Store Operations Managers",
+      "defaultFilter": "Latest complete month",
+      "titleMeasure": "Selected Period Label",
+      "slicers": [
+        {
+          "field": "DimDate[MonthYear]",
+          "style": "dropdown",
+          "note": "Single select."
+        },
+        {
+          "field": "DimStore[Region]",
+          "style": "dropdown",
+          "note": "Drill-through filter; RLS limits the region list to the user's own regions."
+        },
+        {
+          "field": "DimStore[StoreFormat]",
+          "style": "buttons",
+          "note": ""
+        }
+      ],
+      "drillThroughFrom": "Executive Summary",
+      "visuals": [
+        {
+          "type": "bar",
+          "title": "Stores Furthest Behind Target",
+          "measure": "Sales vs Target %",
+          "dimension": "DimStore[StoreName]",
+          "width": "half",
+          "insight": "Which stores need intervention this month?",
+          "categories": [
+            "Manchester Arndale",
+            "Leeds Briggate",
+            "Bristol Cabot Circus",
+            "Glasgow Buchanan St",
+            "Birmingham Bullring",
+            "Oxford Street"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimStore[StoreName]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales vs Target %]"
+            },
+            {
+              "well": "tooltip",
+              "field": "[Sales Variance to Target]"
+            }
+          ],
+          "formatting": [
+            "Constant line at 100%",
+            "Bar colour from [Sales vs Target RAG] with % labels",
+            "Sorted ascending"
+          ],
+          "filter": "Bottom 10 by [Sales vs Target %]",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "line",
+          "title": "Average Basket Value Trend",
+          "measure": "Average Basket Value",
+          "dimension": "DimDate[MonthYear]",
+          "width": "half",
+          "insight": "Is basket value moving towards £42?",
+          "categories": [
+            "Mar 2025",
+            "Apr 2025",
+            "May 2025",
+            "Jun 2025",
+            "Jul 2025",
+            "Aug 2025",
+            "Sep 2025",
+            "Oct 2025"
+          ],
+          "fields": [
+            {
+              "well": "axis",
+              "field": "DimDate[MonthYear]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value PY]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value Target]"
+            }
+          ],
+          "formatting": [
+            "Target as a dotted line at £42",
+            "Data labels to £0.00 on the last point"
+          ],
+          "filter": "Relative date: last 13 complete months; MonthYear slicer interaction off",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "matrix",
+          "title": "Region by Channel",
+          "measure": "Sales",
+          "dimension": "DimStore[Region]",
+          "width": "full",
+          "insight": "How does each region's channel mix and basket value compare?",
+          "categories": [
+            "London",
+            "South East",
+            "Midlands",
+            "North West",
+            "Scotland",
+            "Online"
+          ],
+          "fields": [
+            {
+              "well": "rows",
+              "field": "DimStore[Region]"
+            },
+            {
+              "well": "columns",
+              "field": "DimChannel[ChannelName]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Orders]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value]"
+            }
+          ],
+          "formatting": [
+            "Icon from [Average Basket Value RAG] beside the value",
+            "Row subtotals on"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        },
+        {
+          "type": "table",
+          "title": "Store League Table",
+          "measure": "Sales vs Target %",
+          "dimension": "DimStore[StoreName]",
+          "width": "full",
+          "insight": "How does every store rank on the three KPIs?",
+          "categories": [
+            "Manchester Arndale",
+            "Leeds Briggate",
+            "Bristol Cabot Circus",
+            "Glasgow Buchanan St",
+            "Birmingham Bullring",
+            "Oxford Street"
+          ],
+          "fields": [
+            {
+              "well": "values",
+              "field": "DimStore[StoreName]"
+            },
+            {
+              "well": "values",
+              "field": "DimStore[Region]"
+            },
+            {
+              "well": "values",
+              "field": "DimStore[IsLFL]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales Target]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales vs Target %]"
+            },
+            {
+              "well": "values",
+              "field": "[Sales YoY %]"
+            },
+            {
+              "well": "values",
+              "field": "[Gross Margin %]"
+            },
+            {
+              "well": "values",
+              "field": "[Average Basket Value]"
+            }
+          ],
+          "formatting": [
+            "Icon plus status word from [Sales vs Target RAG]",
+            "Sorted by Sales vs Target % ascending"
+          ],
+          "filter": "",
+          "drillThroughTo": ""
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "name": "Corporate Clean Indigo",
+    "primary": "#4F46E5",
+    "secondary": "#312E81",
+    "accent": "#818CF8",
+    "background": "#FFFFFF",
+    "text": "#1F2937",
+    "good": "#15803D",
+    "neutral": "#B45309",
+    "bad": "#B91C1C",
+    "dataColors": [
+      "#312E81",
+      "#3730A3",
+      "#4F46E5",
+      "#6366F1",
+      "#818CF8",
+      "#A5B4FC",
+      "#9CA3AF"
+    ],
+    "fontFamily": "Segoe UI"
+  },
+  "recommendations": [
+    "Partition FactSales by month in Gold and run OPTIMIZE with V-Order after each load to keep Direct Lake queries in memory.",
+    "Reconcile daily Shopify and EPOS sales to the finance ledger in Silver, and publish the reconciliation status on a hidden admin page.",
+    "Keep the PBIP/TMDL model in Git with display folders and descriptions on every measure, so Copilot and analysts use the same definitions.",
+    "Add an LFL toggle in the next release using DimStore[IsLFL] so YoY growth excludes new and closed stores.",
+    "Run fortnightly adoption reviews with regional managers using the Power BI usage metrics report, and retire unused visuals.",
+    "Load SKU-level targets or range plans later if merchandisers need product targets; do not allocate store targets to products."
+  ],
+  "assumptions": [
+    {
+      "assumption": "Prior-year comparisons use calendar months via SAMEPERIODLASTYEAR, not a 4-4-5 or 52/53-week retail calendar.",
+      "impactIfDifferent": "Add fiscal week, period and year columns to DimDate and rewrite the PY measures to shift by 364 days or by fiscal period."
+    },
+    {
+      "assumption": "UnitPrice excludes VAT and Discount is a line-level £ amount, not a percentage.",
+      "impactIfDifferent": "Silver must strip VAT or convert the percentage to £; Sales, Discount Rate % and Gross Margin % all change."
+    },
+    {
+      "assumption": "The £5M sales target is a monthly whole-estate figure, and FactSalesTarget at store × month sums to it.",
+      "impactIfDifferent": "If £5M is weekly or annual, the target grain, the Sales KPI bands and the Sales Target measure change."
+    },
+    {
+      "assumption": "Store targets cannot be split by product, channel or customer; Sales Target is blank when those dimensions slice.",
+      "impactIfDifferent": "If channel targets exist, add ChannelKey to FactSalesTarget and remove DimChannel from the blanking condition."
+    },
+    {
+      "assumption": "Click & Collect orders are attributed to the WEB virtual store, not the collecting store.",
+      "impactIfDifferent": "Silver would map the collection store code from Shopify fulfilment data, moving sales between store target lines."
+    },
+    {
+      "assumption": "Cost uses the ERP standard cost at order date, not weighted average or landed cost.",
+      "impactIfDifferent": "Cost of Sales and Gross Margin % change; a daily cost history table would be needed in Gold."
+    },
+    {
+      "assumption": "The RLS region mapping is maintained by HR in Entra ID groups, and product hierarchy changes are restated (SCD1).",
+      "impactIfDifferent": "A different security source needs a mapping table; keeping history would make DimProduct SCD2 with effective dates."
+    }
+  ]
+}

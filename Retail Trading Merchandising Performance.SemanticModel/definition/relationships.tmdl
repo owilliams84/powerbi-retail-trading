@@ -1,0 +1,28 @@
+relationship 4ba1eb56-33a0-5203-8e32-22f8a8c0440d
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 31719e42-feb8-57ff-bb26-28cce32f0049
+	fromColumn: FactSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship 25e514da-b53a-55e7-a382-a3bcb3254a99
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship f1599a16-8f5c-55c3-8664-7178a847423d
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship 659693c6-042b-51c3-b9e3-73c88272abf5
+	fromColumn: FactSales.ChannelKey
+	toColumn: DimChannel.ChannelKey
+
+relationship 37d9d4eb-c78b-5e6a-bdf9-bb2d24dd1a6c
+	fromColumn: FactSalesTarget.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 0baca267-985b-5f56-b6ab-f6e94374df30
+	fromColumn: FactSalesTarget.StoreKey
+	toColumn: DimStore.StoreKey
+

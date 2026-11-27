@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retail Trading report mockup</title>
+<!--
+  Mockup of the three report pages at the 1440x900 canvas, in the design's Corporate Clean Indigo theme.
+  Numbers are real (synthetic data): design/answer_key.py, injected by design/build_mockup.py.
+  Every block carries a purple note naming the Power BI visual it becomes. ?p=1|2|3 shows one page.
+-->
+<style>
+  :root {
+    --page: #FFFFFF; --card: #FFFFFF; --rule: #E5E7EB; --text: #1F2937; --muted: #6B7280; --primary: #4F46E5;
+    --secondary: #312E81; --accent: #818CF8; --soft: #EEF2FF; --grey: #9CA3AF;
+    --good: #15803D; --neutral: #B45309; --bad: #B91C1C;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9dde6; font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .stage { width: 1440px; height: 900px; position: relative; background: var(--page); margin: 24px auto; overflow: hidden; }
+  body.single .stage { margin: 0; }
+  .abs { position: absolute; }
+  .band { left: 0; top: 0; width: 1440px; height: 52px; background: var(--secondary); }
+  .brand { left: 24px; top: 14px; color: #fff; font: 600 16px "Segoe UI"; letter-spacing: .2px; }
+  .brand span { color: var(--accent); font-weight: 400; }
+  .ref { right: 24px; top: 18px; color: #C7D2FE; font: 700 11px Consolas, monospace; letter-spacing: 2px; }
+  h1 { margin: 0; left: 24px; top: 64px; font-size: 26px; font-weight: 700; color: var(--text); }
+  .period { left: 24px; top: 102px; font-size: 13px; color: var(--muted); }
+  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+  .ptitle { font-size: 14px; font-weight: 600; color: var(--text); }
+  .psub { font-size: 11.3px; color: var(--muted); margin-top: 1px; }
+  .note { position: absolute; font: 600 10px Consolas, monospace; color: #fff; background: #7a3cff;
+          padding: 1px 5px; border-radius: 2px; z-index: 50; pointer-events: none; opacity: .92; white-space: nowrap; }
+  body.clean .note { display: none; }
+  .slabel { font: 700 10.5px "Segoe UI"; color: var(--muted); letter-spacing: .6px; margin-bottom: 3px; text-transform: uppercase; }
+  .dd { border: 1px solid var(--rule); border-radius: 6px; height: 32px; padding: 6px 10px; font-size: 12.5px;
+        display: flex; justify-content: space-between; background: #fff; }
+  .seg { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; height: 32px; background: #fff; }
+  .seg div { flex: 1; display: flex; align-items: center; justify-content: center; font: 600 12px "Segoe UI"; color: var(--text); padding: 0 8px; }
+  .seg div + div { border-left: 1px solid var(--rule); }
+  .seg div.on { background: var(--primary); color: #fff; }
+  .chk { display: flex; gap: 14px; font-size: 12px; align-items: center; height: 32px; }
+  .chk span::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1px solid var(--grey);
+                      border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th { font-weight: 600; color: var(--text); text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--rule);
+       background: #F9FAFB; position: sticky; top: 0; }
+  td { padding: 3px 6px; text-align: right; border-bottom: 1px solid #F1F2F4; color: var(--text); white-space: nowrap; }
+  th.l, td.l { text-align: left; }
+  tr.total td { font-weight: 700; border-top: 1px solid var(--rule); background: #F9FAFB; }
+  .scroll { overflow: hidden; }
+  .rag { font-weight: 600; font-size: 11.5px; }
+  .rag1 { color: var(--good); } .rag2 { color: var(--neutral); } .rag3 { color: var(--bad); }
+  .toolbar { position: fixed; left: 12px; top: 6px; font: 12px "Segoe UI"; z-index: 99; }
+  body.single .toolbar { display: none; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; }
+  .klabel { font: 600 12px "Segoe UI"; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .kvalue { font: 700 34px "Segoe UI"; color: var(--text); line-height: 1.1; }
+  .ksub { font-size: 12.5px; color: var(--muted); }
+  .kbar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="toolbar"><label><input type="checkbox" id="clean"> hide build notes</label></div>
+<div id="pages"></div>
+<script>
+const A = {"month": 202610, "monthLabel": "Oct 2026", "periodLabel": "Period: 1 Oct 2026 to 31 Oct 2026", "kpi": {"Sales": 5308835.02, "SalesPY": 4925456.98, "SalesYoY": 0.077836, "SalesTarget": 5000000.0, "SalesRAG": 1, "GM": 0.434042, "GMPY": 0.437795, "GMRAG": 1, "ABV": 43.586137, "ABVPY": 41.781526, "ABVRAG": 1, "Orders": 121801.0, "Units": 188671.0, "DiscRate": 0.044348}, "trend": [{"month": 202510, "label": "Oct 2025", "Sales": 4925456.98, "SalesPY": 4675694.3, "Target": 4816955.68, "GM": 0.437795, "GMPY": 0.446408, "ABV": 41.781526, "ABVPY": 41.740935}, {"month": 202511, "label": "Nov 2025", "Sales": 5378095.21, "SalesPY": 5262816.87, "Target": 4816955.68, "GM": 0.408517, "GMPY": 0.417539, "ABV": 39.706857, "ABVPY": 39.692412}, {"month": 202512, "label": "Dec 2025", "Sales": 5889372.45, "SalesPY": 5660182.45, "Target": 4816955.68, "GM": 0.424802, "GMPY": 0.433522, "ABV": 40.656177, "ABVPY": 40.741254}, {"month": 202601, "label": "Jan 2026", "Sales": 4548121.13, "SalesPY": 4465768.97, "Target": 5000000.0, "GM": 0.339747, "GMPY": 0.348896, "ABV": 35.763542, "ABVPY": 36.037807}, {"month": 202602, "label": "Feb 2026", "Sales": 4443309.61, "SalesPY": 4244525.51, "Target": 5000000.0, "GM": 0.434409, "GMPY": 0.442884, "ABV": 42.599201, "ABVPY": 41.752169}, {"month": 202603, "label": "Mar 2026", "Sales": 4942200.46, "SalesPY": 4628597.7, "Target": 5000000.0, "GM": 0.432621, "GMPY": 0.440774, "ABV": 42.577648, "ABVPY": 41.631942}, {"month": 202604, "label": "Apr 2026", "Sales": 5054648.32, "SalesPY": 4824597.33, "Target": 5000000.0, "GM": 0.432502, "GMPY": 0.441118, "ABV": 42.583389, "ABVPY": 41.685868}, {"month": 202605, "label": "May 2026", "Sales": 5190269.53, "SalesPY": 4970245.86, "Target": 5000000.0, "GM": 0.432834, "GMPY": 0.441075, "ABV": 42.55575, "ABVPY": 41.719093}, {"month": 202606, "label": "Jun 2026", "Sales": 4914518.65, "SalesPY": 4670954.2, "Target": 5000000.0, "GM": 0.407874, "GMPY": 0.416547, "ABV": 40.725243, "ABVPY": 39.89711}, {"month": 202607, "label": "Jul 2026", "Sales": 5097168.33, "SalesPY": 4789194.18, "Target": 5000000.0, "GM": 0.341466, "GMPY": 0.350407, "ABV": 36.673706, "ABVPY": 35.901813}, {"month": 202608, "label": "Aug 2026", "Sales": 5071481.51, "SalesPY": 4651709.49, "Target": 5000000.0, "GM": 0.436421, "GMPY": 0.439783, "ABV": 43.586279, "ABVPY": 41.556125}, {"month": 202609, "label": "Sep 2026", "Sales": 5047988.11, "SalesPY": 4617861.29, "Target": 5000000.0, "GM": 0.434208, "GMPY": 0.438179, "ABV": 43.601335, "ABVPY": 41.775478}, {"month": 202610, "label": "Oct 2026", "Sales": 5308835.02, "SalesPY": 4925456.98, "Target": 5000000.0, "GM": 0.434042, "GMPY": 0.437795, "ABV": 43.586137, "ABVPY": 41.781526}], "channel": [{"ChannelName": "Click & Collect", "Sales": 533669.98, "Share": 0.100525, "YoY": 0.125274}, {"ChannelName": "Online", "Sales": 1408932.2, "Share": 0.265394, "YoY": 0.13143}, {"ChannelName": "Store", "Sales": 3366232.84, "Share": 0.634081, "YoY": 0.050001}], "region": [{"Region": "Midlands", "Sales": 655849.55, "Target": 659414.89, "vsTarget": 0.994593, "Variance": -3565.34, "vsTargetRAG": 2}, {"Region": "Scotland", "Sales": 467505.39, "Target": 444095.75, "vsTarget": 1.052713, "Variance": 23409.64, "vsTargetRAG": 1}, {"Region": "Online", "Sales": 1942602.18, "Target": 1837500.01, "vsTarget": 1.057198, "Variance": 105102.17, "vsTargetRAG": 1}, {"Region": "London", "Sales": 944725.61, "Target": 884827.13, "vsTarget": 1.067695, "Variance": 59898.48, "vsTargetRAG": 1}, {"Region": "North West", "Sales": 652868.8, "Target": 608949.46, "vsTarget": 1.072123, "Variance": 43919.34, "vsTargetRAG": 1}, {"Region": "South East", "Sales": 645283.49, "Target": 565212.76, "vsTarget": 1.141665, "Variance": 80070.73, "vsTargetRAG": 1}], "department": [{"Department": "Womenswear", "Sales": 1847175.71, "YoY": 0.013161, "GM": 0.455677, "GMVar": 0.055677, "GMRAG": 1, "DiscRate": 0.044371, "Discount": 85766.82}, {"Department": "Menswear", "Sales": 1390452.23, "YoY": 0.151247, "GM": 0.435921, "GMVar": 0.035921, "GMRAG": 1, "DiscRate": 0.044394, "Discount": 64595.92}, {"Department": "Footwear", "Sales": 1130012.84, "YoY": 0.11483, "GM": 0.350665, "GMVar": -0.049335, "GMRAG": 3, "DiscRate": 0.044626, "Discount": 52783.22}, {"Department": "Accessories", "Sales": 355187.25, "YoY": 0.094401, "GM": 0.527668, "GMVar": 0.127668, "GMRAG": 1, "DiscRate": 0.042512, "Discount": 15770.08}, {"Department": "Kidswear", "Sales": 315658.14, "YoY": 0.063321, "GM": 0.416882, "GMVar": 0.016882, "GMRAG": 1, "DiscRate": 0.045542, "Discount": 15061.5}, {"Department": "Home", "Sales": 265097.44, "YoY": 0.041488, "GM": 0.523725, "GMVar": 0.123725, "GMRAG": 1, "DiscRate": 0.043881, "Discount": 12166.57}, {"Department": "Unknown", "Sales": 5251.41, "YoY": 0.065143, "GM": 0.439703, "GMVar": 0.039703, "GMRAG": 1, "DiscRate": 0.039993, "Discount": 218.77}], "categoryTop10": [{"Category": "Outerwear", "Sales": 1175123.3, "YoY": -0.014286}, {"Category": "Denim", "Sales": 619806.41, "YoY": 0.013131}, {"Category": "Knitwear", "Sales": 606416.86, "YoY": 0.085421}, {"Category": "Boots", "Sales": 603038.21, "YoY": 0.130423}, {"Category": "Dresses", "Sales": 342403.03, "YoY": 0.220944}, {"Category": "Trainers", "Sales": 332905.91, "YoY": 0.027071}, {"Category": "Tops", "Sales": 195452.76, "YoY": 0.150044}, {"Category": "Sandals", "Sales": 194068.72, "YoY": 0.243829}, {"Category": "Bags", "Sales": 186048.99, "YoY": 0.131073}, {"Category": "Shirts", "Sales": 174565.75, "YoY": 0.337723}], "categoryScatter": [{"Category": "Bags", "Sales": 186048.99, "GM": 0.494403, "Units": 7612, "DiscRate": 0.041064, "GMRAG": 1}, {"Category": "Bedding", "Sales": 144610.38, "GM": 0.493796, "Units": 5716, "DiscRate": 0.043887, "GMRAG": 1}, {"Category": "Boots", "Sales": 603038.21, "GM": 0.331823, "Units": 9346, "DiscRate": 0.044848, "GMRAG": 3}, {"Category": "Candles", "Sales": 48780.65, "GM": 0.578122, "Units": 5661, "DiscRate": 0.042251, "GMRAG": 1}, {"Category": "Cushions", "Sales": 71706.41, "GM": 0.547077, "Units": 5600, "DiscRate": 0.044974, "GMRAG": 1}, {"Category": "Denim", "Sales": 619806.41, "GM": 0.45042, "Units": 19456, "DiscRate": 0.044203, "GMRAG": 1}, {"Category": "Dresses", "Sales": 342403.03, "GM": 0.485462, "Units": 11421, "DiscRate": 0.043454, "GMRAG": 1}, {"Category": "Hats & Scarves", "Sales": 105443.57, "GM": 0.539388, "Units": 7722, "DiscRate": 0.0438, "GMRAG": 1}, {"Category": "Jewellery", "Sales": 63694.69, "GM": 0.605431, "Units": 7482, "DiscRate": 0.044596, "GMRAG": 1}, {"Category": "Kids Denim", "Sales": 98758.02, "GM": 0.407846, "Units": 5631, "DiscRate": 0.045196, "GMRAG": 1}, {"Category": "Kids Outerwear", "Sales": 117044.4, "GM": 0.416473, "Units": 5549, "DiscRate": 0.046087, "GMRAG": 1}, {"Category": "Kids Tops", "Sales": 51429.87, "GM": 0.473248, "Units": 5718, "DiscRate": 0.043843, "GMRAG": 1}, {"Category": "Knitwear", "Sales": 606416.86, "GM": 0.445575, "Units": 19428, "DiscRate": 0.044393, "GMRAG": 1}, {"Category": "Outerwear", "Sales": 1175123.3, "GM": 0.423701, "Units": 19594, "DiscRate": 0.044923, "GMRAG": 1}, {"Category": "Sandals", "Sales": 194068.72, "GM": 0.399041, "Units": 9471, "DiscRate": 0.044391, "GMRAG": 2}, {"Category": "Schoolwear", "Sales": 48425.85, "GM": 0.37644, "Units": 5617, "DiscRate": 0.046728, "GMRAG": 3}, {"Category": "Shirts", "Sales": 174565.75, "GM": 0.440792, "Units": 8308, "DiscRate": 0.043389, "GMRAG": 1}, {"Category": "T-Shirts", "Sales": 123859.83, "GM": 0.498808, "Units": 8437, "DiscRate": 0.043684, "GMRAG": 1}, {"Category": "Tops", "Sales": 195452.76, "GM": 0.489185, "Units": 11138, "DiscRate": 0.044599, "GMRAG": 1}, {"Category": "Trainers", "Sales": 332905.91, "GM": 0.356595, "Units": 9570, "DiscRate": 0.044359, "GMRAG": 3}, {"Category": "Unknown", "Sales": 5251.41, "GM": 0.439703, "Units": 194, "DiscRate": 0.039993, "GMRAG": 1}], "skuTop50": [{"SKU": "FW-BOO-58353", "ProductName": "Cropped Ankle Boot", "Category": "Boots", "Units": 5888, "Sales": 441026.88, "YoY": 1.020614, "GM": 0.315645, "DiscRate": 0.043755, "GMRAG": 3}, {"SKU": "FW-TRA-76486", "ProductName": "Textured Runner", "Category": "Trainers", "Units": 7483, "Sales": 238319.33, "YoY": 0.318506, "GM": 0.364483, "DiscRate": 0.044461, "GMRAG": 3}, {"SKU": "MW-OUT-19634", "ProductName": "Relaxed Parka", "Category": "Outerwear", "Units": 2728, "Sales": 197162.35, "YoY": null, "GM": 0.414309, "DiscRate": 0.0469, "GMRAG": 1}, {"SKU": "WW-OUT-76826", "ProductName": "Organic Trench Coat", "Category": "Outerwear", "Units": 2111, "Sales": 195996.12, "YoY": -0.33003, "GM": 0.42151, "DiscRate": 0.047644, "GMRAG": 1}, {"SKU": "WW-DRE-35768", "ProductName": "Oversized Midi Dress", "Category": "Dresses", "Units": 4394, "Sales": 154027.34, "YoY": null, "GM": 0.492783, "DiscRate": 0.043808, "GMRAG": 1}, {"SKU": "WW-OUT-15259", "ProductName": "Cropped Puffer Jacket", "Category": "Outerwear", "Units": 2807, "Sales": 134302.06, "YoY": null, "GM": 0.4384, "DiscRate": 0.0429, "GMRAG": 1}, {"SKU": "MW-DEN-48702", "ProductName": "Wide-Leg Denim Jacket", "Category": "Denim", "Units": 3209, "Sales": 112577.25, "YoY": null, "GM": 0.452136, "DiscRate": 0.043052, "GMRAG": 1}, {"SKU": "MW-SHI-14285", "ProductName": "Washed Overshirt", "Category": "Shirts", "Units": 5208, "Sales": 107961.71, "YoY": 3.557479, "GM": 0.420163, "DiscRate": 0.042937, "GMRAG": 1}, {"SKU": "WW-DRE-52592", "ProductName": "Cropped Shirt Dress", "Category": "Dresses", "Units": 5133, "Sales": 106302.75, "YoY": null, "GM": 0.494922, "DiscRate": 0.043875, "GMRAG": 1}, {"SKU": "MW-OUT-77429", "ProductName": "Pleated Parka", "Category": "Outerwear", "Units": 1979, "Sales": 105501.43, "YoY": null, "GM": 0.440635, "DiscRate": 0.044957, "GMRAG": 1}, {"SKU": "WW-DEN-55984", "ProductName": "Wool-Blend Denim Jacket", "Category": "Denim", "Units": 3334, "Sales": 103225.62, "YoY": null, "GM": 0.466757, "DiscRate": 0.047045, "GMRAG": 1}, {"SKU": "WW-KNI-85360", "ProductName": "Textured Roll Neck", "Category": "Knitwear", "Units": 3019, "Sales": 100858.81, "YoY": null, "GM": 0.458813, "DiscRate": 0.045212, "GMRAG": 1}, {"SKU": "WW-TOP-57512", "ProductName": "Oversized Blouse", "Category": "Tops", "Units": 4757, "Sales": 98577.08, "YoY": null, "GM": 0.481241, "DiscRate": 0.043281, "GMRAG": 1}, {"SKU": "MW-TSH-65024", "ProductName": "Utility Polo", "Category": "T-Shirts", "Units": 6151, "Sales": 97969.97, "YoY": null, "GM": 0.497096, "DiscRate": 0.043968, "GMRAG": 1}, {"SKU": "WW-KNI-63441", "ProductName": "Organic Cardigan", "Category": "Knitwear", "Units": 3308, "Sales": 94987.41, "YoY": -0.22479, "GM": 0.458113, "DiscRate": 0.042532, "GMRAG": 1}, {"SKU": "WW-OUT-19541", "ProductName": "Utility Parka", "Category": "Outerwear", "Units": 2156, "Sales": 87665.71, "YoY": null, "GM": 0.444926, "DiscRate": 0.043039, "GMRAG": 1}, {"SKU": "MW-DEN-43936", "ProductName": "Washed Straight Jeans", "Category": "Denim", "Units": 2627, "Sales": 85814.41, "YoY": -0.246492, "GM": 0.460913, "DiscRate": 0.043726, "GMRAG": 1}, {"SKU": "MW-OUT-77751", "ProductName": "Wide-Leg Trench Coat", "Category": "Outerwear", "Units": 1284, "Sales": 84962.37, "YoY": null, "GM": 0.368597, "DiscRate": 0.043232, "GMRAG": 3}, {"SKU": "FW-BOO-11224", "ProductName": "Quilted Chelsea Boot", "Category": "Boots", "Units": 1860, "Sales": 82699.6, "YoY": 0.911892, "GM": 0.381946, "DiscRate": 0.047104, "GMRAG": 2}, {"SKU": "WW-KNI-20706", "ProductName": "Organic Roll Neck", "Category": "Knitwear", "Units": 2011, "Sales": 76650.83, "YoY": -0.241029, "GM": 0.431994, "DiscRate": 0.046867, "GMRAG": 1}, {"SKU": "WW-OUT-31589", "ProductName": "Utility Parka", "Category": "Outerwear", "Units": 1518, "Sales": 71482.37, "YoY": -0.306766, "GM": 0.411126, "DiscRate": 0.042111, "GMRAG": 1}, {"SKU": "MW-KNI-67211", "ProductName": "Ribbed Cardigan", "Category": "Knitwear", "Units": 2010, "Sales": 67290.23, "YoY": 1.910814, "GM": 0.453667, "DiscRate": 0.04322, "GMRAG": 1}, {"SKU": "FW-SAN-35478", "ProductName": "Washed Slider", "Category": "Sandals", "Units": 3088, "Sales": 63899.22, "YoY": null, "GM": 0.401723, "DiscRate": 0.044656, "GMRAG": 1}, {"SKU": "WW-DEN-62570", "ProductName": "Organic Denim Jacket", "Category": "Denim", "Units": 1612, "Sales": 56466.71, "YoY": null, "GM": 0.451311, "DiscRate": 0.044491, "GMRAG": 1}, {"SKU": "AC-HAT-99182", "ProductName": "Striped Scarf", "Category": "Hats & Scarves", "Units": 3748, "Sales": 53723.16, "YoY": null, "GM": 0.537458, "DiscRate": 0.043774, "GMRAG": 1}, {"SKU": "AC-BAG-33454", "ProductName": "Washed Backpack", "Category": "Bags", "Units": 2340, "Sales": 52408.0, "YoY": null, "GM": 0.462864, "DiscRate": 0.039598, "GMRAG": 1}, {"SKU": "MW-KNI-86265", "ProductName": "Cropped Jumper", "Category": "Knitwear", "Units": 1608, "Sales": 49725.18, "YoY": 1.830457, "GM": 0.447671, "DiscRate": 0.048211, "GMRAG": 1}, {"SKU": "MW-KNI-53533", "ProductName": "Organic Roll Neck", "Category": "Knitwear", "Units": 1782, "Sales": 49717.28, "YoY": null, "GM": 0.38709, "DiscRate": 0.04322, "GMRAG": 2}, {"SKU": "MW-OUT-32425", "ProductName": "Washed Puffer Jacket", "Category": "Outerwear", "Units": 783, "Sales": 49037.17, "YoY": -0.575164, "GM": 0.377747, "DiscRate": 0.048651, "GMRAG": 3}, {"SKU": "WW-OUT-67849", "ProductName": "Textured Parka", "Category": "Outerwear", "Units": 569, "Sales": 45986.48, "YoY": null, "GM": 0.430338, "DiscRate": 0.049067, "GMRAG": 1}, {"SKU": "AC-BAG-83745", "ProductName": "Wide-Leg Crossbody Bag", "Category": "Bags", "Units": 1493, "Sales": 41751.89, "YoY": null, "GM": 0.514037, "DiscRate": 0.040977, "GMRAG": 1}, {"SKU": "KW-KID-65650", "ProductName": "Cropped Kids Dungarees", "Category": "Kids Denim", "Units": 1792, "Sales": 39908.39, "YoY": -0.250866, "GM": 0.383933, "DiscRate": 0.045013, "GMRAG": 2}, {"SKU": "MW-OUT-11962", "ProductName": "Soft-Touch Trench Coat", "Category": "Outerwear", "Units": 545, "Sales": 39463.13, "YoY": null, "GM": 0.423694, "DiscRate": 0.045109, "GMRAG": 1}, {"SKU": "WW-OUT-98382", "ProductName": "Quilted Parka", "Category": "Outerwear", "Units": 849, "Sales": 39288.94, "YoY": -0.36414, "GM": 0.486567, "DiscRate": 0.042484, "GMRAG": 1}, {"SKU": "HM-BED-32868", "ProductName": "Washed Throw", "Category": "Bedding", "Units": 827, "Sales": 37536.23, "YoY": 0.273664, "GM": 0.505601, "DiscRate": 0.044253, "GMRAG": 1}, {"SKU": "MW-KNI-31014", "ProductName": "Textured Jumper", "Category": "Knitwear", "Units": 846, "Sales": 36939.07, "YoY": null, "GM": 0.439116, "DiscRate": 0.047279, "GMRAG": 1}, {"SKU": "KW-KID-59597", "ProductName": "Utility Kids Puffer", "Category": "Kids Outerwear", "Units": 2295, "Sales": 36438.92, "YoY": -0.29571, "GM": 0.418675, "DiscRate": 0.046967, "GMRAG": 1}, {"SKU": "FW-TRA-76485", "ProductName": "Textured Chunky Trainer", "Category": "Trainers", "Units": 561, "Sales": 35799.14, "YoY": 0.568854, "GM": 0.364394, "DiscRate": 0.042708, "GMRAG": 3}, {"SKU": "WW-DRE-88445", "ProductName": "Wide-Leg Wrap Dress", "Category": "Dresses", "Units": 649, "Sales": 34735.58, "YoY": -0.204203, "GM": 0.451437, "DiscRate": 0.041174, "GMRAG": 1}, {"SKU": "HM-BED-21875", "ProductName": "Relaxed Throw", "Category": "Bedding", "Units": 833, "Sales": 33841.19, "YoY": null, "GM": 0.454532, "DiscRate": 0.043877, "GMRAG": 1}, {"SKU": "FW-SAN-48232", "ProductName": "Cropped Strappy Sandal", "Category": "Sandals", "Units": 1533, "Sales": 32874.48, "YoY": null, "GM": 0.397516, "DiscRate": 0.046486, "GMRAG": 2}, {"SKU": "MW-SHI-92839", "ProductName": "Striped Oxford Shirt", "Category": "Shirts", "Units": 1759, "Sales": 32139.86, "YoY": 3.602085, "GM": 0.46365, "DiscRate": 0.046364, "GMRAG": 1}, {"SKU": "AC-BAG-32739", "ProductName": "Pleated Tote", "Category": "Bags", "Units": 784, "Sales": 31225.12, "YoY": null, "GM": 0.495078, "DiscRate": 0.043976, "GMRAG": 1}, {"SKU": "MW-DEN-25533", "ProductName": "Relaxed Denim Jacket", "Category": "Denim", "Units": 594, "Sales": 29430.38, "YoY": null, "GM": 0.440521, "DiscRate": 0.04092, "GMRAG": 1}, {"SKU": "KW-KID-36371", "ProductName": "Pleated Kids Puffer", "Category": "Kids Outerwear", "Units": 577, "Sales": 26435.45, "YoY": null, "GM": 0.403693, "DiscRate": 0.052031, "GMRAG": 1}, {"SKU": "WW-TOP-40153", "ProductName": "Linen Blouse", "Category": "Tops", "Units": 1561, "Sales": 24790.56, "YoY": -0.595708, "GM": 0.479888, "DiscRate": 0.046746, "GMRAG": 1}, {"SKU": "MW-OUT-26351", "ProductName": "Ribbed Trench Coat", "Category": "Outerwear", "Units": 553, "Sales": 23959.85, "YoY": -0.578018, "GM": 0.474231, "DiscRate": 0.036963, "GMRAG": 1}, {"SKU": "HM-BED-34301", "ProductName": "Striped Throw", "Category": "Bedding", "Units": 1490, "Sales": 23717.62, "YoY": 0.286369, "GM": 0.503074, "DiscRate": 0.044546, "GMRAG": 1}, {"SKU": "WW-DEN-22693", "ProductName": "Utility Denim Jacket", "Category": "Denim", "Units": 674, "Sales": 23526.65, "YoY": -0.549012, "GM": 0.431044, "DiscRate": 0.047845, "GMRAG": 1}, {"SKU": "FW-SAN-90360", "ProductName": "Wool-Blend Slider", "Category": "Sandals", "Units": 1275, "Sales": 23382.19, "YoY": -0.153515, "GM": 0.423632, "DiscRate": 0.042851, "GMRAG": 1}], "storeBottom10": [{"StoreName": "Coventry Cathedral Lanes", "Sales": 58642.88, "Target": 67287.23, "vsTarget": 0.871531, "Variance": -8644.35, "vsTargetRAG": 3}, {"StoreName": "Croydon Whitgift", "Sales": 87758.62, "Target": 94202.13, "vsTarget": 0.931599, "Variance": -6443.51, "vsTargetRAG": 3}, {"StoreName": "Manchester Arndale", "Sales": 190576.43, "Target": 201861.7, "vsTarget": 0.944094, "Variance": -11285.27, "vsTargetRAG": 3}, {"StoreName": "Leeds Briggate", "Sales": 115385.96, "Target": 121117.02, "vsTarget": 0.952682, "Variance": -5731.06, "vsTargetRAG": 2}, {"StoreName": "Birmingham Bullring", "Sales": 167935.09, "Target": 174946.81, "vsTarget": 0.959921, "Variance": -7011.72, "vsTargetRAG": 2}, {"StoreName": "Glasgow Buchanan St", "Sales": 151705.95, "Target": 154760.64, "vsTarget": 0.980262, "Variance": -3054.69, "vsTargetRAG": 2}, {"StoreName": "Brent Cross", "Sales": 139293.53, "Target": 134574.47, "vsTarget": 1.035067, "Variance": 4719.06, "vsTargetRAG": 1}, {"StoreName": "Leicester Highcross", "Sales": 94333.61, "Target": 90837.77, "vsTarget": 1.038484, "Variance": 3495.84, "vsTargetRAG": 1}, {"StoreName": "Oxford Street", "Sales": 318630.8, "Target": 302792.55, "vsTarget": 1.052307, "Variance": 15838.25, "vsTargetRAG": 1}, {"StoreName": "Online Store", "Sales": 1942602.18, "Target": 1837500.01, "vsTarget": 1.057198, "Variance": 105102.17, "vsTargetRAG": 1}], "storeLeague": [{"StoreName": "Coventry Cathedral Lanes", "Region": "Midlands", "IsLFL": true, "Sales": 58642.88, "Target": 67287.23, "vsTarget": 0.871531, "vsTargetRAG": 3, "YoY": -0.041399, "GM": 0.435503, "ABV": 39.516765}, {"StoreName": "Croydon Whitgift", "Region": "London", "IsLFL": true, "Sales": 87758.62, "Target": 94202.13, "vsTarget": 0.931599, "vsTargetRAG": 3, "YoY": 0.033819, "GM": 0.434918, "ABV": 38.796914}, {"StoreName": "Manchester Arndale", "Region": "North West", "IsLFL": true, "Sales": 190576.43, "Target": 201861.7, "vsTarget": 0.944094, "vsTargetRAG": 3, "YoY": 0.052569, "GM": 0.43346, "ABV": 40.393478}, {"StoreName": "Leeds Briggate", "Region": "Midlands", "IsLFL": true, "Sales": 115385.96, "Target": 121117.02, "vsTarget": 0.952682, "vsTargetRAG": 2, "YoY": 0.046195, "GM": 0.437135, "ABV": 39.637911}, {"StoreName": "Birmingham Bullring", "Region": "Midlands", "IsLFL": true, "Sales": 167935.09, "Target": 174946.81, "vsTarget": 0.959921, "vsTargetRAG": 2, "YoY": 0.032538, "GM": 0.433993, "ABV": 39.255514}, {"StoreName": "Glasgow Buchanan St", "Region": "Scotland", "IsLFL": true, "Sales": 151705.95, "Target": 154760.64, "vsTarget": 0.980262, "vsTargetRAG": 2, "YoY": 0.042093, "GM": 0.435317, "ABV": 38.968906}, {"StoreName": "Brent Cross", "Region": "London", "IsLFL": true, "Sales": 139293.53, "Target": 134574.47, "vsTarget": 1.035067, "vsTargetRAG": 1, "YoY": 0.018447, "GM": 0.434103, "ABV": 40.107553}, {"StoreName": "Leicester Highcross", "Region": "Midlands", "IsLFL": true, "Sales": 94333.61, "Target": 90837.77, "vsTarget": 1.038484, "vsTargetRAG": 1, "YoY": 0.04639, "GM": 0.436839, "ABV": 39.76965}, {"StoreName": "Oxford Street", "Region": "London", "IsLFL": true, "Sales": 318630.8, "Target": 302792.55, "vsTarget": 1.052307, "vsTargetRAG": 1, "YoY": 0.044817, "GM": 0.43425, "ABV": 40.844866}, {"StoreName": "Online Store", "Region": "Online", "IsLFL": true, "Sales": 1942602.18, "Target": 1837500.01, "vsTarget": 1.057198, "vsTargetRAG": 1, "YoY": 0.129732, "GM": 0.433665, "ABV": 51.881585}, {"StoreName": "Nottingham Victoria", "Region": "Midlands", "IsLFL": true, "Sales": 107069.26, "Target": 100930.85, "vsTarget": 1.060818, "vsTargetRAG": 1, "YoY": 0.121131, "GM": 0.431378, "ABV": 40.05584}, {"StoreName": "Liverpool One", "Region": "North West", "IsLFL": true, "Sales": 157469.59, "Target": 148031.91, "vsTarget": 1.063754, "vsTargetRAG": 1, "YoY": 0.014626, "GM": 0.434779, "ABV": 39.875814}, {"StoreName": "Aberdeen Union Sq", "Region": "Scotland", "IsLFL": true, "Sales": 75496.29, "Target": 70651.6, "vsTarget": 1.068572, "vsTargetRAG": 1, "YoY": 0.067204, "GM": 0.43196, "ABV": 41.322545}, {"StoreName": "Fort Kinnaird", "Region": "Scotland", "IsLFL": true, "Sales": 82896.24, "Target": 77380.32, "vsTarget": 1.071283, "vsTargetRAG": 1, "YoY": -0.010507, "GM": 0.435062, "ABV": 39.21298}, {"StoreName": "Merry Hill", "Region": "Midlands", "IsLFL": true, "Sales": 112482.75, "Target": 104295.21, "vsTarget": 1.078504, "vsTargetRAG": 1, "YoY": 0.071405, "GM": 0.432531, "ABV": 39.564808}, {"StoreName": "Reading Oracle", "Region": "South East", "IsLFL": true, "Sales": 112145.19, "Target": 100930.85, "vsTarget": 1.111109, "vsTargetRAG": 1, "YoY": 0.066303, "GM": 0.433922, "ABV": 40.339996}, {"StoreName": "Edinburgh Princes St", "Region": "Scotland", "IsLFL": true, "Sales": 157406.91, "Target": 141303.19, "vsTarget": 1.113966, "vsTargetRAG": 1, "YoY": 0.094387, "GM": 0.432819, "ABV": 39.971282}, {"StoreName": "Brighton Churchill Sq", "Region": "South East", "IsLFL": true, "Sales": 135048.23, "Target": 121117.02, "vsTarget": 1.115023, "vsTargetRAG": 1, "YoY": 0.081862, "GM": 0.433573, "ABV": 39.110405}, {"StoreName": "Covent Garden", "Region": "London", "IsLFL": false, "Sales": 208753.3, "Target": 185039.89, "vsTarget": 1.128153, "vsTargetRAG": 1, "YoY": 0.063895, "GM": 0.434856, "ABV": 39.365133}, {"StoreName": "Westfield Stratford", "Region": "London", "IsLFL": true, "Sales": 190289.36, "Target": 168218.09, "vsTarget": 1.131206, "vsTargetRAG": 1, "YoY": 0.026839, "GM": 0.434833, "ABV": 40.035632}, {"StoreName": "Guildford High St", "Region": "South East", "IsLFL": true, "Sales": 91944.15, "Target": 80744.68, "vsTarget": 1.138702, "vsTargetRAG": 1, "YoY": 0.086039, "GM": 0.432605, "ABV": 39.716695}, {"StoreName": "Trafford Centre", "Region": "North West", "IsLFL": true, "Sales": 186159.18, "Target": 161489.36, "vsTarget": 1.152764, "vsTargetRAG": 1, "YoY": 0.088985, "GM": 0.435243, "ABV": 39.982642}, {"StoreName": "Bluewater", "Region": "South East", "IsLFL": true, "Sales": 179098.1, "Target": 154760.64, "vsTarget": 1.157259, "vsTargetRAG": 1, "YoY": 0.038732, "GM": 0.433821, "ABV": 40.492449}, {"StoreName": "Bicester Village", "Region": "South East", "IsLFL": true, "Sales": 127047.82, "Target": 107659.57, "vsTarget": 1.180088, "vsTargetRAG": 1, "YoY": 0.019551, "GM": 0.433203, "ABV": 39.431353}, {"StoreName": "Cheshire Oaks", "Region": "North West", "IsLFL": true, "Sales": 118663.6, "Target": 97566.49, "vsTarget": 1.216233, "vsTargetRAG": 1, "YoY": 0.07676, "GM": 0.435871, "ABV": 40.680014}], "regionChannel": [{"Region": "London", "ChannelName": "Store", "Sales": 944725.61, "Orders": 23592, "ABV": 40.044321, "ABVRAG": 2}, {"Region": "Midlands", "ChannelName": "Store", "Sales": 655849.55, "Orders": 16561, "ABV": 39.60205, "ABVRAG": 3}, {"Region": "North West", "ChannelName": "Store", "Sales": 652868.8, "Orders": 16240, "ABV": 40.201281, "ABVRAG": 2}, {"Region": "Online", "ChannelName": "Click & Collect", "Sales": 533669.98, "Orders": 11376, "ABV": 46.911918, "ABVRAG": 1}, {"Region": "Online", "ChannelName": "Online", "Sales": 1408932.2, "Orders": 26067, "ABV": 54.050416, "ABVRAG": 1}, {"Region": "Scotland", "ChannelName": "Store", "Sales": 467505.39, "Orders": 11772, "ABV": 39.713336, "ABVRAG": 3}, {"Region": "South East", "ChannelName": "Store", "Sales": 645283.49, "Orders": 16193, "ABV": 39.849533, "ABVRAG": 3}], "regionTotals": [{"Region": "London", "Sales": 944725.61, "Orders": 23592, "ABV": 40.044321}, {"Region": "Midlands", "Sales": 655849.55, "Orders": 16561, "ABV": 39.60205}, {"Region": "North West", "Sales": 652868.8, "Orders": 16240, "ABV": 40.201281}, {"Region": "Online", "Sales": 1942602.18, "Orders": 37443, "ABV": 51.881585}, {"Region": "Scotland", "Sales": 467505.39, "Orders": 11772, "ABV": 39.713336}, {"Region": "South East", "Sales": 645283.49, "Orders": 16193, "ABV": 39.849533}], "channelTotals": [{"ChannelName": "Click & Collect", "Sales": 533669.98, "Orders": 11376, "ABV": 46.911918}, {"ChannelName": "Online", "Sales": 1408932.2, "Orders": 26067, "ABV": 54.050416}, {"ChannelName": "Store", "Sales": 3366232.84, "Orders": 84358, "ABV": 39.904133}]};
+const C = { primary: "#4F46E5", secondary: "#312E81", accent: "#818CF8", grey: "#9CA3AF", rule: "#E5E7EB",
+            muted: "#6B7280", text: "#1F2937", good: "#15803D", neutral: "#B45309", bad: "#B91C1C",
+            series: ["#312E81", "#4F46E5", "#818CF8", "#A5B4FC", "#6366F1", "#3730A3", "#9CA3AF"] };
+const RAG = { 1: ["●", "Green", "rag1"], 2: ["▲", "Amber", "rag2"], 3: ["■", "Red", "rag3"] };
+const ragColour = r => r === 1 ? C.good : r === 2 ? C.neutral : C.bad;
+const gbp0 = v => v == null ? "" : (v < 0 ? "-£" : "£") + Math.abs(Math.round(v)).toLocaleString("en-GB");
+const gbp2 = v => v == null ? "" : (v < 0 ? "-£" : "£") + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const gbpM = v => "£" + (v / 1e6).toFixed(2) + "M";
+const gbpK = v => "£" + Math.round(v / 1e3).toLocaleString("en-GB") + "K";
+const pct = (v, d = 1) => v == null ? "" : (v * 100).toFixed(d) + "%";
+const spct = v => v == null ? "" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const ragTag = r => r ? `<span class="rag ${RAG[r][2]}">${RAG[r][0]} ${RAG[r][1]}</span>` : "";
+
+function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+function note(stage, x, y, text) { stage.insertAdjacentHTML("beforeend", `<span class="note" style="left:${x}px;top:${y}px">${text}</span>`); }
+function panel(stage, x, y, w, h, title, sub, id) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs panel" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+    <div class="ptitle">${title}</div><div class="psub">${sub}</div><div id="${id}" style="margin-top:6px"></div></div>`);
+  return document.getElementById(id);
+}
+
+function masthead(stage, ref, title) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs band"></div>
+    <div class="abs brand">Retail Trading <span>&amp; Merchandising Performance</span></div>
+    <div class="abs ref">${ref}</div><h1 class="abs">${title}</h1>
+    <div class="abs period">${A.periodLabel} &middot; latest complete month &middot; synthetic data</div>`);
+  note(stage, 24, 120, "textbox title · shape bound to [Selected Period Label]");
+}
+function dropdown(stage, x, y, w, label, value, field) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px">
+    <div class="slabel">${label}</div><div class="dd"><span>${value}</span><span>&#9662;</span></div></div>`);
+  note(stage, x, y - 14, `slicer dropdown · ${field}`);
+}
+function buttons(stage, x, y, w, label, items, on, field) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px">
+    <div class="slabel">${label}</div><div class="seg">${items.map(i => `<div class="${i === on ? "on" : ""}">${i}</div>`).join("")}</div></div>`);
+  note(stage, x, y - 14, `advancedSlicerVisual (buttons) · ${field}`);
+}
+
+// ------------------------------------------------------------------ charts (SVG)
+function lineChart(host, w, h, rows, series, fmt, opts = {}) {
+  const pad = { l: 56, r: 64, t: 18, b: 26 };
+  const vals = rows.flatMap(r => series.map(s => r[s.key])).filter(v => v != null);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (opts.zeroBase) lo = 0; const span = hi - lo; lo -= span * .12; hi += span * .12;
+  const X = i => pad.l + i * (w - pad.l - pad.r) / (rows.length - 1);
+  const Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="10.5">`;
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.rule}"/>
+    <text x="${pad.l - 6}" y="${Y(v) + 3}" text-anchor="end" fill="${C.muted}">${fmt(v)}</text>`; }
+  rows.forEach((r, i) => { if (i % 2 === 0 || i === rows.length - 1) s += `<text x="${X(i)}" y="${h - 8}" text-anchor="middle" fill="${C.muted}">${r.label}</text>`; });
+  series.forEach(se => {
+    const pts = rows.map((r, i) => r[se.key] == null ? null : `${X(i)},${Y(r[se.key])}`).filter(Boolean).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${se.colour}" stroke-width="${se.width || 2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/>`;
+  });
+  const last = rows[rows.length - 1], main = series[0];
+  s += `<circle cx="${X(rows.length - 1)}" cy="${Y(last[main.key])}" r="3.5" fill="${main.colour}"/>
+        <text x="${X(rows.length - 1) + 8}" y="${Y(last[main.key]) + 4}" fill="${C.text}" font-weight="700" font-size="11.5">${opts.lastFmt(last[main.key])}</text>`;
+  s += `<g transform="translate(${pad.l},4)">${series.map((se, i) => `<line x1="${i * 120}" x2="${i * 120 + 18}" y1="0" y2="0" stroke="${se.colour}" stroke-width="2" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/><text x="${i * 120 + 23}" y="3.5" fill="${C.muted}">${se.name}</text>`).join("")}</g>`;
+  return host.innerHTML = s + "</svg>";
+}
+function hbar(host, w, rows, key, labelKey, fmt, colourFn, refLine) {
+  const rowH = Math.min(26, (host.parentNode.clientHeight - 60) / rows.length), lab = 150, valW = 54;
+  const max = Math.max(...rows.map(r => r[key]), refLine || 0) * 1.05;
+  const X = v => lab + v / max * (w - lab - valW);
+  let s = `<svg width="${w}" height="${rowH * rows.length + 8}" font-family="Segoe UI" font-size="11">`;
+  rows.forEach((r, i) => { const y = i * rowH;
+    s += `<text x="${lab - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" fill="${C.text}">${r[labelKey]}</text>
+      <rect x="${lab}" y="${y + 3}" width="${X(r[key]) - lab}" height="${rowH - 7}" rx="2" fill="${colourFn(r)}"/>
+      <text x="${X(r[key]) + 5}" y="${y + rowH / 2 + 4}" fill="${C.text}" font-weight="600">${fmt(r[key])}</text>`; });
+  if (refLine) s += `<line x1="${X(refLine)}" x2="${X(refLine)}" y1="0" y2="${rowH * rows.length}" stroke="${C.text}" stroke-dasharray="3 3"/>
+      <text x="${X(refLine) + 3}" y="${rowH * rows.length + 7}" fill="${C.muted}" font-size="9.5">${fmt(refLine)}</text>`;
+  host.innerHTML = s + "</svg>";
+}
+function donut(host, w, h, rows) {
+  const cx = w / 2 - 70, cy = h / 2 + 4, R = Math.min(h / 2 - 8, 92), r0 = R * .62; let a = -Math.PI / 2;
+  const total = rows.reduce((t, r) => t + r.Sales, 0); let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="11.5">`;
+  rows.forEach((r, i) => { const a2 = a + r.Sales / total * Math.PI * 2, big = a2 - a > Math.PI ? 1 : 0;
+    const p = (rr, t) => `${cx + rr * Math.cos(t)},${cy + rr * Math.sin(t)}`;
+    s += `<path d="M${p(R, a)} A${R},${R} 0 ${big} 1 ${p(R, a2)} L${p(r0, a2)} A${r0},${r0} 0 ${big} 0 ${p(r0, a)}Z" fill="${C.series[i]}" stroke="#fff" stroke-width="2"/>`;
+    const m = (a + a2) / 2; s += `<text x="${cx + (R + 14) * Math.cos(m)}" y="${cy + (R + 14) * Math.sin(m) + 4}" text-anchor="${Math.cos(m) > 0 ? "start" : "end"}" fill="${C.text}" font-weight="600">${pct(r.Share, 0)}</text>`;
+    a = a2; });
+  s += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.text}">${gbpM(total)}</text><text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="${C.muted}" font-size="10.5">net sales</text>`;
+  rows.forEach((r, i) => { const y = 40 + i * 44;
+    s += `<rect x="${w - 140}" y="${y}" width="10" height="10" rx="2" fill="${C.series[i]}"/><text x="${w - 124}" y="${y + 9}" fill="${C.text}" font-weight="600">${r.ChannelName}</text>
+      <text x="${w - 124}" y="${y + 25}" fill="${C.muted}" font-size="10.5">${gbpK(r.Sales)} · ${spct(r.YoY)} YoY</text>`; });
+  host.innerHTML = s + "</svg>";
+}
+function scatter(host, w, h, rows) {
+  const pad = { l: 46, r: 16, t: 10, b: 30 };
+  const xs = rows.map(r => r.Sales), ys = rows.map(r => r.GM), us = rows.map(r => r.Units);
+  const xmax = Math.max(...xs) * 1.08, ylo = Math.min(...ys, .4) - .03, yhi = Math.max(...ys) + .03, umax = Math.max(...us);
+  const X = v => pad.l + v / xmax * (w - pad.l - pad.r), Y = v => pad.t + (yhi - v) / (yhi - ylo) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="10.5">`;
+  for (let k = 0; k <= 4; k++) { const v = ylo + (yhi - ylo) * k / 4; s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.rule}"/><text x="${pad.l - 5}" y="${Y(v) + 3}" text-anchor="end" fill="${C.muted}">${pct(v, 0)}</text>`; }
+  for (let k = 0; k <= 4; k++) { const v = xmax * k / 4; s += `<text x="${X(v)}" y="${h - 14}" text-anchor="middle" fill="${C.muted}">${gbpK(v)}</text>`; }
+  s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(.4)}" y2="${Y(.4)}" stroke="${C.text}" stroke-dasharray="4 3"/><text x="${w - pad.r}" y="${Y(.4) - 4}" text-anchor="end" fill="${C.muted}">40% target</text>`;
+  rows.slice().sort((a, b) => b.Units - a.Units).forEach(r => { const rad = 4 + 14 * Math.sqrt(r.Units / umax);
+    s += `<circle cx="${X(r.Sales)}" cy="${Y(r.GM)}" r="${rad}" fill="${ragColour(r.GMRAG)}" fill-opacity=".55" stroke="${ragColour(r.GMRAG)}"/>`;
+    if (r.Sales > xmax * .14 || r.GM < .38) s += `<text x="${X(r.Sales) + rad + 3}" y="${Y(r.GM) + 4}" fill="${C.text}">${r.Category}</text>`; });
+  s += `<text x="${w / 2}" y="${h - 1}" text-anchor="middle" fill="${C.muted}" font-size="10">Net sales → (bubble size = units sold)</text>`;
+  host.innerHTML = s + "</svg>";
+}
+function columns(host, w, h, rows, key, labelKey) {
+  const pad = { l: 10, r: 10, t: 22, b: 28 }, n = rows.length, bw = (w - pad.l - pad.r) / n;
+  const max = Math.max(...rows.map(r => r[key])) * 1.15, Y = v => pad.t + (1 - v / max) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="11">`;
+  rows.forEach((r, i) => { const x = pad.l + i * bw + bw * .18;
+    s += `<rect x="${x}" y="${Y(r[key])}" width="${bw * .64}" height="${h - pad.b - Y(r[key])}" rx="2" fill="${C.primary}"/>
+      <text x="${x + bw * .32}" y="${Y(r[key]) - 5}" text-anchor="middle" font-weight="600" fill="${C.text}">${pct(r[key])}</text>
+      <text x="${x + bw * .32}" y="${h - 10}" text-anchor="middle" fill="${C.muted}">${r[labelKey]}</text>`; });
+  host.innerHTML = s + "</svg>";
+}
+function table(host, cols, rows, opts = {}) {
+  host.innerHTML = `<div class="scroll" style="height:${opts.height}px"><table><thead><tr>${cols.map(c => `<th class="${c.left ? "l" : ""}">${c.name}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr class="${r._total ? "total" : ""}">${cols.map(c => `<td class="${c.left ? "l" : ""}">${c.fmt(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function kpiCard(stage, x, y, w, h, label, value, rag, sub1, sub2) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs panel card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:12px 16px 12px 20px">
+    <div class="kbar" style="background:${ragColour(rag)}"></div>
+    <div style="display:flex;justify-content:space-between"><span class="klabel">${label}</span>${ragTag(rag)}</div>
+    <div class="kvalue">${value}</div><div class="ksub">${sub1}</div><div class="ksub">${sub2}</div></div>`);
+}
+
+// ------------------------------------------------------------------ pages
+const months = ["Jan 2026", "Oct 2026"];
+function page1(stage) {
+  masthead(stage, "01 / EXECUTIVE SUMMARY", "Executive Summary");
+  dropdown(stage, 720, 72, 170, "Month", A.monthLabel, "DimDate[MonthYear], single select");
+  dropdown(stage, 906, 72, 170, "Region", "All", "DimStore[Region]");
+  buttons(stage, 1092, 72, 324, "Channel", ["All", "Store", "Online", "Click & Collect"], "All", "DimChannel[ChannelName]");
+  const k = A.kpi, cw = 450, gap = 21;
+  kpiCard(stage, 24, 148, cw, 124, "Net sales", gbp0(k.Sales), k.SalesRAG, `${spct(k.SalesYoY)} vs last year (${gbp0(k.SalesPY)})`, `Target ${gbp0(k.SalesTarget)} · ${pct(k.Sales / k.SalesTarget)} of target`);
+  kpiCard(stage, 24 + cw + gap, 148, cw, 124, "Gross margin", pct(k.GM), k.GMRAG, `${((k.GM - k.GMPY) * 100 >= 0 ? "+" : "") + ((k.GM - k.GMPY) * 100).toFixed(1)} pts vs last year (${pct(k.GMPY)})`, `Target 40.0%`);
+  kpiCard(stage, 24 + 2 * (cw + gap), 148, cw, 124, "Average basket value", gbp2(k.ABV), k.ABVRAG, `${spct(k.ABV / k.ABVPY - 1)} vs last year (${gbp2(k.ABVPY)})`, `Target £42.00 · ${k.Orders.toLocaleString("en-GB")} baskets`);
+  note(stage, 24, 134, "3 × image visual · SVG card measure (value, RAG icon + word, change vs PY)");
+
+  const ln = panel(stage, 24, 288, 920, 290, "Sales vs Last Year - 13 Months", "Net sales by month against last year and target · last 13 complete months, ignores the month slicer", "p1line");
+  lineChart(ln, 894, 236, A.trend, [{ key: "Sales", name: "Net sales", colour: C.primary, width: 2.5 }, { key: "SalesPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "Target", name: "Target", colour: C.secondary, dash: "2 3" }], gbpM, { lastFmt: gbpM });
+  note(stage, 30, 570, "lineChart · relative date filter: last 13 complete months · MonthYear slicer interaction off");
+  const dn = panel(stage, 960, 288, 456, 290, "Sales Mix by Channel", "Share of net sales this month", "p1donut");
+  donut(dn, 430, 236, A.channel.slice().sort((a, b) => b.Sales - a.Sales));
+  note(stage, 966, 570, "donutChart · labels: % of total and category");
+
+  const rb = panel(stage, 24, 594, 688, 282, "Sales vs Target by Region", "Net sales as a share of target · dashed line = 100%", "p1region");
+  hbar(rb, 664, A.region, "vsTarget", "Region", v => pct(v), r => ragColour(r.vsTargetRAG), 1);
+  note(stage, 30, 868, "barChart · fill rule from [Sales vs Target RAG] · constant line 100% · drill-through → Store & Channel");
+  const mx = panel(stage, 728, 594, 688, 282, "Department Scorecard", "Sorted by net sales · RAG on gross margin against the 40% target", "p1dept");
+  const d = A.department.filter(r => r.Department !== "Unknown");
+  table(mx, [{ name: "Department", left: true, fmt: r => r.Department }, { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Sales YoY %", fmt: r => spct(r.YoY) },
+    { name: "Gross margin %", fmt: r => `${ragTag(r.GMRAG).replace(/ (Green|Amber|Red)/, "")} ${pct(r.GM)}` }, { name: "vs target", fmt: r => (r.GMVar >= 0 ? "+" : "") + (r.GMVar * 100).toFixed(1) + " pts" }],
+    [...d, { _total: true, Department: "Total", Sales: A.kpi.Sales, YoY: A.kpi.SalesYoY, GM: A.kpi.GM, GMRAG: A.kpi.GMRAG, GMVar: A.kpi.GM - .4 }], { height: 220 });
+  note(stage, 734, 868, "pivotTable · icon set from [Gross Margin RAG] · drill-through → Merchandise");
+}
+function page2(stage) {
+  masthead(stage, "02 / MERCHANDISE", "Merchandise Performance");
+  dropdown(stage, 720, 66, 150, "Month", A.monthLabel, "DimDate[MonthYear]");
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:886px;top:66px;width:530px"><div class="slabel">Department</div>
+    <div class="chk">${A.department.filter(r => r.Department !== "Unknown").map(r => `<span>${r.Department}</span>`).join("")}</div></div>`);
+  note(stage, 886, 52, "slicer list (horizontal) · DimProduct[Department]");
+  buttons(stage, 720, 112, 696, "", ["All", "SS22", "AW22", "SS23", "AW23", "SS24", "AW24", "SS25", "AW25", "SS26", "AW26"], "All", "DimProduct[Season]");
+
+  const tc = panel(stage, 24, 160, 688, 300, "Top Categories by Sales", "Top 10 categories by net sales this month", "p2cat");
+  hbar(tc, 664, A.categoryTop10, "Sales", "Category", gbpK, () => C.primary);
+  note(stage, 30, 452, "barChart · Top N 10 by [Sales] · labels £K");
+  const sc = panel(stage, 728, 160, 688, 300, "Category Sales vs Margin", "Each bubble is a category · colour = margin RAG · dashed = 40% target", "p2sc");
+  scatter(sc, 664, 246, A.categoryScatter);
+  note(stage, 734, 452, "scatterChart · size [Units Sold] · colour rule from [Gross Margin RAG]");
+
+  const gm = panel(stage, 24, 476, 688, 196, "Gross Margin % Trend vs Target", "Last 13 complete months · ignores the month slicer", "p2gm");
+  A.trend.forEach(r => r.T = .4);
+  lineChart(gm, 664, 146, A.trend, [{ key: "GM", name: "Gross margin %", colour: C.primary, width: 2.5 }, { key: "GMPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "T", name: "Target 40%", colour: C.secondary, dash: "2 3" }], v => pct(v, 0), { lastFmt: v => pct(v) });
+  note(stage, 30, 664, "lineChart · relative date: last 13 complete months");
+  const dc = panel(stage, 728, 476, 688, 196, "Discount Rate by Department", "Discount as a share of gross sales this month", "p2disc");
+  columns(dc, 664, 146, A.department.filter(r => r.Department !== "Unknown").slice().sort((a, b) => b.DiscRate - a.DiscRate), "DiscRate", "Department");
+  note(stage, 734, 664, "columnChart · sorted descending · labels 0.0%");
+
+  const sk = panel(stage, 24, 688, 1392, 188, "SKU Detail", "Top 50 SKUs by net sales this month · scroll for more", "p2sku");
+  table(sk, [{ name: "SKU", left: true, fmt: r => r.SKU }, { name: "Product", left: true, fmt: r => r.ProductName }, { name: "Category", left: true, fmt: r => r.Category },
+    { name: "Units sold", fmt: r => r.Units.toLocaleString("en-GB") }, { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Sales YoY %", fmt: r => spct(r.YoY) },
+    { name: "Gross margin %", fmt: r => `${ragTag(r.GMRAG).replace(/ (Green|Amber|Red)/, "")} ${pct(r.GM)}` }, { name: "Discount rate %", fmt: r => pct(r.DiscRate) }], A.skuTop50, { height: 136 });
+  note(stage, 30, 868, "tableEx · Top N 50 by [Sales] · icon from [Gross Margin RAG]");
+}
+function page3(stage) {
+  masthead(stage, "03 / STORES & CHANNELS", "Store & Channel Performance");
+  dropdown(stage, 720, 72, 170, "Month", A.monthLabel, "DimDate[MonthYear]");
+  dropdown(stage, 906, 72, 170, "Region", "All", "DimStore[Region]");
+  buttons(stage, 1092, 72, 324, "Store format", ["All", "High Street", "Retail Park", "Outlet", "Online"], "All", "DimStore[StoreFormat]");
+
+  const bt = panel(stage, 24, 148, 688, 300, "Stores Furthest Behind Target", "Bottom 10 stores by net sales as a share of target · dashed line = 100%", "p3bot");
+  hbar(bt, 664, A.storeBottom10, "vsTarget", "StoreName", v => pct(v), r => ragColour(r.vsTargetRAG), 1);
+  note(stage, 30, 440, "barChart · Bottom N 10 by [Sales vs Target %] · fill rule from [Sales vs Target RAG]");
+  const ab = panel(stage, 728, 148, 688, 300, "Average Basket Value Trend", "Last 13 complete months · dotted line = £42 target", "p3abv");
+  A.trend.forEach(r => r.T42 = 42);
+  lineChart(ab, 664, 246, A.trend, [{ key: "ABV", name: "Basket value", colour: C.primary, width: 2.5 }, { key: "ABVPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "T42", name: "Target £42", colour: C.secondary, dash: "2 3" }], v => "£" + v.toFixed(0), { lastFmt: gbp2 });
+  note(stage, 734, 440, "lineChart · relative date: last 13 complete months · label £0.00 on last point");
+
+  const rc = panel(stage, 24, 464, 1392, 180, "Region by Channel", "Net sales, baskets and basket value · RAG on basket value against £42", "p3rc");
+  const ch = ["Store", "Online", "Click & Collect"], regions = A.regionTotals.map(r => r.Region);
+  const cell = (rg, c) => A.regionChannel.find(x => x.Region === rg && x.ChannelName === c);
+  const cols = [{ name: "Region", left: true, fmt: r => r.Region }];
+  ch.forEach(c => { cols.push({ name: `${c} · sales`, fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? gbpK(x.Sales) : ""; } },
+                              { name: "baskets", fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? x.Orders.toLocaleString("en-GB") : ""; } },
+                              { name: "basket", fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? `<span class="${RAG[x.ABVRAG || (x.ABV >= 42 ? 1 : x.ABV >= 40 ? 2 : 3)][2]}">${RAG[x.ABVRAG || (x.ABV >= 42 ? 1 : x.ABV >= 40 ? 2 : 3)][0]}</span> ${gbp2(x.ABV)}` : ""; } }); });
+  cols.push({ name: "Total sales", fmt: r => gbpK((r._total ? A.kpi : A.regionTotals.find(t => t.Region === r.Region)).Sales) });
+  table(rc, cols, [...A.regionTotals.slice().sort((a, b) => b.Sales - a.Sales), { _total: true, Region: "Total" }], { height: 130 });
+  note(stage, 30, 636, "pivotTable · rows Region · columns ChannelName · icon from [Average Basket Value RAG] · row subtotals");
+
+  const lg = panel(stage, 24, 660, 1392, 216, "Store League Table", "Every store, sorted by net sales as a share of target, weakest first", "p3league");
+  table(lg, [{ name: "Store", left: true, fmt: r => r.StoreName }, { name: "Region", left: true, fmt: r => r.Region }, { name: "LFL", left: true, fmt: r => r.IsLFL ? "Yes" : "No" },
+    { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Target", fmt: r => gbp0(r.Target) }, { name: "vs target", fmt: r => `${ragTag(r.vsTargetRAG)} ${pct(r.vsTarget)}` },
+    { name: "Sales YoY %", fmt: r => spct(r.YoY) }, { name: "Gross margin %", fmt: r => pct(r.GM) }, { name: "Basket value", fmt: r => gbp2(r.ABV) }], A.storeLeague, { height: 164 });
+  note(stage, 30, 868, "tableEx · sorted by [Sales vs Target %] ascending · icon + word from [Sales vs Target RAG]");
+}
+
+const want = new URLSearchParams(location.search).get("p");
+if (want) document.body.classList.add("single");
+[page1, page2, page3].forEach((fn, i) => {
+  if (want && +want !== i + 1) return;
+  const st = el(`<div class="stage"></div>`); document.getElementById("pages").appendChild(st); fn(st);
+});
+if (new URLSearchParams(location.search).get("clean")) document.body.classList.add("clean");
+document.getElementById("clean").onchange = e => document.body.classList.toggle("clean", e.target.checked);
+</script>
+</body>
+</html>

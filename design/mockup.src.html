@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retail Trading report mockup</title>
+<!--
+  Mockup of the three report pages at the 1440x900 canvas, in the design's Corporate Clean Indigo theme.
+  Numbers are real (synthetic data): design/answer_key.py, injected by design/build_mockup.py.
+  Every block carries a purple note naming the Power BI visual it becomes. ?p=1|2|3 shows one page.
+-->
+<style>
+  :root {
+    --page: #FFFFFF; --card: #FFFFFF; --rule: #E5E7EB; --text: #1F2937; --muted: #6B7280; --primary: #4F46E5;
+    --secondary: #312E81; --accent: #818CF8; --soft: #EEF2FF; --grey: #9CA3AF;
+    --good: #15803D; --neutral: #B45309; --bad: #B91C1C;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9dde6; font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .stage { width: 1440px; height: 900px; position: relative; background: var(--page); margin: 24px auto; overflow: hidden; }
+  body.single .stage { margin: 0; }
+  .abs { position: absolute; }
+  .band { left: 0; top: 0; width: 1440px; height: 52px; background: var(--secondary); }
+  .brand { left: 24px; top: 14px; color: #fff; font: 600 16px "Segoe UI"; letter-spacing: .2px; }
+  .brand span { color: var(--accent); font-weight: 400; }
+  .ref { right: 24px; top: 18px; color: #C7D2FE; font: 700 11px Consolas, monospace; letter-spacing: 2px; }
+  h1 { margin: 0; left: 24px; top: 64px; font-size: 26px; font-weight: 700; color: var(--text); }
+  .period { left: 24px; top: 102px; font-size: 13px; color: var(--muted); }
+  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+  .ptitle { font-size: 14px; font-weight: 600; color: var(--text); }
+  .psub { font-size: 11.3px; color: var(--muted); margin-top: 1px; }
+  .note { position: absolute; font: 600 10px Consolas, monospace; color: #fff; background: #7a3cff;
+          padding: 1px 5px; border-radius: 2px; z-index: 50; pointer-events: none; opacity: .92; white-space: nowrap; }
+  body.clean .note { display: none; }
+  .slabel { font: 700 10.5px "Segoe UI"; color: var(--muted); letter-spacing: .6px; margin-bottom: 3px; text-transform: uppercase; }
+  .dd { border: 1px solid var(--rule); border-radius: 6px; height: 32px; padding: 6px 10px; font-size: 12.5px;
+        display: flex; justify-content: space-between; background: #fff; }
+  .seg { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; height: 32px; background: #fff; }
+  .seg div { flex: 1; display: flex; align-items: center; justify-content: center; font: 600 12px "Segoe UI"; color: var(--text); padding: 0 8px; }
+  .seg div + div { border-left: 1px solid var(--rule); }
+  .seg div.on { background: var(--primary); color: #fff; }
+  .chk { display: flex; gap: 14px; font-size: 12px; align-items: center; height: 32px; }
+  .chk span::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1px solid var(--grey);
+                      border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th { font-weight: 600; color: var(--text); text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--rule);
+       background: #F9FAFB; position: sticky; top: 0; }
+  td { padding: 3px 6px; text-align: right; border-bottom: 1px solid #F1F2F4; color: var(--text); white-space: nowrap; }
+  th.l, td.l { text-align: left; }
+  tr.total td { font-weight: 700; border-top: 1px solid var(--rule); background: #F9FAFB; }
+  .scroll { overflow: hidden; }
+  .rag { font-weight: 600; font-size: 11.5px; }
+  .rag1 { color: var(--good); } .rag2 { color: var(--neutral); } .rag3 { color: var(--bad); }
+  .toolbar { position: fixed; left: 12px; top: 6px; font: 12px "Segoe UI"; z-index: 99; }
+  body.single .toolbar { display: none; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; }
+  .klabel { font: 600 12px "Segoe UI"; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .kvalue { font: 700 34px "Segoe UI"; color: var(--text); line-height: 1.1; }
+  .ksub { font-size: 12.5px; color: var(--muted); }
+  .kbar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="toolbar"><label><input type="checkbox" id="clean"> hide build notes</label></div>
+<div id="pages"></div>
+<script>
+const A = /*DATA*/null;
+const C = { primary: "#4F46E5", secondary: "#312E81", accent: "#818CF8", grey: "#9CA3AF", rule: "#E5E7EB",
+            muted: "#6B7280", text: "#1F2937", good: "#15803D", neutral: "#B45309", bad: "#B91C1C",
+            series: ["#312E81", "#4F46E5", "#818CF8", "#A5B4FC", "#6366F1", "#3730A3", "#9CA3AF"] };
+const RAG = { 1: ["●", "Green", "rag1"], 2: ["▲", "Amber", "rag2"], 3: ["■", "Red", "rag3"] };
+const ragColour = r => r === 1 ? C.good : r === 2 ? C.neutral : C.bad;
+const gbp0 = v => v == null ? "" : (v < 0 ? "-£" : "£") + Math.abs(Math.round(v)).toLocaleString("en-GB");
+const gbp2 = v => v == null ? "" : (v < 0 ? "-£" : "£") + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const gbpM = v => "£" + (v / 1e6).toFixed(2) + "M";
+const gbpK = v => "£" + Math.round(v / 1e3).toLocaleString("en-GB") + "K";
+const pct = (v, d = 1) => v == null ? "" : (v * 100).toFixed(d) + "%";
+const spct = v => v == null ? "" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const ragTag = r => r ? `<span class="rag ${RAG[r][2]}">${RAG[r][0]} ${RAG[r][1]}</span>` : "";
+
+function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+function note(stage, x, y, text) { stage.insertAdjacentHTML("beforeend", `<span class="note" style="left:${x}px;top:${y}px">${text}</span>`); }
+function panel(stage, x, y, w, h, title, sub, id) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs panel" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+    <div class="ptitle">${title}</div><div class="psub">${sub}</div><div id="${id}" style="margin-top:6px"></div></div>`);
+  return document.getElementById(id);
+}
+
+function masthead(stage, ref, title) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs band"></div>
+    <div class="abs brand">Retail Trading <span>&amp; Merchandising Performance</span></div>
+    <div class="abs ref">${ref}</div><h1 class="abs">${title}</h1>
+    <div class="abs period">${A.periodLabel} &middot; latest complete month &middot; synthetic data</div>`);
+  note(stage, 24, 120, "textbox title · shape bound to [Selected Period Label]");
+}
+function dropdown(stage, x, y, w, label, value, field) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px">
+    <div class="slabel">${label}</div><div class="dd"><span>${value}</span><span>&#9662;</span></div></div>`);
+  note(stage, x, y - 14, `slicer dropdown · ${field}`);
+}
+function buttons(stage, x, y, w, label, items, on, field) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px">
+    <div class="slabel">${label}</div><div class="seg">${items.map(i => `<div class="${i === on ? "on" : ""}">${i}</div>`).join("")}</div></div>`);
+  note(stage, x, y - 14, `advancedSlicerVisual (buttons) · ${field}`);
+}
+
+// ------------------------------------------------------------------ charts (SVG)
+function lineChart(host, w, h, rows, series, fmt, opts = {}) {
+  const pad = { l: 56, r: 64, t: 18, b: 26 };
+  const vals = rows.flatMap(r => series.map(s => r[s.key])).filter(v => v != null);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (opts.zeroBase) lo = 0; const span = hi - lo; lo -= span * .12; hi += span * .12;
+  const X = i => pad.l + i * (w - pad.l - pad.r) / (rows.length - 1);
+  const Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="10.5">`;
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.rule}"/>
+    <text x="${pad.l - 6}" y="${Y(v) + 3}" text-anchor="end" fill="${C.muted}">${fmt(v)}</text>`; }
+  rows.forEach((r, i) => { if (i % 2 === 0 || i === rows.length - 1) s += `<text x="${X(i)}" y="${h - 8}" text-anchor="middle" fill="${C.muted}">${r.label}</text>`; });
+  series.forEach(se => {
+    const pts = rows.map((r, i) => r[se.key] == null ? null : `${X(i)},${Y(r[se.key])}`).filter(Boolean).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${se.colour}" stroke-width="${se.width || 2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/>`;
+  });
+  const last = rows[rows.length - 1], main = series[0];
+  s += `<circle cx="${X(rows.length - 1)}" cy="${Y(last[main.key])}" r="3.5" fill="${main.colour}"/>
+        <text x="${X(rows.length - 1) + 8}" y="${Y(last[main.key]) + 4}" fill="${C.text}" font-weight="700" font-size="11.5">${opts.lastFmt(last[main.key])}</text>`;
+  s += `<g transform="translate(${pad.l},4)">${series.map((se, i) => `<line x1="${i * 120}" x2="${i * 120 + 18}" y1="0" y2="0" stroke="${se.colour}" stroke-width="2" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/><text x="${i * 120 + 23}" y="3.5" fill="${C.muted}">${se.name}</text>`).join("")}</g>`;
+  return host.innerHTML = s + "</svg>";
+}
+function hbar(host, w, rows, key, labelKey, fmt, colourFn, refLine) {
+  const rowH = Math.min(26, (host.parentNode.clientHeight - 60) / rows.length), lab = 150, valW = 54;
+  const max = Math.max(...rows.map(r => r[key]), refLine || 0) * 1.05;
+  const X = v => lab + v / max * (w - lab - valW);
+  let s = `<svg width="${w}" height="${rowH * rows.length + 8}" font-family="Segoe UI" font-size="11">`;
+  rows.forEach((r, i) => { const y = i * rowH;
+    s += `<text x="${lab - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" fill="${C.text}">${r[labelKey]}</text>
+      <rect x="${lab}" y="${y + 3}" width="${X(r[key]) - lab}" height="${rowH - 7}" rx="2" fill="${colourFn(r)}"/>
+      <text x="${X(r[key]) + 5}" y="${y + rowH / 2 + 4}" fill="${C.text}" font-weight="600">${fmt(r[key])}</text>`; });
+  if (refLine) s += `<line x1="${X(refLine)}" x2="${X(refLine)}" y1="0" y2="${rowH * rows.length}" stroke="${C.text}" stroke-dasharray="3 3"/>
+      <text x="${X(refLine) + 3}" y="${rowH * rows.length + 7}" fill="${C.muted}" font-size="9.5">${fmt(refLine)}</text>`;
+  host.innerHTML = s + "</svg>";
+}
+function donut(host, w, h, rows) {
+  const cx = w / 2 - 70, cy = h / 2 + 4, R = Math.min(h / 2 - 8, 92), r0 = R * .62; let a = -Math.PI / 2;
+  const total = rows.reduce((t, r) => t + r.Sales, 0); let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="11.5">`;
+  rows.forEach((r, i) => { const a2 = a + r.Sales / total * Math.PI * 2, big = a2 - a > Math.PI ? 1 : 0;
+    const p = (rr, t) => `${cx + rr * Math.cos(t)},${cy + rr * Math.sin(t)}`;
+    s += `<path d="M${p(R, a)} A${R},${R} 0 ${big} 1 ${p(R, a2)} L${p(r0, a2)} A${r0},${r0} 0 ${big} 0 ${p(r0, a)}Z" fill="${C.series[i]}" stroke="#fff" stroke-width="2"/>`;
+    const m = (a + a2) / 2; s += `<text x="${cx + (R + 14) * Math.cos(m)}" y="${cy + (R + 14) * Math.sin(m) + 4}" text-anchor="${Math.cos(m) > 0 ? "start" : "end"}" fill="${C.text}" font-weight="600">${pct(r.Share, 0)}</text>`;
+    a = a2; });
+  s += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.text}">${gbpM(total)}</text><text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="${C.muted}" font-size="10.5">net sales</text>`;
+  rows.forEach((r, i) => { const y = 40 + i * 44;
+    s += `<rect x="${w - 140}" y="${y}" width="10" height="10" rx="2" fill="${C.series[i]}"/><text x="${w - 124}" y="${y + 9}" fill="${C.text}" font-weight="600">${r.ChannelName}</text>
+      <text x="${w - 124}" y="${y + 25}" fill="${C.muted}" font-size="10.5">${gbpK(r.Sales)} · ${spct(r.YoY)} YoY</text>`; });
+  host.innerHTML = s + "</svg>";
+}
+function scatter(host, w, h, rows) {
+  const pad = { l: 46, r: 16, t: 10, b: 30 };
+  const xs = rows.map(r => r.Sales), ys = rows.map(r => r.GM), us = rows.map(r => r.Units);
+  const xmax = Math.max(...xs) * 1.08, ylo = Math.min(...ys, .4) - .03, yhi = Math.max(...ys) + .03, umax = Math.max(...us);
+  const X = v => pad.l + v / xmax * (w - pad.l - pad.r), Y = v => pad.t + (yhi - v) / (yhi - ylo) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="10.5">`;
+  for (let k = 0; k <= 4; k++) { const v = ylo + (yhi - ylo) * k / 4; s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.rule}"/><text x="${pad.l - 5}" y="${Y(v) + 3}" text-anchor="end" fill="${C.muted}">${pct(v, 0)}</text>`; }
+  for (let k = 0; k <= 4; k++) { const v = xmax * k / 4; s += `<text x="${X(v)}" y="${h - 14}" text-anchor="middle" fill="${C.muted}">${gbpK(v)}</text>`; }
+  s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(.4)}" y2="${Y(.4)}" stroke="${C.text}" stroke-dasharray="4 3"/><text x="${w - pad.r}" y="${Y(.4) - 4}" text-anchor="end" fill="${C.muted}">40% target</text>`;
+  rows.slice().sort((a, b) => b.Units - a.Units).forEach(r => { const rad = 4 + 14 * Math.sqrt(r.Units / umax);
+    s += `<circle cx="${X(r.Sales)}" cy="${Y(r.GM)}" r="${rad}" fill="${ragColour(r.GMRAG)}" fill-opacity=".55" stroke="${ragColour(r.GMRAG)}"/>`;
+    if (r.Sales > xmax * .14 || r.GM < .38) s += `<text x="${X(r.Sales) + rad + 3}" y="${Y(r.GM) + 4}" fill="${C.text}">${r.Category}</text>`; });
+  s += `<text x="${w / 2}" y="${h - 1}" text-anchor="middle" fill="${C.muted}" font-size="10">Net sales → (bubble size = units sold)</text>`;
+  host.innerHTML = s + "</svg>";
+}
+function columns(host, w, h, rows, key, labelKey) {
+  const pad = { l: 10, r: 10, t: 22, b: 28 }, n = rows.length, bw = (w - pad.l - pad.r) / n;
+  const max = Math.max(...rows.map(r => r[key])) * 1.15, Y = v => pad.t + (1 - v / max) * (h - pad.t - pad.b);
+  let s = `<svg width="${w}" height="${h}" font-family="Segoe UI" font-size="11">`;
+  rows.forEach((r, i) => { const x = pad.l + i * bw + bw * .18;
+    s += `<rect x="${x}" y="${Y(r[key])}" width="${bw * .64}" height="${h - pad.b - Y(r[key])}" rx="2" fill="${C.primary}"/>
+      <text x="${x + bw * .32}" y="${Y(r[key]) - 5}" text-anchor="middle" font-weight="600" fill="${C.text}">${pct(r[key])}</text>
+      <text x="${x + bw * .32}" y="${h - 10}" text-anchor="middle" fill="${C.muted}">${r[labelKey]}</text>`; });
+  host.innerHTML = s + "</svg>";
+}
+function table(host, cols, rows, opts = {}) {
+  host.innerHTML = `<div class="scroll" style="height:${opts.height}px"><table><thead><tr>${cols.map(c => `<th class="${c.left ? "l" : ""}">${c.name}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr class="${r._total ? "total" : ""}">${cols.map(c => `<td class="${c.left ? "l" : ""}">${c.fmt(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function kpiCard(stage, x, y, w, h, label, value, rag, sub1, sub2) {
+  stage.insertAdjacentHTML("beforeend", `<div class="abs panel card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:12px 16px 12px 20px">
+    <div class="kbar" style="background:${ragColour(rag)}"></div>
+    <div style="display:flex;justify-content:space-between"><span class="klabel">${label}</span>${ragTag(rag)}</div>
+    <div class="kvalue">${value}</div><div class="ksub">${sub1}</div><div class="ksub">${sub2}</div></div>`);
+}
+
+// ------------------------------------------------------------------ pages
+const months = ["Jan 2026", "Oct 2026"];
+function page1(stage) {
+  masthead(stage, "01 / EXECUTIVE SUMMARY", "Executive Summary");
+  dropdown(stage, 720, 72, 170, "Month", A.monthLabel, "DimDate[MonthYear], single select");
+  dropdown(stage, 906, 72, 170, "Region", "All", "DimStore[Region]");
+  buttons(stage, 1092, 72, 324, "Channel", ["All", "Store", "Online", "Click & Collect"], "All", "DimChannel[ChannelName]");
+  const k = A.kpi, cw = 450, gap = 21;
+  kpiCard(stage, 24, 148, cw, 124, "Net sales", gbp0(k.Sales), k.SalesRAG, `${spct(k.SalesYoY)} vs last year (${gbp0(k.SalesPY)})`, `Target ${gbp0(k.SalesTarget)} · ${pct(k.Sales / k.SalesTarget)} of target`);
+  kpiCard(stage, 24 + cw + gap, 148, cw, 124, "Gross margin", pct(k.GM), k.GMRAG, `${((k.GM - k.GMPY) * 100 >= 0 ? "+" : "") + ((k.GM - k.GMPY) * 100).toFixed(1)} pts vs last year (${pct(k.GMPY)})`, `Target 40.0%`);
+  kpiCard(stage, 24 + 2 * (cw + gap), 148, cw, 124, "Average basket value", gbp2(k.ABV), k.ABVRAG, `${spct(k.ABV / k.ABVPY - 1)} vs last year (${gbp2(k.ABVPY)})`, `Target £42.00 · ${k.Orders.toLocaleString("en-GB")} baskets`);
+  note(stage, 24, 134, "3 × image visual · SVG card measure (value, RAG icon + word, change vs PY)");
+
+  const ln = panel(stage, 24, 288, 920, 290, "Sales vs Last Year - 13 Months", "Net sales by month against last year and target · last 13 complete months, ignores the month slicer", "p1line");
+  lineChart(ln, 894, 236, A.trend, [{ key: "Sales", name: "Net sales", colour: C.primary, width: 2.5 }, { key: "SalesPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "Target", name: "Target", colour: C.secondary, dash: "2 3" }], gbpM, { lastFmt: gbpM });
+  note(stage, 30, 570, "lineChart · relative date filter: last 13 complete months · MonthYear slicer interaction off");
+  const dn = panel(stage, 960, 288, 456, 290, "Sales Mix by Channel", "Share of net sales this month", "p1donut");
+  donut(dn, 430, 236, A.channel.slice().sort((a, b) => b.Sales - a.Sales));
+  note(stage, 966, 570, "donutChart · labels: % of total and category");
+
+  const rb = panel(stage, 24, 594, 688, 282, "Sales vs Target by Region", "Net sales as a share of target · dashed line = 100%", "p1region");
+  hbar(rb, 664, A.region, "vsTarget", "Region", v => pct(v), r => ragColour(r.vsTargetRAG), 1);
+  note(stage, 30, 868, "barChart · fill rule from [Sales vs Target RAG] · constant line 100% · drill-through → Store & Channel");
+  const mx = panel(stage, 728, 594, 688, 282, "Department Scorecard", "Sorted by net sales · RAG on gross margin against the 40% target", "p1dept");
+  const d = A.department.filter(r => r.Department !== "Unknown");
+  table(mx, [{ name: "Department", left: true, fmt: r => r.Department }, { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Sales YoY %", fmt: r => spct(r.YoY) },
+    { name: "Gross margin %", fmt: r => `${ragTag(r.GMRAG).replace(/ (Green|Amber|Red)/, "")} ${pct(r.GM)}` }, { name: "vs target", fmt: r => (r.GMVar >= 0 ? "+" : "") + (r.GMVar * 100).toFixed(1) + " pts" }],
+    [...d, { _total: true, Department: "Total", Sales: A.kpi.Sales, YoY: A.kpi.SalesYoY, GM: A.kpi.GM, GMRAG: A.kpi.GMRAG, GMVar: A.kpi.GM - .4 }], { height: 220 });
+  note(stage, 734, 868, "pivotTable · icon set from [Gross Margin RAG] · drill-through → Merchandise");
+}
+function page2(stage) {
+  masthead(stage, "02 / MERCHANDISE", "Merchandise Performance");
+  dropdown(stage, 720, 66, 150, "Month", A.monthLabel, "DimDate[MonthYear]");
+  stage.insertAdjacentHTML("beforeend", `<div class="abs" style="left:886px;top:66px;width:530px"><div class="slabel">Department</div>
+    <div class="chk">${A.department.filter(r => r.Department !== "Unknown").map(r => `<span>${r.Department}</span>`).join("")}</div></div>`);
+  note(stage, 886, 52, "slicer list (horizontal) · DimProduct[Department]");
+  buttons(stage, 720, 112, 696, "", ["All", "SS22", "AW22", "SS23", "AW23", "SS24", "AW24", "SS25", "AW25", "SS26", "AW26"], "All", "DimProduct[Season]");
+
+  const tc = panel(stage, 24, 160, 688, 300, "Top Categories by Sales", "Top 10 categories by net sales this month", "p2cat");
+  hbar(tc, 664, A.categoryTop10, "Sales", "Category", gbpK, () => C.primary);
+  note(stage, 30, 452, "barChart · Top N 10 by [Sales] · labels £K");
+  const sc = panel(stage, 728, 160, 688, 300, "Category Sales vs Margin", "Each bubble is a category · colour = margin RAG · dashed = 40% target", "p2sc");
+  scatter(sc, 664, 246, A.categoryScatter);
+  note(stage, 734, 452, "scatterChart · size [Units Sold] · colour rule from [Gross Margin RAG]");
+
+  const gm = panel(stage, 24, 476, 688, 196, "Gross Margin % Trend vs Target", "Last 13 complete months · ignores the month slicer", "p2gm");
+  A.trend.forEach(r => r.T = .4);
+  lineChart(gm, 664, 146, A.trend, [{ key: "GM", name: "Gross margin %", colour: C.primary, width: 2.5 }, { key: "GMPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "T", name: "Target 40%", colour: C.secondary, dash: "2 3" }], v => pct(v, 0), { lastFmt: v => pct(v) });
+  note(stage, 30, 664, "lineChart · relative date: last 13 complete months");
+  const dc = panel(stage, 728, 476, 688, 196, "Discount Rate by Department", "Discount as a share of gross sales this month", "p2disc");
+  columns(dc, 664, 146, A.department.filter(r => r.Department !== "Unknown").slice().sort((a, b) => b.DiscRate - a.DiscRate), "DiscRate", "Department");
+  note(stage, 734, 664, "columnChart · sorted descending · labels 0.0%");
+
+  const sk = panel(stage, 24, 688, 1392, 188, "SKU Detail", "Top 50 SKUs by net sales this month · scroll for more", "p2sku");
+  table(sk, [{ name: "SKU", left: true, fmt: r => r.SKU }, { name: "Product", left: true, fmt: r => r.ProductName }, { name: "Category", left: true, fmt: r => r.Category },
+    { name: "Units sold", fmt: r => r.Units.toLocaleString("en-GB") }, { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Sales YoY %", fmt: r => spct(r.YoY) },
+    { name: "Gross margin %", fmt: r => `${ragTag(r.GMRAG).replace(/ (Green|Amber|Red)/, "")} ${pct(r.GM)}` }, { name: "Discount rate %", fmt: r => pct(r.DiscRate) }], A.skuTop50, { height: 136 });
+  note(stage, 30, 868, "tableEx · Top N 50 by [Sales] · icon from [Gross Margin RAG]");
+}
+function page3(stage) {
+  masthead(stage, "03 / STORES & CHANNELS", "Store & Channel Performance");
+  dropdown(stage, 720, 72, 170, "Month", A.monthLabel, "DimDate[MonthYear]");
+  dropdown(stage, 906, 72, 170, "Region", "All", "DimStore[Region]");
+  buttons(stage, 1092, 72, 324, "Store format", ["All", "High Street", "Retail Park", "Outlet", "Online"], "All", "DimStore[StoreFormat]");
+
+  const bt = panel(stage, 24, 148, 688, 300, "Stores Furthest Behind Target", "Bottom 10 stores by net sales as a share of target · dashed line = 100%", "p3bot");
+  hbar(bt, 664, A.storeBottom10, "vsTarget", "StoreName", v => pct(v), r => ragColour(r.vsTargetRAG), 1);
+  note(stage, 30, 440, "barChart · Bottom N 10 by [Sales vs Target %] · fill rule from [Sales vs Target RAG]");
+  const ab = panel(stage, 728, 148, 688, 300, "Average Basket Value Trend", "Last 13 complete months · dotted line = £42 target", "p3abv");
+  A.trend.forEach(r => r.T42 = 42);
+  lineChart(ab, 664, 246, A.trend, [{ key: "ABV", name: "Basket value", colour: C.primary, width: 2.5 }, { key: "ABVPY", name: "Last year", colour: C.grey, dash: "6 4" },
+    { key: "T42", name: "Target £42", colour: C.secondary, dash: "2 3" }], v => "£" + v.toFixed(0), { lastFmt: gbp2 });
+  note(stage, 734, 440, "lineChart · relative date: last 13 complete months · label £0.00 on last point");
+
+  const rc = panel(stage, 24, 464, 1392, 180, "Region by Channel", "Net sales, baskets and basket value · RAG on basket value against £42", "p3rc");
+  const ch = ["Store", "Online", "Click & Collect"], regions = A.regionTotals.map(r => r.Region);
+  const cell = (rg, c) => A.regionChannel.find(x => x.Region === rg && x.ChannelName === c);
+  const cols = [{ name: "Region", left: true, fmt: r => r.Region }];
+  ch.forEach(c => { cols.push({ name: `${c} · sales`, fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? gbpK(x.Sales) : ""; } },
+                              { name: "baskets", fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? x.Orders.toLocaleString("en-GB") : ""; } },
+                              { name: "basket", fmt: r => { const x = r._total ? A.channelTotals.find(t => t.ChannelName === c) : cell(r.Region, c); return x ? `<span class="${RAG[x.ABVRAG || (x.ABV >= 42 ? 1 : x.ABV >= 40 ? 2 : 3)][2]}">${RAG[x.ABVRAG || (x.ABV >= 42 ? 1 : x.ABV >= 40 ? 2 : 3)][0]}</span> ${gbp2(x.ABV)}` : ""; } }); });
+  cols.push({ name: "Total sales", fmt: r => gbpK((r._total ? A.kpi : A.regionTotals.find(t => t.Region === r.Region)).Sales) });
+  table(rc, cols, [...A.regionTotals.slice().sort((a, b) => b.Sales - a.Sales), { _total: true, Region: "Total" }], { height: 130 });
+  note(stage, 30, 636, "pivotTable · rows Region · columns ChannelName · icon from [Average Basket Value RAG] · row subtotals");
+
+  const lg = panel(stage, 24, 660, 1392, 216, "Store League Table", "Every store, sorted by net sales as a share of target, weakest first", "p3league");
+  table(lg, [{ name: "Store", left: true, fmt: r => r.StoreName }, { name: "Region", left: true, fmt: r => r.Region }, { name: "LFL", left: true, fmt: r => r.IsLFL ? "Yes" : "No" },
+    { name: "Net sales", fmt: r => gbp0(r.Sales) }, { name: "Target", fmt: r => gbp0(r.Target) }, { name: "vs target", fmt: r => `${ragTag(r.vsTargetRAG)} ${pct(r.vsTarget)}` },
+    { name: "Sales YoY %", fmt: r => spct(r.YoY) }, { name: "Gross margin %", fmt: r => pct(r.GM) }, { name: "Basket value", fmt: r => gbp2(r.ABV) }], A.storeLeague, { height: 164 });
+  note(stage, 30, 868, "tableEx · sorted by [Sales vs Target %] ascending · icon + word from [Sales vs Target RAG]");
+}
+
+const want = new URLSearchParams(location.search).get("p");
+if (want) document.body.classList.add("single");
+[page1, page2, page3].forEach((fn, i) => {
+  if (want && +want !== i + 1) return;
+  const st = el(`<div class="stage"></div>`); document.getElementById("pages").appendChild(st); fn(st);
+});
+if (new URLSearchParams(location.search).get("clean")) document.body.classList.add("clean");
+document.getElementById("clean").onchange = e => document.body.classList.toggle("clean", e.target.checked);
+</script>
+</body>
+</html>

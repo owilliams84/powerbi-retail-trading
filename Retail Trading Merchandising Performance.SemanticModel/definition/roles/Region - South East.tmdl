@@ -1,0 +1,8 @@
+/// Sees only DimStore[Region] = South East. Placeholder until HR's Entra ID group mapping exists; no members.
+role 'Region - South East'
+	modelPermission: read
+
+	tablePermission DimStore = [Region] = "South East"
+
+	annotation PBI_Id = cae024d7786e419d9ba58bfdbe93f37e
+

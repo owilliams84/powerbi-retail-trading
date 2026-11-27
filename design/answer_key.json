@@ -1,0 +1,1582 @@
+{
+ "month": 202610,
+ "monthLabel": "Oct 2026",
+ "periodLabel": "Period: 1 Oct 2026 to 31 Oct 2026",
+ "kpi": {
+  "Sales": 5273089.1,
+  "SalesPY": 4891054.47,
+  "SalesYoY": 0.078109,
+  "SalesTarget": 5000000.0,
+  "SalesRAG": 1,
+  "GM": 0.430206,
+  "GMPY": 0.43384,
+  "GMRAG": 1,
+  "ABV": 43.292659,
+  "ABVPY": 41.489697,
+  "ABVRAG": 1,
+  "Orders": 121801.0,
+  "Units": 188671.0,
+  "DiscRate": 0.050783
+ },
+ "trend": [
+  {
+   "month": 202510,
+   "label": "Oct 2025",
+   "Sales": 4891054.47,
+   "SalesPY": 4639985.47,
+   "Target": 4816955.68,
+   "GM": 0.43384,
+   "GMPY": 0.442147,
+   "ABV": 41.489697,
+   "ABVPY": 41.422154
+  },
+  {
+   "month": 202511,
+   "label": "Nov 2025",
+   "Sales": 5294570.21,
+   "SalesPY": 5176250.18,
+   "Target": 4816955.68,
+   "GM": 0.399186,
+   "GMPY": 0.407799,
+   "ABV": 39.090186,
+   "ABVPY": 39.039522
+  },
+  {
+   "month": 202512,
+   "label": "Dec 2025",
+   "Sales": 5824863.81,
+   "SalesPY": 5593973.69,
+   "Target": 4816955.68,
+   "GM": 0.418432,
+   "GMPY": 0.426817,
+   "ABV": 40.210853,
+   "ABVPY": 40.264692
+  },
+  {
+   "month": 202601,
+   "label": "Jan 2026",
+   "Sales": 4400891.01,
+   "SalesPY": 4309095.82,
+   "Target": 5000000.0,
+   "GM": 0.317658,
+   "GMPY": 0.325223,
+   "ABV": 34.605817,
+   "ABVPY": 34.773488
+  },
+  {
+   "month": 202602,
+   "label": "Feb 2026",
+   "Sales": 4414719.7,
+   "SalesPY": 4216365.27,
+   "Target": 5000000.0,
+   "GM": 0.430746,
+   "GMPY": 0.439163,
+   "ABV": 42.325101,
+   "ABVPY": 41.475165
+  },
+  {
+   "month": 202603,
+   "label": "Mar 2026",
+   "Sales": 4908830.59,
+   "SalesPY": 4595530.17,
+   "Target": 5000000.0,
+   "GM": 0.428764,
+   "GMPY": 0.43675,
+   "ABV": 42.290162,
+   "ABVPY": 41.334516
+  },
+  {
+   "month": 202604,
+   "label": "Apr 2026",
+   "Sales": 5019361.55,
+   "SalesPY": 4790191.59,
+   "Target": 5000000.0,
+   "GM": 0.428512,
+   "GMPY": 0.437103,
+   "ABV": 42.286112,
+   "ABVPY": 41.388593
+  },
+  {
+   "month": 202605,
+   "label": "May 2026",
+   "Sales": 5154868.43,
+   "SalesPY": 4933040.29,
+   "Target": 5000000.0,
+   "GM": 0.428939,
+   "GMPY": 0.436859,
+   "ABV": 42.265492,
+   "ABVPY": 41.406798
+  },
+  {
+   "month": 202606,
+   "label": "Jun 2026",
+   "Sales": 4845939.86,
+   "SalesPY": 4603967.55,
+   "Target": 5000000.0,
+   "GM": 0.399495,
+   "GMPY": 0.408057,
+   "ABV": 40.156949,
+   "ABVPY": 39.324942
+  },
+  {
+   "month": 202607,
+   "label": "Jul 2026",
+   "Sales": 4930861.76,
+   "SalesPY": 4628603.86,
+   "Target": 5000000.0,
+   "GM": 0.319255,
+   "GMPY": 0.327869,
+   "ABV": 35.477144,
+   "ABVPY": 34.697961
+  },
+  {
+   "month": 202608,
+   "label": "Aug 2026",
+   "Sales": 5038186.22,
+   "SalesPY": 4621186.99,
+   "Target": 5000000.0,
+   "GM": 0.432697,
+   "GMPY": 0.436083,
+   "ABV": 43.300127,
+   "ABVPY": 41.283451
+  },
+  {
+   "month": 202609,
+   "label": "Sep 2026",
+   "Sales": 5013752.18,
+   "SalesPY": 4585839.03,
+   "Target": 5000000.0,
+   "GM": 0.430344,
+   "GMPY": 0.434256,
+   "ABV": 43.305626,
+   "ABVPY": 41.485788
+  },
+  {
+   "month": 202610,
+   "label": "Oct 2026",
+   "Sales": 5273089.1,
+   "SalesPY": 4891054.47,
+   "Target": 5000000.0,
+   "GM": 0.430206,
+   "GMPY": 0.43384,
+   "ABV": 43.292659,
+   "ABVPY": 41.489697
+  }
+ ],
+ "channel": [
+  {
+   "ChannelName": "Click & Collect",
+   "Sales": 530312.02,
+   "Share": 0.10057,
+   "YoY": 0.126796
+  },
+  {
+   "ChannelName": "Online",
+   "Sales": 1399706.44,
+   "Share": 0.265443,
+   "YoY": 0.131744
+  },
+  {
+   "ChannelName": "Store",
+   "Sales": 3343070.64,
+   "Share": 0.633987,
+   "YoY": 0.050075
+  }
+ ],
+ "region": [
+  {
+   "Region": "Midlands",
+   "Sales": 651303.6,
+   "Target": 659414.89,
+   "vsTarget": 0.987699,
+   "Variance": -8111.29,
+   "vsTargetRAG": 2
+  },
+  {
+   "Region": "Scotland",
+   "Sales": 464184.21,
+   "Target": 444095.75,
+   "vsTarget": 1.045235,
+   "Variance": 20088.46,
+   "vsTargetRAG": 1
+  },
+  {
+   "Region": "Online",
+   "Sales": 1930018.46,
+   "Target": 1837500.01,
+   "vsTarget": 1.05035,
+   "Variance": 92518.45,
+   "vsTargetRAG": 1
+  },
+  {
+   "Region": "London",
+   "Sales": 938435.41,
+   "Target": 884827.13,
+   "vsTarget": 1.060586,
+   "Variance": 53608.28,
+   "vsTargetRAG": 1
+  },
+  {
+   "Region": "North West",
+   "Sales": 648622.99,
+   "Target": 608949.46,
+   "vsTarget": 1.065151,
+   "Variance": 39673.53,
+   "vsTargetRAG": 1
+  },
+  {
+   "Region": "South East",
+   "Sales": 640524.43,
+   "Target": 565212.76,
+   "vsTarget": 1.133245,
+   "Variance": 75311.67,
+   "vsTargetRAG": 1
+  }
+ ],
+ "department": [
+  {
+   "Department": "Womenswear",
+   "Sales": 1822406.87,
+   "YoY": 0.013599,
+   "GM": 0.448279,
+   "GMVar": 0.048279,
+   "GMRAG": 1,
+   "DiscRate": 0.057185,
+   "Discount": 110535.66
+  },
+  {
+   "Department": "Menswear",
+   "Sales": 1390452.23,
+   "YoY": 0.151247,
+   "GM": 0.435921,
+   "GMVar": 0.035921,
+   "GMRAG": 1,
+   "DiscRate": 0.044394,
+   "Discount": 64595.92
+  },
+  {
+   "Department": "Footwear",
+   "Sales": 1101674.99,
+   "YoY": 0.114547,
+   "GM": 0.333962,
+   "GMVar": -0.066038,
+   "GMRAG": 3,
+   "DiscRate": 0.068584,
+   "Discount": 81121.07
+  },
+  {
+   "Department": "Accessories",
+   "Sales": 359281.21,
+   "YoY": 0.094471,
+   "GM": 0.53305,
+   "GMVar": 0.13305,
+   "GMRAG": 1,
+   "DiscRate": 0.031476,
+   "Discount": 11676.12
+  },
+  {
+   "Department": "Kidswear",
+   "Sales": 322385.91,
+   "YoY": 0.064193,
+   "GM": 0.429051,
+   "GMVar": 0.029051,
+   "GMRAG": 1,
+   "DiscRate": 0.025199,
+   "Discount": 8333.73
+  },
+  {
+   "Department": "Home",
+   "Sales": 271651.87,
+   "YoY": 0.041768,
+   "GM": 0.535217,
+   "GMVar": 0.135217,
+   "GMRAG": 1,
+   "DiscRate": 0.020241,
+   "Discount": 5612.14
+  },
+  {
+   "Department": "Unknown",
+   "Sales": 5236.02,
+   "YoY": 0.068955,
+   "GM": 0.438056,
+   "GMVar": 0.038056,
+   "GMRAG": 1,
+   "DiscRate": 0.042807,
+   "Discount": 234.16
+  }
+ ],
+ "categoryTop10": [
+  {
+   "Category": "Outerwear",
+   "Sales": 1166491.39,
+   "YoY": -0.013935
+  },
+  {
+   "Category": "Denim",
+   "Sales": 615239.11,
+   "YoY": 0.014408
+  },
+  {
+   "Category": "Knitwear",
+   "Sales": 601907.45,
+   "YoY": 0.085886
+  },
+  {
+   "Category": "Boots",
+   "Sales": 588029.97,
+   "YoY": 0.129136
+  },
+  {
+   "Category": "Dresses",
+   "Sales": 338060.45,
+   "YoY": 0.222892
+  },
+  {
+   "Category": "Trainers",
+   "Sales": 324517.31,
+   "YoY": 0.027581
+  },
+  {
+   "Category": "Tops",
+   "Sales": 192735.12,
+   "YoY": 0.150189
+  },
+  {
+   "Category": "Sandals",
+   "Sales": 189127.71,
+   "YoY": 0.245362
+  },
+  {
+   "Category": "Bags",
+   "Sales": 188206.89,
+   "YoY": 0.131892
+  },
+  {
+   "Category": "Shirts",
+   "Sales": 174565.75,
+   "YoY": 0.337723
+  }
+ ],
+ "categoryScatter": [
+  {
+   "Category": "Bags",
+   "Sales": 188206.89,
+   "GM": 0.5002,
+   "Units": 7612,
+   "DiscRate": 0.029941,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Bedding",
+   "Sales": 148190.2,
+   "GM": 0.506025,
+   "Units": 5716,
+   "DiscRate": 0.020219,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Boots",
+   "Sales": 588029.97,
+   "GM": 0.314769,
+   "Units": 9346,
+   "DiscRate": 0.06862,
+   "GMRAG": 3
+  },
+  {
+   "Category": "Candles",
+   "Sales": 49962.04,
+   "GM": 0.588098,
+   "Units": 5661,
+   "DiscRate": 0.019056,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Cushions",
+   "Sales": 73499.63,
+   "GM": 0.558127,
+   "Units": 5600,
+   "DiscRate": 0.02109,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Denim",
+   "Sales": 615239.11,
+   "GM": 0.44634,
+   "Units": 19456,
+   "DiscRate": 0.051246,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Dresses",
+   "Sales": 338060.45,
+   "GM": 0.478853,
+   "Units": 11421,
+   "DiscRate": 0.055586,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Hats & Scarves",
+   "Sales": 106637.05,
+   "GM": 0.544543,
+   "Units": 7722,
+   "DiscRate": 0.032977,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Jewellery",
+   "Sales": 64437.27,
+   "GM": 0.609978,
+   "Units": 7482,
+   "DiscRate": 0.033458,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Kids Denim",
+   "Sales": 100794.88,
+   "GM": 0.419812,
+   "Units": 5631,
+   "DiscRate": 0.025503,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Kids Outerwear",
+   "Sales": 119661.07,
+   "GM": 0.429233,
+   "Units": 5549,
+   "DiscRate": 0.024761,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Kids Tops",
+   "Sales": 52438.68,
+   "GM": 0.483381,
+   "Units": 5718,
+   "DiscRate": 0.025088,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Knitwear",
+   "Sales": 601907.45,
+   "GM": 0.441421,
+   "Units": 19428,
+   "DiscRate": 0.0515,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Outerwear",
+   "Sales": 1166491.39,
+   "GM": 0.419436,
+   "Units": 19594,
+   "DiscRate": 0.051938,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Sandals",
+   "Sales": 189127.71,
+   "GM": 0.38334,
+   "Units": 9471,
+   "DiscRate": 0.068721,
+   "GMRAG": 2
+  },
+  {
+   "Category": "Schoolwear",
+   "Sales": 49491.28,
+   "GM": 0.389863,
+   "Units": 5617,
+   "DiscRate": 0.025754,
+   "GMRAG": 2
+  },
+  {
+   "Category": "Shirts",
+   "Sales": 174565.75,
+   "GM": 0.440792,
+   "Units": 8308,
+   "DiscRate": 0.043389,
+   "GMRAG": 1
+  },
+  {
+   "Category": "T-Shirts",
+   "Sales": 123859.83,
+   "GM": 0.498808,
+   "Units": 8437,
+   "DiscRate": 0.043684,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Tops",
+   "Sales": 192735.12,
+   "GM": 0.481982,
+   "Units": 11138,
+   "DiscRate": 0.057883,
+   "GMRAG": 1
+  },
+  {
+   "Category": "Trainers",
+   "Sales": 324517.31,
+   "GM": 0.339964,
+   "Units": 9570,
+   "DiscRate": 0.068439,
+   "GMRAG": 3
+  },
+  {
+   "Category": "Unknown",
+   "Sales": 5236.02,
+   "GM": 0.438056,
+   "Units": 194,
+   "DiscRate": 0.042807,
+   "GMRAG": 1
+  }
+ ],
+ "skuTop50": [
+  {
+   "SKU": "FW-BOO-58353",
+   "ProductName": "Cropped Ankle Boot",
+   "Category": "Boots",
+   "Units": 5888,
+   "Sales": 429852.37,
+   "YoY": 1.015161,
+   "GM": 0.297855,
+   "DiscRate": 0.067984,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "FW-TRA-76486",
+   "ProductName": "Textured Runner",
+   "Category": "Trainers",
+   "Units": 7483,
+   "Sales": 232491.73,
+   "YoY": 0.321865,
+   "GM": 0.348554,
+   "DiscRate": 0.067827,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "MW-OUT-19634",
+   "ProductName": "Relaxed Parka",
+   "Category": "Outerwear",
+   "Units": 2728,
+   "Sales": 197162.35,
+   "YoY": null,
+   "GM": 0.414309,
+   "DiscRate": 0.0469,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-OUT-76826",
+   "ProductName": "Organic Trench Coat",
+   "Category": "Outerwear",
+   "Units": 2111,
+   "Sales": 193810.99,
+   "YoY": -0.327902,
+   "GM": 0.414988,
+   "DiscRate": 0.058262,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-DRE-35768",
+   "ProductName": "Oversized Midi Dress",
+   "Category": "Dresses",
+   "Units": 4394,
+   "Sales": 152149.15,
+   "YoY": null,
+   "GM": 0.486521,
+   "DiscRate": 0.055467,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-OUT-15259",
+   "ProductName": "Cropped Puffer Jacket",
+   "Category": "Outerwear",
+   "Units": 2807,
+   "Sales": 132299.98,
+   "YoY": null,
+   "GM": 0.429901,
+   "DiscRate": 0.057168,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-DEN-48702",
+   "ProductName": "Wide-Leg Denim Jacket",
+   "Category": "Denim",
+   "Units": 3209,
+   "Sales": 112577.25,
+   "YoY": null,
+   "GM": 0.452136,
+   "DiscRate": 0.043052,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-SHI-14285",
+   "ProductName": "Washed Overshirt",
+   "Category": "Shirts",
+   "Units": 5208,
+   "Sales": 107961.71,
+   "YoY": 3.557479,
+   "GM": 0.420163,
+   "DiscRate": 0.042937,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-OUT-77429",
+   "ProductName": "Pleated Parka",
+   "Category": "Outerwear",
+   "Units": 1979,
+   "Sales": 105501.43,
+   "YoY": null,
+   "GM": 0.440635,
+   "DiscRate": 0.044957,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-DRE-52592",
+   "ProductName": "Cropped Shirt Dress",
+   "Category": "Dresses",
+   "Units": 5133,
+   "Sales": 104872.85,
+   "YoY": null,
+   "GM": 0.488035,
+   "DiscRate": 0.056736,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-DEN-55984",
+   "ProductName": "Wool-Blend Denim Jacket",
+   "Category": "Denim",
+   "Units": 3334,
+   "Sales": 101790.3,
+   "YoY": null,
+   "GM": 0.459238,
+   "DiscRate": 0.060296,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-KNI-85360",
+   "ProductName": "Textured Roll Neck",
+   "Category": "Knitwear",
+   "Units": 3019,
+   "Sales": 99618.67,
+   "YoY": null,
+   "GM": 0.452075,
+   "DiscRate": 0.056952,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-TSH-65024",
+   "ProductName": "Utility Polo",
+   "Category": "T-Shirts",
+   "Units": 6151,
+   "Sales": 97969.97,
+   "YoY": null,
+   "GM": 0.497096,
+   "DiscRate": 0.043968,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-TOP-57512",
+   "ProductName": "Oversized Blouse",
+   "Category": "Tops",
+   "Units": 4757,
+   "Sales": 97207.66,
+   "YoY": null,
+   "GM": 0.473933,
+   "DiscRate": 0.056572,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-KNI-63441",
+   "ProductName": "Organic Cardigan",
+   "Category": "Knitwear",
+   "Units": 3308,
+   "Sales": 93653.63,
+   "YoY": -0.22602,
+   "GM": 0.450395,
+   "DiscRate": 0.055977,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-OUT-19541",
+   "ProductName": "Utility Parka",
+   "Category": "Outerwear",
+   "Units": 2156,
+   "Sales": 86436.93,
+   "YoY": null,
+   "GM": 0.437036,
+   "DiscRate": 0.056452,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-DEN-43936",
+   "ProductName": "Washed Straight Jeans",
+   "Category": "Denim",
+   "Units": 2627,
+   "Sales": 85814.41,
+   "YoY": -0.246492,
+   "GM": 0.460913,
+   "DiscRate": 0.043726,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-OUT-77751",
+   "ProductName": "Wide-Leg Trench Coat",
+   "Category": "Outerwear",
+   "Units": 1284,
+   "Sales": 84962.37,
+   "YoY": null,
+   "GM": 0.368597,
+   "DiscRate": 0.043232,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "FW-BOO-11224",
+   "ProductName": "Quilted Chelsea Boot",
+   "Category": "Boots",
+   "Units": 1860,
+   "Sales": 80795.44,
+   "YoY": 0.916723,
+   "GM": 0.36738,
+   "DiscRate": 0.069044,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "WW-KNI-20706",
+   "ProductName": "Organic Roll Neck",
+   "Category": "Knitwear",
+   "Units": 2011,
+   "Sales": 75651.73,
+   "YoY": -0.240541,
+   "GM": 0.424492,
+   "DiscRate": 0.059291,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-OUT-31589",
+   "ProductName": "Utility Parka",
+   "Category": "Outerwear",
+   "Units": 1518,
+   "Sales": 70476.33,
+   "YoY": -0.308459,
+   "GM": 0.402719,
+   "DiscRate": 0.055592,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-KNI-67211",
+   "ProductName": "Ribbed Cardigan",
+   "Category": "Knitwear",
+   "Units": 2010,
+   "Sales": 67290.23,
+   "YoY": 1.910814,
+   "GM": 0.453667,
+   "DiscRate": 0.04322,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "FW-SAN-35478",
+   "ProductName": "Washed Slider",
+   "Category": "Sandals",
+   "Units": 3088,
+   "Sales": 62324.89,
+   "YoY": null,
+   "GM": 0.38661,
+   "DiscRate": 0.068193,
+   "GMRAG": 2
+  },
+  {
+   "SKU": "WW-DEN-62570",
+   "ProductName": "Organic Denim Jacket",
+   "Category": "Denim",
+   "Units": 1612,
+   "Sales": 55590.07,
+   "YoY": null,
+   "GM": 0.442659,
+   "DiscRate": 0.059325,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "AC-HAT-99182",
+   "ProductName": "Striped Scarf",
+   "Category": "Hats & Scarves",
+   "Units": 3748,
+   "Sales": 54353.36,
+   "YoY": null,
+   "GM": 0.542821,
+   "DiscRate": 0.032557,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "AC-BAG-33454",
+   "ProductName": "Washed Backpack",
+   "Category": "Bags",
+   "Units": 2340,
+   "Sales": 53038.08,
+   "YoY": null,
+   "GM": 0.469245,
+   "DiscRate": 0.028051,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-KNI-86265",
+   "ProductName": "Cropped Jumper",
+   "Category": "Knitwear",
+   "Units": 1608,
+   "Sales": 49725.18,
+   "YoY": 1.830457,
+   "GM": 0.447671,
+   "DiscRate": 0.048211,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-KNI-53533",
+   "ProductName": "Organic Roll Neck",
+   "Category": "Knitwear",
+   "Units": 1782,
+   "Sales": 49717.28,
+   "YoY": null,
+   "GM": 0.38709,
+   "DiscRate": 0.04322,
+   "GMRAG": 2
+  },
+  {
+   "SKU": "MW-OUT-32425",
+   "ProductName": "Washed Puffer Jacket",
+   "Category": "Outerwear",
+   "Units": 783,
+   "Sales": 49037.17,
+   "YoY": -0.575164,
+   "GM": 0.377747,
+   "DiscRate": 0.048651,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "WW-OUT-67849",
+   "ProductName": "Textured Parka",
+   "Category": "Outerwear",
+   "Units": 569,
+   "Sales": 45337.95,
+   "YoY": null,
+   "GM": 0.422189,
+   "DiscRate": 0.062477,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "AC-BAG-83745",
+   "ProductName": "Wide-Leg Crossbody Bag",
+   "Category": "Bags",
+   "Units": 1493,
+   "Sales": 42215.77,
+   "YoY": null,
+   "GM": 0.519377,
+   "DiscRate": 0.030322,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "KW-KID-65650",
+   "ProductName": "Cropped Kids Dungarees",
+   "Category": "Kids Denim",
+   "Units": 1792,
+   "Sales": 40745.32,
+   "YoY": -0.249376,
+   "GM": 0.396587,
+   "DiscRate": 0.024985,
+   "GMRAG": 2
+  },
+  {
+   "SKU": "MW-OUT-11962",
+   "ProductName": "Soft-Touch Trench Coat",
+   "Category": "Outerwear",
+   "Units": 545,
+   "Sales": 39463.13,
+   "YoY": null,
+   "GM": 0.423694,
+   "DiscRate": 0.045109,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-OUT-98382",
+   "ProductName": "Quilted Parka",
+   "Category": "Outerwear",
+   "Units": 849,
+   "Sales": 38756.73,
+   "YoY": -0.364414,
+   "GM": 0.479516,
+   "DiscRate": 0.055455,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "HM-BED-32868",
+   "ProductName": "Washed Throw",
+   "Category": "Bedding",
+   "Units": 827,
+   "Sales": 38468.5,
+   "YoY": 0.277449,
+   "GM": 0.517582,
+   "DiscRate": 0.020515,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "KW-KID-59597",
+   "ProductName": "Utility Kids Puffer",
+   "Category": "Kids Outerwear",
+   "Units": 2295,
+   "Sales": 37286.94,
+   "YoY": -0.294896,
+   "GM": 0.431896,
+   "DiscRate": 0.024788,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-KNI-31014",
+   "ProductName": "Textured Jumper",
+   "Category": "Knitwear",
+   "Units": 846,
+   "Sales": 36939.07,
+   "YoY": null,
+   "GM": 0.439116,
+   "DiscRate": 0.047279,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "FW-TRA-76485",
+   "ProductName": "Textured Chunky Trainer",
+   "Category": "Trainers",
+   "Units": 561,
+   "Sales": 34818.82,
+   "YoY": 0.566354,
+   "GM": 0.346498,
+   "DiscRate": 0.068922,
+   "GMRAG": 3
+  },
+  {
+   "SKU": "HM-BED-21875",
+   "ProductName": "Relaxed Throw",
+   "Category": "Bedding",
+   "Units": 833,
+   "Sales": 34641.6,
+   "YoY": null,
+   "GM": 0.467135,
+   "DiscRate": 0.021263,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-DRE-88445",
+   "ProductName": "Wide-Leg Wrap Dress",
+   "Category": "Dresses",
+   "Units": 649,
+   "Sales": 34394.56,
+   "YoY": -0.201762,
+   "GM": 0.445998,
+   "DiscRate": 0.050587,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-SHI-92839",
+   "ProductName": "Striped Oxford Shirt",
+   "Category": "Shirts",
+   "Units": 1759,
+   "Sales": 32139.86,
+   "YoY": 3.602085,
+   "GM": 0.46365,
+   "DiscRate": 0.046364,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "FW-SAN-48232",
+   "ProductName": "Cropped Strappy Sandal",
+   "Category": "Sandals",
+   "Units": 1533,
+   "Sales": 32064.78,
+   "YoY": null,
+   "GM": 0.382302,
+   "DiscRate": 0.069971,
+   "GMRAG": 2
+  },
+  {
+   "SKU": "AC-BAG-32739",
+   "ProductName": "Pleated Tote",
+   "Category": "Bags",
+   "Units": 784,
+   "Sales": 31564.13,
+   "YoY": null,
+   "GM": 0.500501,
+   "DiscRate": 0.033596,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-DEN-25533",
+   "ProductName": "Relaxed Denim Jacket",
+   "Category": "Denim",
+   "Units": 594,
+   "Sales": 29430.38,
+   "YoY": null,
+   "GM": 0.440521,
+   "DiscRate": 0.04092,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "KW-KID-36371",
+   "ProductName": "Pleated Kids Puffer",
+   "Category": "Kids Outerwear",
+   "Units": 577,
+   "Sales": 27100.86,
+   "YoY": null,
+   "GM": 0.418334,
+   "DiscRate": 0.02817,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-TOP-40153",
+   "ProductName": "Linen Blouse",
+   "Category": "Tops",
+   "Units": 1561,
+   "Sales": 24466.61,
+   "YoY": -0.595562,
+   "GM": 0.473002,
+   "DiscRate": 0.059203,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "HM-BED-34301",
+   "ProductName": "Striped Throw",
+   "Category": "Bedding",
+   "Units": 1490,
+   "Sales": 24344.41,
+   "YoY": 0.286419,
+   "GM": 0.515868,
+   "DiscRate": 0.019296,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "MW-OUT-26351",
+   "ProductName": "Ribbed Trench Coat",
+   "Category": "Outerwear",
+   "Units": 553,
+   "Sales": 23959.85,
+   "YoY": -0.578018,
+   "GM": 0.474231,
+   "DiscRate": 0.036963,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "WW-DEN-22693",
+   "ProductName": "Utility Denim Jacket",
+   "Category": "Denim",
+   "Units": 674,
+   "Sales": 23180.84,
+   "YoY": -0.548922,
+   "GM": 0.422556,
+   "DiscRate": 0.06184,
+   "GMRAG": 1
+  },
+  {
+   "SKU": "FW-SAN-90360",
+   "ProductName": "Wool-Blend Slider",
+   "Category": "Sandals",
+   "Units": 1275,
+   "Sales": 22813.12,
+   "YoY": -0.150108,
+   "GM": 0.409254,
+   "DiscRate": 0.066146,
+   "GMRAG": 1
+  }
+ ],
+ "storeBottom10": [
+  {
+   "StoreName": "Coventry Cathedral Lanes",
+   "Sales": 58217.14,
+   "Target": 67287.23,
+   "vsTarget": 0.865203,
+   "Variance": -9070.09,
+   "vsTargetRAG": 3
+  },
+  {
+   "StoreName": "Croydon Whitgift",
+   "Sales": 87173.75,
+   "Target": 94202.13,
+   "vsTarget": 0.92539,
+   "Variance": -7028.38,
+   "vsTargetRAG": 3
+  },
+  {
+   "StoreName": "Manchester Arndale",
+   "Sales": 189042.25,
+   "Target": 201861.7,
+   "vsTarget": 0.936494,
+   "Variance": -12819.45,
+   "vsTargetRAG": 3
+  },
+  {
+   "StoreName": "Leeds Briggate",
+   "Sales": 114652.1,
+   "Target": 121117.02,
+   "vsTarget": 0.946623,
+   "Variance": -6464.92,
+   "vsTargetRAG": 3
+  },
+  {
+   "StoreName": "Birmingham Bullring",
+   "Sales": 166778.9,
+   "Target": 174946.81,
+   "vsTarget": 0.953312,
+   "Variance": -8167.91,
+   "vsTargetRAG": 2
+  },
+  {
+   "StoreName": "Glasgow Buchanan St",
+   "Sales": 150631.48,
+   "Target": 154760.64,
+   "vsTarget": 0.973319,
+   "Variance": -4129.16,
+   "vsTargetRAG": 2
+  },
+  {
+   "StoreName": "Leicester Highcross",
+   "Sales": 93479.36,
+   "Target": 90837.77,
+   "vsTarget": 1.02908,
+   "Variance": 2641.59,
+   "vsTargetRAG": 1
+  },
+  {
+   "StoreName": "Brent Cross",
+   "Sales": 138667.7,
+   "Target": 134574.47,
+   "vsTarget": 1.030416,
+   "Variance": 4093.23,
+   "vsTargetRAG": 1
+  },
+  {
+   "StoreName": "Oxford Street",
+   "Sales": 316126.89,
+   "Target": 302792.55,
+   "vsTarget": 1.044038,
+   "Variance": 13334.34,
+   "vsTargetRAG": 1
+  },
+  {
+   "StoreName": "Online Store",
+   "Sales": 1930018.46,
+   "Target": 1837500.01,
+   "vsTarget": 1.05035,
+   "Variance": 92518.45,
+   "vsTargetRAG": 1
+  }
+ ],
+ "storeLeague": [
+  {
+   "StoreName": "Coventry Cathedral Lanes",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 58217.14,
+   "Target": 67287.23,
+   "vsTarget": 0.865203,
+   "vsTargetRAG": 3,
+   "YoY": -0.04161,
+   "GM": 0.431375,
+   "ABV": 39.229879
+  },
+  {
+   "StoreName": "Croydon Whitgift",
+   "Region": "London",
+   "IsLFL": true,
+   "Sales": 87173.75,
+   "Target": 94202.13,
+   "vsTarget": 0.92539,
+   "vsTargetRAG": 3,
+   "YoY": 0.033848,
+   "GM": 0.431127,
+   "ABV": 38.538351
+  },
+  {
+   "StoreName": "Manchester Arndale",
+   "Region": "North West",
+   "IsLFL": true,
+   "Sales": 189042.25,
+   "Target": 201861.7,
+   "vsTarget": 0.936494,
+   "vsTargetRAG": 3,
+   "YoY": 0.049831,
+   "GM": 0.428863,
+   "ABV": 40.068302
+  },
+  {
+   "StoreName": "Leeds Briggate",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 114652.1,
+   "Target": 121117.02,
+   "vsTarget": 0.946623,
+   "vsTargetRAG": 3,
+   "YoY": 0.048365,
+   "GM": 0.433532,
+   "ABV": 39.385812
+  },
+  {
+   "StoreName": "Birmingham Bullring",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 166778.9,
+   "Target": 174946.81,
+   "vsTarget": 0.953312,
+   "vsTargetRAG": 2,
+   "YoY": 0.033739,
+   "GM": 0.430069,
+   "ABV": 38.98525
+  },
+  {
+   "StoreName": "Glasgow Buchanan St",
+   "Region": "Scotland",
+   "IsLFL": true,
+   "Sales": 150631.48,
+   "Target": 154760.64,
+   "vsTarget": 0.973319,
+   "vsTargetRAG": 2,
+   "YoY": 0.041282,
+   "GM": 0.431289,
+   "ABV": 38.692905
+  },
+  {
+   "StoreName": "Leicester Highcross",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 93479.36,
+   "Target": 90837.77,
+   "vsTarget": 1.02908,
+   "vsTargetRAG": 1,
+   "YoY": 0.045284,
+   "GM": 0.431692,
+   "ABV": 39.409511
+  },
+  {
+   "StoreName": "Brent Cross",
+   "Region": "London",
+   "IsLFL": true,
+   "Sales": 138667.7,
+   "Target": 134574.47,
+   "vsTarget": 1.030416,
+   "vsTargetRAG": 1,
+   "YoY": 0.021176,
+   "GM": 0.431549,
+   "ABV": 39.927354
+  },
+  {
+   "StoreName": "Oxford Street",
+   "Region": "London",
+   "IsLFL": true,
+   "Sales": 316126.89,
+   "Target": 302792.55,
+   "vsTarget": 1.044038,
+   "vsTargetRAG": 1,
+   "YoY": 0.044158,
+   "GM": 0.429769,
+   "ABV": 40.523893
+  },
+  {
+   "StoreName": "Online Store",
+   "Region": "Online",
+   "IsLFL": true,
+   "Sales": 1930018.46,
+   "Target": 1837500.01,
+   "vsTarget": 1.05035,
+   "vsTargetRAG": 1,
+   "YoY": 0.13038,
+   "GM": 0.429973,
+   "ABV": 51.545508
+  },
+  {
+   "StoreName": "Nottingham Victoria",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 106334.75,
+   "Target": 100930.85,
+   "vsTarget": 1.053541,
+   "vsTargetRAG": 1,
+   "YoY": 0.122603,
+   "GM": 0.42745,
+   "ABV": 39.781051
+  },
+  {
+   "StoreName": "Liverpool One",
+   "Region": "North West",
+   "IsLFL": true,
+   "Sales": 156506.9,
+   "Target": 148031.91,
+   "vsTarget": 1.057251,
+   "vsTargetRAG": 1,
+   "YoY": 0.013511,
+   "GM": 0.431302,
+   "ABV": 39.632033
+  },
+  {
+   "StoreName": "Fort Kinnaird",
+   "Region": "Scotland",
+   "IsLFL": true,
+   "Sales": 82217.59,
+   "Target": 77380.32,
+   "vsTarget": 1.062513,
+   "vsTargetRAG": 1,
+   "YoY": -0.01116,
+   "GM": 0.430399,
+   "ABV": 38.891954
+  },
+  {
+   "StoreName": "Aberdeen Union Sq",
+   "Region": "Scotland",
+   "IsLFL": true,
+   "Sales": 75191.87,
+   "Target": 70651.6,
+   "vsTarget": 1.064263,
+   "vsTargetRAG": 1,
+   "YoY": 0.071265,
+   "GM": 0.42966,
+   "ABV": 41.155922
+  },
+  {
+   "StoreName": "Merry Hill",
+   "Region": "Midlands",
+   "IsLFL": true,
+   "Sales": 111841.35,
+   "Target": 104295.21,
+   "vsTarget": 1.072354,
+   "vsTargetRAG": 1,
+   "YoY": 0.072326,
+   "GM": 0.429276,
+   "ABV": 39.339202
+  },
+  {
+   "StoreName": "Reading Oracle",
+   "Region": "South East",
+   "IsLFL": true,
+   "Sales": 111304.43,
+   "Target": 100930.85,
+   "vsTarget": 1.102779,
+   "vsTargetRAG": 1,
+   "YoY": 0.066754,
+   "GM": 0.429646,
+   "ABV": 40.037565
+  },
+  {
+   "StoreName": "Edinburgh Princes St",
+   "Region": "Scotland",
+   "IsLFL": true,
+   "Sales": 156143.27,
+   "Target": 141303.19,
+   "vsTarget": 1.105023,
+   "vsTargetRAG": 1,
+   "YoY": 0.09107,
+   "GM": 0.428228,
+   "ABV": 39.650399
+  },
+  {
+   "StoreName": "Brighton Churchill Sq",
+   "Region": "South East",
+   "IsLFL": true,
+   "Sales": 134040.54,
+   "Target": 121117.02,
+   "vsTarget": 1.106703,
+   "vsTargetRAG": 1,
+   "YoY": 0.081259,
+   "GM": 0.429315,
+   "ABV": 38.818575
+  },
+  {
+   "StoreName": "Covent Garden",
+   "Region": "London",
+   "IsLFL": false,
+   "Sales": 207448.69,
+   "Target": 185039.89,
+   "vsTarget": 1.121103,
+   "vsTargetRAG": 1,
+   "YoY": 0.065785,
+   "GM": 0.431301,
+   "ABV": 39.119119
+  },
+  {
+   "StoreName": "Westfield Stratford",
+   "Region": "London",
+   "IsLFL": true,
+   "Sales": 189018.38,
+   "Target": 168218.09,
+   "vsTarget": 1.123651,
+   "vsTargetRAG": 1,
+   "YoY": 0.026404,
+   "GM": 0.431033,
+   "ABV": 39.768226
+  },
+  {
+   "StoreName": "Guildford High St",
+   "Region": "South East",
+   "IsLFL": true,
+   "Sales": 91336.87,
+   "Target": 80744.68,
+   "vsTarget": 1.131181,
+   "vsTargetRAG": 1,
+   "YoY": 0.084471,
+   "GM": 0.428833,
+   "ABV": 39.454371
+  },
+  {
+   "StoreName": "Trafford Centre",
+   "Region": "North West",
+   "IsLFL": true,
+   "Sales": 185034.24,
+   "Target": 161489.36,
+   "vsTarget": 1.145798,
+   "vsTargetRAG": 1,
+   "YoY": 0.088806,
+   "GM": 0.431809,
+   "ABV": 39.741031
+  },
+  {
+   "StoreName": "Bluewater",
+   "Region": "South East",
+   "IsLFL": true,
+   "Sales": 177575.3,
+   "Target": 154760.64,
+   "vsTarget": 1.147419,
+   "vsTargetRAG": 1,
+   "YoY": 0.039007,
+   "GM": 0.428966,
+   "ABV": 40.148157
+  },
+  {
+   "StoreName": "Bicester Village",
+   "Region": "South East",
+   "IsLFL": true,
+   "Sales": 126267.29,
+   "Target": 107659.57,
+   "vsTarget": 1.172839,
+   "vsTargetRAG": 1,
+   "YoY": 0.020187,
+   "GM": 0.4297,
+   "ABV": 39.189103
+  },
+  {
+   "StoreName": "Cheshire Oaks",
+   "Region": "North West",
+   "IsLFL": true,
+   "Sales": 118039.6,
+   "Target": 97566.49,
+   "vsTarget": 1.209838,
+   "vsTargetRAG": 1,
+   "YoY": 0.079539,
+   "GM": 0.432889,
+   "ABV": 40.466095
+  }
+ ],
+ "regionChannel": [
+  {
+   "Region": "London",
+   "ChannelName": "Store",
+   "Sales": 938435.41,
+   "Orders": 23592,
+   "ABV": 39.777696,
+   "ABVRAG": 3
+  },
+  {
+   "Region": "Midlands",
+   "ChannelName": "Store",
+   "Sales": 651303.6,
+   "Orders": 16561,
+   "ABV": 39.327553,
+   "ABVRAG": 3
+  },
+  {
+   "Region": "North West",
+   "ChannelName": "Store",
+   "Sales": 648622.99,
+   "Orders": 16240,
+   "ABV": 39.939839,
+   "ABVRAG": 3
+  },
+  {
+   "Region": "Online",
+   "ChannelName": "Click & Collect",
+   "Sales": 530312.02,
+   "Orders": 11376,
+   "ABV": 46.616739,
+   "ABVRAG": 1
+  },
+  {
+   "Region": "Online",
+   "ChannelName": "Online",
+   "Sales": 1399706.44,
+   "Orders": 26067,
+   "ABV": 53.696491,
+   "ABVRAG": 1
+  },
+  {
+   "Region": "Scotland",
+   "ChannelName": "Store",
+   "Sales": 464184.21,
+   "Orders": 11772,
+   "ABV": 39.43121,
+   "ABVRAG": 3
+  },
+  {
+   "Region": "South East",
+   "ChannelName": "Store",
+   "Sales": 640524.43,
+   "Orders": 16193,
+   "ABV": 39.555637,
+   "ABVRAG": 3
+  }
+ ],
+ "regionTotals": [
+  {
+   "Region": "London",
+   "Sales": 938435.41,
+   "Orders": 23592,
+   "ABV": 39.777696
+  },
+  {
+   "Region": "Midlands",
+   "Sales": 651303.6,
+   "Orders": 16561,
+   "ABV": 39.327553
+  },
+  {
+   "Region": "North West",
+   "Sales": 648622.99,
+   "Orders": 16240,
+   "ABV": 39.939839
+  },
+  {
+   "Region": "Online",
+   "Sales": 1930018.46,
+   "Orders": 37443,
+   "ABV": 51.545508
+  },
+  {
+   "Region": "Scotland",
+   "Sales": 464184.21,
+   "Orders": 11772,
+   "ABV": 39.43121
+  },
+  {
+   "Region": "South East",
+   "Sales": 640524.43,
+   "Orders": 16193,
+   "ABV": 39.555637
+  }
+ ],
+ "channelTotals": [
+  {
+   "ChannelName": "Click & Collect",
+   "Sales": 530312.02,
+   "Orders": 11376,
+   "ABV": 46.616739
+  },
+  {
+   "ChannelName": "Online",
+   "Sales": 1399706.44,
+   "Orders": 26067,
+   "ABV": 53.696491
+  },
+  {
+   "ChannelName": "Store",
+   "Sales": 3343070.64,
+   "Orders": 84358,
+   "ABV": 39.629563
+  }
+ ]
+}

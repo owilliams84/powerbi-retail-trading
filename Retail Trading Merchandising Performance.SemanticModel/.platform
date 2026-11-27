@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Retail Trading Merchandising Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2121456b-adf5-45f0-b29c-ef984ee7fe80"
+  }
+}

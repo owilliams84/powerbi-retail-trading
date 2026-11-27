@@ -1,0 +1,417 @@
+/// Measures only. Every number on the report comes from here; the hidden column exists because a table needs one.
+table _Measures
+	lineageTag: cbf98bd9-6b05-5936-b33d-07675837884c
+
+	/// Sales before discount, excluding VAT.
+	measure 'Gross Sales' = SUM ( FactSales[GrossSalesAmount] )
+		formatString: £#,0
+		displayFolder: Sales
+		lineageTag: d32287a9-fcc6-5c26-98d8-62ff2a668d74
+
+	/// Total line discounts given.
+	measure 'Discount Amount' = SUM ( FactSales[DiscountAmount] )
+		formatString: £#,0
+		displayFolder: Sales
+		lineageTag: b6db3444-cc93-54bb-b1a8-8e5ec1e47f7d
+
+	/// Net sales after discount, excluding VAT.
+	measure Sales = SUM ( FactSales[NetSalesAmount] )
+		formatString: £#,0
+		displayFolder: Sales
+		lineageTag: 73d18cf5-2d9e-59e6-814e-dbefa7058468
+
+	/// Discount as a share of gross sales.
+	measure 'Discount Rate %' =
+			VAR _gross = [Gross Sales]
+			RETURN IF ( _gross > 0, DIVIDE ( [Discount Amount], _gross ) )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 2c04aaf1-748b-5c7e-832c-febf646fb4d4
+
+	/// Net units sold after returns.
+	measure 'Units Sold' = SUM ( FactSales[Quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: a2bff6b8-b126-5419-b2aa-780e38a758ef
+
+	/// Distinct baskets with positive net sales.
+	measure Orders = CALCULATE ( DISTINCTCOUNT ( FactSales[OrderID] ), FILTER ( VALUES ( FactSales[OrderID] ), CALCULATE ( SUM ( FactSales[NetSalesAmount] ) ) > 0 ) )
+		formatString: #,0
+		displayFolder: Basket
+		lineageTag: c9b5fee6-bd02-5e9b-99c7-03b4b56d0961
+
+	/// Net sales per basket.
+	measure 'Average Basket Value' =
+			VAR _orders = [Orders]
+			RETURN IF ( _orders > 0, DIVIDE ( [Sales], _orders ) )
+		formatString: £#,0.00
+		displayFolder: Basket
+		lineageTag: b1bd6a9d-d3fa-5e2c-9c46-9c7f107033c6
+
+	/// Standard cost of goods sold.
+	measure 'Cost of Sales' = SUM ( FactSales[CostAmount] )
+		formatString: £#,0
+		displayFolder: Margin
+		lineageTag: 66a70ad3-bb00-5c04-abcd-45717adf1392
+
+	/// Net sales less cost of sales.
+	measure 'Gross Margin' = [Sales] - [Cost of Sales]
+		formatString: £#,0
+		displayFolder: Margin
+		lineageTag: c80297bd-a17b-5f44-b8dd-6f738b96217a
+
+	/// Gross margin as a share of net sales.
+	measure 'Gross Margin %' =
+			VAR _sales = [Sales]
+			RETURN IF ( _sales > 0, DIVIDE ( [Gross Margin], _sales ) )
+		formatString: 0.0%
+		displayFolder: Margin
+		lineageTag: 9d8ac726-dc3d-50eb-ad86-0964482c5ad1
+
+	/// Net sales for the same calendar period last year, cut off at the same day as the latest sales, so a part-month or year to date compares like with like.
+	measure 'Sales PY' =
+			VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )
+			VAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )
+			RETURN
+			    CALCULATE (
+			        [Sales],
+			        SAMEPERIODLASTYEAR ( DimDate[Date] ),
+			        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day: a part-month or year to date compares with the same days last year
+			    )
+		formatString: £#,0
+		displayFolder: Time Intelligence
+		lineageTag: 37c3e3fc-ab84-554d-b9ff-6eea5b0618d3
+
+	/// Year-on-year net sales growth.
+	measure 'Sales YoY %' =
+			VAR _py = [Sales PY]
+			RETURN IF ( _py > 0, DIVIDE ( [Sales] - _py, _py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence
+		lineageTag: a0dd1c81-5189-59fa-aeb9-ebdf4ee10010
+
+	/// Gross margin % for the same period last year, cut off at the same day as the latest sales.
+	measure 'Gross Margin % PY' =
+			VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )
+			VAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )
+			RETURN
+			    CALCULATE (
+			        [Gross Margin %],
+			        SAMEPERIODLASTYEAR ( DimDate[Date] ),
+			        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day as the latest sales
+			    )
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: ec6fcc0d-fd4d-5d3e-b39d-13f7e1a3da30
+
+	/// Average basket value for the same period last year, cut off at the same day as the latest sales.
+	measure 'Average Basket Value PY' =
+			VAR _lastSale = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )
+			VAR _lastDate = DATE ( QUOTIENT ( _lastSale, 10000 ), MOD ( QUOTIENT ( _lastSale, 100 ), 100 ), MOD ( _lastSale, 100 ) )
+			RETURN
+			    CALCULATE (
+			        [Average Basket Value],
+			        SAMEPERIODLASTYEAR ( DimDate[Date] ),
+			        DimDate[Date] <= EDATE ( _lastDate, -12 )    -- to the same day as the latest sales
+			    )
+		formatString: £#,0.00
+		displayFolder: Time Intelligence
+		lineageTag: c7b43a44-84a1-54df-9f26-3d1a9343bcad
+
+	/// Store-month sales target; blank when sliced by unrelated dimensions.
+	measure 'Sales Target' =
+			IF (
+			    ISCROSSFILTERED ( DimProduct ) || ISCROSSFILTERED ( DimChannel ) || ISCROSSFILTERED ( DimCustomer ),
+			    BLANK (),
+			    SUM ( FactSalesTarget[SalesTargetAmount] )
+			)
+		formatString: £#,0
+		displayFolder: Targets
+		lineageTag: a426ce72-8582-5693-9e4f-a06015724241
+
+	/// Net sales as a share of target.
+	measure 'Sales vs Target %' =
+			VAR _target = [Sales Target]
+			RETURN IF ( _target > 0, DIVIDE ( [Sales], _target ) )
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: 8e220292-6921-5331-9593-b5846bebc1bb
+
+	/// Net sales minus target in £.
+	measure 'Sales Variance to Target' =
+			VAR _target = [Sales Target]
+			RETURN IF ( ISBLANK ( _target ), BLANK (), [Sales] - _target )
+		formatString: £#,0;-£#,0
+		displayFolder: Targets
+		lineageTag: 9ab9239e-9bb4-5b5f-91f7-fe78d0837d49
+
+	/// Company gross margin target of 40%.
+	measure 'Gross Margin % Target' = 0.40
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: f67f5d53-10e3-5964-9a85-97754977e046
+
+	/// Gross margin % minus target, in percentage points.
+	measure 'Gross Margin % Variance' =
+			VAR _gm = [Gross Margin %]
+			RETURN IF ( ISBLANK ( _gm ), BLANK (), _gm - [Gross Margin % Target] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Targets
+		lineageTag: a8a05ca5-3289-5aa2-892e-77474b50583c
+
+	/// Company average basket value target of £42.
+	measure 'Average Basket Value Target' = 42
+		formatString: £#,0.00
+		displayFolder: Targets
+		lineageTag: dcc3efca-0a29-54cd-a1db-8570111b2033
+
+	/// Average basket value minus the £42 target.
+	measure 'Average Basket Value Variance' =
+			VAR _abv = [Average Basket Value]
+			RETURN IF ( ISBLANK ( _abv ), BLANK (), _abv - [Average Basket Value Target] )
+		formatString: £#,0.00;-£#,0.00
+		displayFolder: Targets
+		lineageTag: 59beede8-d744-5f5f-bf20-b666c5c46885
+
+	/// Text label for the selected date range.
+	measure 'Selected Period Label' =
+			VAR _min = MIN ( DimDate[Date] )
+			VAR _max = MAX ( DimDate[Date] )
+			RETURN "Period: " & FORMAT ( _min, "d mmm yyyy" ) & " to " & FORMAT ( _max, "d mmm yyyy" )
+		displayFolder: Labels
+		lineageTag: 57067499-6e4e-5676-84f3-0faf36beb35c
+
+	/// 1 Green (≥ £5,000,000), 2 Amber (≥ £4,750,000), 3 Red (< £4,750,000). Drives conditional formatting for Sales.
+	measure 'Sales RAG' =
+			VAR _Value = [Sales]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Value ), BLANK (),
+			        _Value >= 5000000, 1,    -- Green
+			        _Value >= 4750000, 2,    -- Amber
+			        3                    -- Red
+			    )
+		formatString: 0
+		displayFolder: RAG
+		lineageTag: 5bbc49cf-82b9-529c-a539-a269e8a18b1e
+
+	/// 1 Green (≥ 40.0%), 2 Amber (≥ 38.0%), 3 Red (< 38.0%). Drives conditional formatting for Gross Margin %.
+	measure 'Gross Margin RAG' =
+			VAR _Value = [Gross Margin %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Value ), BLANK (),
+			        _Value >= 0.4, 1,    -- Green
+			        _Value >= 0.38, 2,    -- Amber
+			        3                    -- Red
+			    )
+		formatString: 0
+		displayFolder: RAG
+		lineageTag: d25ede97-c943-51f2-9edf-cf251c916c38
+
+	/// 1 Green (≥ £42.00), 2 Amber (≥ £40.00), 3 Red (< £40.00). Drives conditional formatting for Average Basket Value.
+	measure 'Average Basket Value RAG' =
+			VAR _Value = [Average Basket Value]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Value ), BLANK (),
+			        _Value >= 42, 1,    -- Green
+			        _Value >= 40, 2,    -- Amber
+			        3                    -- Red
+			    )
+		formatString: 0
+		displayFolder: RAG
+		lineageTag: 99fe8f37-7cf2-531a-9101-b459b3998a3c
+
+	/// 1 Green (≥ 100%), 2 Amber (≥ 95%), 3 Red (< 95%). Drives conditional formatting for Sales vs Target %. Added after Step 0: the report design colours by it.
+	measure 'Sales vs Target RAG' =
+			VAR _Value = [Sales vs Target %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Value ), BLANK (),
+			        _Value >= 1, 1,       -- Green
+			        _Value >= 0.95, 2,    -- Amber
+			        3                     -- Red
+			    )
+		formatString: 0
+		displayFolder: RAG
+		lineageTag: 66d4ac98-e511-4b3c-aa06-92f8f789af9c
+
+	/// Report helper: the status word (Green, Amber or Red) for Sales vs Target RAG, shown beside its icon in the store league table.
+	measure 'Sales vs Target Status' = SWITCH ( [Sales vs Target RAG], 1, "Green", 2, "Amber", 3, "Red" )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: f3b36e33-f607-4f1d-a424-a5cba136d3bf
+
+	/// Report helper: the product name for the SKU on the row, so the SKU table can use one row field.
+	measure 'Product Name' = IF ( HASONEVALUE ( DimProduct[SKU] ), SELECTEDVALUE ( DimProduct[ProductName] ) )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 91ab805a-20ae-402a-ad39-dee5a99cc610
+
+	/// Report helper: the category for the SKU on the row.
+	measure 'Product Category' = IF ( HASONEVALUE ( DimProduct[SKU] ), SELECTEDVALUE ( DimProduct[Category] ) )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: eeb90ebd-b29b-4e50-b61a-01f9a5737aab
+
+	/// Report helper: the store's current region (its current SCD2 row), so the league table can use one row field.
+	measure 'Store Region' =
+			IF (
+			    HASONEVALUE ( DimStore[StoreName] ),
+			    CALCULATE ( SELECTEDVALUE ( DimStore[Region] ), DimStore[IsCurrent] = TRUE (), REMOVEFILTERS ( DimStore[Region], DimStore[StoreFormat] ) )
+			)
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: c0205be4-c521-4cb1-a4af-d055305034da
+
+	/// Report helper: Yes when the store's current row is like-for-like, else No.
+	measure 'Store LFL' =
+			VAR _lfl =
+			    IF (
+			        HASONEVALUE ( DimStore[StoreName] ),
+			        CALCULATE ( SELECTEDVALUE ( DimStore[IsLFL] ), DimStore[IsCurrent] = TRUE (), REMOVEFILTERS ( DimStore[Region], DimStore[StoreFormat] ) )
+			    )
+			RETURN IF ( ISBLANK ( _lfl ), BLANK (), IF ( _lfl, "Yes", "No" ) )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: bec3a799-0123-492d-98ba-1cfd790e5183
+
+	/// Report helper: 1 for the store furthest behind target among the stores in the current filters. Kept 1 to 10 by a visual filter for Stores Furthest Behind Target.
+	measure 'Store Behind Target Rank' =
+			VAR _me = [Sales vs Target %]
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimStore[StoreName] ) && NOT ISBLANK ( _me ),
+			        COUNTROWS (
+			            FILTER (
+			                ALL ( DimStore[StoreName] ),
+			                VAR _other = [Sales vs Target %]
+			                RETURN NOT ISBLANK ( _other ) && _other < _me
+			            )
+			        ) + 1
+			    )
+		formatString: 0
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: b6cc5096-840c-4526-8ce5-895c27a33e00
+
+	/// Report helper: the Net sales KPI card as an SVG image - value, RAG icon and word from [Sales RAG], change vs last year, and target.
+	measure 'Card Sales' =
+			VAR _v = [Sales]
+			VAR _py = [Sales PY]
+			VAR _yoy = [Sales YoY %]
+			VAR _tg = [Sales Target]
+			VAR _r = [Sales RAG]
+			VAR _col = SWITCH ( _r, 1, "#15803D", 2, "#B45309", 3, "#B91C1C", "#9CA3AF" )
+			VAR _word = SWITCH ( _r, 1, "&#9679; Green", 2, "&#9650; Amber", 3, "&#9632; Red", "" )
+			VAR _line1 =
+			    IF ( ISBLANK ( _yoy ), "No sales last year to compare with",
+			        IF ( _yoy < 0, "&#8722;", "+" ) & FORMAT ( ABS ( _yoy ), "0.0%" ) & " vs last year (&#163;" & FORMAT ( _py, "#,0" ) & ")" )
+			VAR _line2 =
+			    IF ( ISBLANK ( _tg ), "No target when a channel or product is selected",
+			        "Target &#163;" & FORMAT ( _tg, "#,0" ) & " &#183; " & FORMAT ( DIVIDE ( _v, _tg ), "0.0%" ) & " of target" )
+			VAR _head =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='450' height='124' viewBox='0 0 450 124' font-family='Segoe UI, sans-serif'>"
+			        & "<rect x='0.5' y='0.5' width='449' height='123' rx='8' fill='#FFFFFF' stroke='#E5E7EB'/>"
+			        & "<rect x='0.5' y='0.5' width='5' height='123' rx='2' fill='" & _col & "'/>"
+			        & "<text x='22' y='27' font-size='12' font-weight='600' fill='#6B7280' letter-spacing='0.6'>NET SALES</text>"
+			VAR _body =
+			    _head
+			        & "<text x='430' y='27' font-size='12' font-weight='600' text-anchor='end' fill='" & _col & "'>" & _word & "</text>"
+			        & "<text x='22' y='67' font-size='32' font-weight='700' fill='#1F2937'>&#163;" & FORMAT ( _v, "#,0" ) & "</text>"
+			        & "<text x='22' y='92' font-size='12.5' fill='#4B5563'>" & _line1 & "</text>"
+			        & "<text x='22' y='111' font-size='12.5' fill='#6B7280'>" & _line2 & "</text></svg>"
+			VAR _none = _head & "<text x='22' y='70' font-size='14' fill='#4B5563'>No sales in this period</text></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( IF ( ISBLANK ( _v ), _none, _body ), "%", "%25" ), "#", "%23" )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: ff05e064-99c5-460d-bb3b-0f99ac4c4b6d
+		dataCategory: ImageUrl
+
+	/// Report helper: the Gross margin % KPI card as an SVG image - value, RAG icon and word from [Gross Margin RAG], change vs last year in points, and the 40% target.
+	measure 'Card Gross Margin' =
+			VAR _v = [Gross Margin %]
+			VAR _py = [Gross Margin % PY]
+			VAR _var = [Gross Margin % Variance]
+			VAR _r = [Gross Margin RAG]
+			VAR _col = SWITCH ( _r, 1, "#15803D", 2, "#B45309", 3, "#B91C1C", "#9CA3AF" )
+			VAR _word = SWITCH ( _r, 1, "&#9679; Green", 2, "&#9650; Amber", 3, "&#9632; Red", "" )
+			VAR _line1 =
+			    IF ( ISBLANK ( _py ), "No margin last year to compare with",
+			        IF ( _v - _py < 0, "&#8722;", "+" ) & FORMAT ( ABS ( _v - _py ) * 100, "0.0" ) & " pts vs last year (" & FORMAT ( _py, "0.0%" ) & ")" )
+			VAR _line2 = "Target 40.0% &#183; " & IF ( _var < 0, "&#8722;", "+" ) & FORMAT ( ABS ( _var ) * 100, "0.0" ) & " pts"
+			VAR _head =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='450' height='124' viewBox='0 0 450 124' font-family='Segoe UI, sans-serif'>"
+			        & "<rect x='0.5' y='0.5' width='449' height='123' rx='8' fill='#FFFFFF' stroke='#E5E7EB'/>"
+			        & "<rect x='0.5' y='0.5' width='5' height='123' rx='2' fill='" & _col & "'/>"
+			        & "<text x='22' y='27' font-size='12' font-weight='600' fill='#6B7280' letter-spacing='0.6'>GROSS MARGIN</text>"
+			VAR _body =
+			    _head
+			        & "<text x='430' y='27' font-size='12' font-weight='600' text-anchor='end' fill='" & _col & "'>" & _word & "</text>"
+			        & "<text x='22' y='67' font-size='32' font-weight='700' fill='#1F2937'>" & FORMAT ( _v, "0.0%" ) & "</text>"
+			        & "<text x='22' y='92' font-size='12.5' fill='#4B5563'>" & _line1 & "</text>"
+			        & "<text x='22' y='111' font-size='12.5' fill='#6B7280'>" & _line2 & "</text></svg>"
+			VAR _none = _head & "<text x='22' y='70' font-size='14' fill='#4B5563'>No sales in this period</text></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( IF ( ISBLANK ( _v ), _none, _body ), "%", "%25" ), "#", "%23" )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 3a3487f2-d78f-4474-8372-542aa3e7b5cf
+		dataCategory: ImageUrl
+
+	/// Report helper: the Average basket value KPI card as an SVG image - value, RAG icon and word from [Average Basket Value RAG], change vs last year, the £42 target and the basket count.
+	measure 'Card Average Basket Value' =
+			VAR _v = [Average Basket Value]
+			VAR _py = [Average Basket Value PY]
+			VAR _chg = DIVIDE ( _v - _py, _py )
+			VAR _r = [Average Basket Value RAG]
+			VAR _col = SWITCH ( _r, 1, "#15803D", 2, "#B45309", 3, "#B91C1C", "#9CA3AF" )
+			VAR _word = SWITCH ( _r, 1, "&#9679; Green", 2, "&#9650; Amber", 3, "&#9632; Red", "" )
+			VAR _line1 =
+			    IF ( ISBLANK ( _py ), "No baskets last year to compare with",
+			        IF ( _chg < 0, "&#8722;", "+" ) & FORMAT ( ABS ( _chg ), "0.0%" ) & " vs last year (&#163;" & FORMAT ( _py, "#,0.00" ) & ")" )
+			VAR _line2 = "Target &#163;42.00 &#183; " & FORMAT ( [Orders], "#,0" ) & " baskets"
+			VAR _head =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='450' height='124' viewBox='0 0 450 124' font-family='Segoe UI, sans-serif'>"
+			        & "<rect x='0.5' y='0.5' width='449' height='123' rx='8' fill='#FFFFFF' stroke='#E5E7EB'/>"
+			        & "<rect x='0.5' y='0.5' width='5' height='123' rx='2' fill='" & _col & "'/>"
+			        & "<text x='22' y='27' font-size='12' font-weight='600' fill='#6B7280' letter-spacing='0.6'>AVERAGE BASKET VALUE</text>"
+			VAR _body =
+			    _head
+			        & "<text x='430' y='27' font-size='12' font-weight='600' text-anchor='end' fill='" & _col & "'>" & _word & "</text>"
+			        & "<text x='22' y='67' font-size='32' font-weight='700' fill='#1F2937'>&#163;" & FORMAT ( _v, "#,0.00" ) & "</text>"
+			        & "<text x='22' y='92' font-size='12.5' fill='#4B5563'>" & _line1 & "</text>"
+			        & "<text x='22' y='111' font-size='12.5' fill='#6B7280'>" & _line2 & "</text></svg>"
+			VAR _none = _head & "<text x='22' y='70' font-size='14' fill='#4B5563'>No baskets in this period</text></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( IF ( ISBLANK ( _v ), _none, _body ), "%", "%25" ), "#", "%23" )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 2d4a09e7-da53-4e22-81b3-2c2ec6a84f18
+		dataCategory: ImageUrl
+
+	/// Hidden placeholder column; the table exists only to hold measures.
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: 5ff4ad7b-d009-5654-a305-85497c3fd582
+		summarizeBy: none
+		sourceColumn: Column
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    // Placeholder: an empty table with the designed columns. Replace with the real source.
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

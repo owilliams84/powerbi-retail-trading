@@ -1,0 +1,8 @@
+/// Sees only DimStore[Region] = Online. Placeholder until HR's Entra ID group mapping exists; no members.
+role 'Region - Online'
+	modelPermission: read
+
+	tablePermission DimStore = [Region] = "Online"
+
+	annotation PBI_Id = 7ec8f73f589748a38ac55cf886d98ea9
+

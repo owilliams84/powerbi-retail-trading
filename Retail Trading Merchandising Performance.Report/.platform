@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Retail Trading Merchandising Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "58272d83-dd61-430b-bc67-0a2353888cd8"
+  }
+}
