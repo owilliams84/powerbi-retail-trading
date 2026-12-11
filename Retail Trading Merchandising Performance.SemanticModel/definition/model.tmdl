@@ -8,7 +8,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["FactSales","FactSalesTarget","DimDate","DimStore","DimProduct","DimCustomer","DimChannel","_Measures","SyntheticDataFolder"]
+annotation PBI_QueryOrder = ["FactSales","FactSalesTarget","DimDate","DimStore","DimProduct","DimCustomer","DimChannel","_Measures"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 

@@ -1,6 +1,0 @@
-/// Folder holding the synthetic CSV files that the data tables read. Build and test only; replace the partitions with the real Gold sources before production.
-expression SyntheticDataFolder = "C:\Temp\handoff-test2\retail-trading-merchandising-performance\data\synthetic\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: dadec43f-1c25-5dc2-b4eb-ae90b2320df8
-
-	annotation PBI_ResultType = Text
-

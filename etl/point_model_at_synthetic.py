@@ -1,17 +1,27 @@
-"""Switch the model's data partitions between the synthetic CSV files and the empty placeholders.
+"""Point the model's data partitions at the synthetic CSV files, or back at the empty placeholders.
 
-    python -I etl\\point_model_at_synthetic.py                # read data\\synthetic\\
+    python -I etl\\point_model_at_synthetic.py                # read the files committed to GitHub (default)
+    python -I etl\\point_model_at_synthetic.py --local        # read data\\synthetic\\ on this machine
     python -I etl\\point_model_at_synthetic.py --placeholder  # back to the empty #table placeholders
+
+The default reads each file from raw.githubusercontent.com, so the published model refreshes in
+the Power BI service with no gateway, like the rest of the portfolio. GitHub refuses files over
+100 MB, so the fact table is read from one gzipped file per year (fact_sales_YYYY.csv.gz), one
+partition per year. Those files are split from fact_sales.csv.gz here if they are missing.
+
+--local reads the same files from the folder in the Power Query parameter SyntheticDataFolder
+(expressions.tmdl), set to this checkout's data\\synthetic\\.
 
 Close Power BI Desktop first. Column names and types are taken from each table's own M type
 (placeholder #table or a previous run), so they cannot drift from the designed schema.
-The folder is a Power Query parameter, SyntheticDataFolder, in expressions.tmdl.
 _Measures is left alone.
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
+import io
 import re
 import uuid
 from pathlib import Path
@@ -19,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEF = ROOT / "Retail Trading Merchandising Performance.SemanticModel" / "definition"
 DATA = ROOT / "data" / "synthetic"
+GITHUB = "https://raw.githubusercontent.com/owilliams84/powerbi-retail-trading/main/data/synthetic/"
 
 FILES = {
     "FactSales": "fact_sales.csv.gz",
@@ -32,8 +43,10 @@ FILES = {
 TYPE_EXPR = {"text": "type text", "date": "type date", "logical": "type logical",
              "Int64.Type": "Int64.Type", "Currency.Type": "Currency.Type"}
 PARAM = "SyntheticDataFolder"
+QUERY_ORDER = '["FactSales","FactSalesTarget","DimDate","DimStore","DimProduct","DimCustomer","DimChannel","_Measures"'
 
-PARTITION_RE = re.compile(r"(\tpartition (?P<name>[^\n]+) = m\n\t\tmode: import\n\t\tsource =\n)(?P<body>.*?)(?=\n\n\tannotation |\n\n\t[a-z]|\Z)",
+# One partition block: header, M body, then up to the next table-level item or the end of the file.
+PARTITION_RE = re.compile(r"\tpartition (?P<name>[^\n]+) = m\n\t\tmode: import\n\t\tsource =\n(?P<body>.*?)(?=\n\n\t[a-z]|\Z)",
                           re.S)
 COLS_RE = re.compile(r"(\w+) = (text|date|logical|Int64\.Type|Currency\.Type)")
 
@@ -42,9 +55,35 @@ def indent(m_code: str) -> str:
     return "\n".join("\t\t\t\t" + line for line in m_code.splitlines())
 
 
-def synthetic_m(table: str, cols: list[tuple[str, str]]) -> str:
-    file = FILES[table]
-    raw = f'File.Contents({PARAM} & "{file}")'
+def yearly_fact_files() -> list[str]:
+    """fact_sales_YYYY.csv.gz, split from fact_sales.csv.gz by DateKey year if not already there."""
+    found = sorted(p.name for p in DATA.glob("fact_sales_[0-9][0-9][0-9][0-9].csv.gz"))
+    if found:
+        return found
+    src = DATA / "fact_sales.csv.gz"
+    if not src.exists():
+        raise SystemExit(f"{src} not found: run etl\\generate_synthetic_data.py first")
+    outs: dict[str, tuple] = {}
+    with gzip.open(src, "rt", encoding="utf-8", newline="") as f:
+        header = f.readline()
+        for line in f:
+            year = line.split(",", 2)[1][:4]
+            if year not in outs:
+                raw = open(DATA / f"fact_sales_{year}.csv.gz", "wb")
+                gz = gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9)
+                text = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+                text.write(header)
+                outs[year] = (raw, text)
+            outs[year][1].write(line)
+    for raw, text in outs.values():
+        text.close()
+        raw.close()
+    print(f"  split {src.name} into {len(outs)} yearly files")
+    return sorted(f"fact_sales_{y}.csv.gz" for y in outs)
+
+
+def data_m(table: str, cols: list[tuple[str, str]], file: str, source: str) -> str:
+    raw = f'Web.Contents("{GITHUB}{file}")' if source == "github" else f'File.Contents({PARAM} & "{file}")'
     if file.endswith(".gz"):
         raw = f"Binary.Decompress({raw}, Compression.GZip)"
     types = ", ".join(f'{{"{c}", {TYPE_EXPR[t]}}}' for c, t in cols)
@@ -72,6 +111,10 @@ def placeholder_m(cols: list[tuple[str, str]]) -> str:
             "    Source")
 
 
+def partition(name: str, m_code: str) -> str:
+    return f"\tpartition {name} = m\n\t\tmode: import\n\t\tsource =\n{indent(m_code)}"
+
+
 def columns_from(body: str) -> list[tuple[str, str]]:
     m = re.search(r"type table \[(.*?)\]", body)
     if m:                                                         # placeholder form
@@ -95,33 +138,46 @@ def write_parameter() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--placeholder", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--local", action="store_true", help="read data\\synthetic\\ on this machine")
+    mode.add_argument("--placeholder", action="store_true", help="empty #table placeholders")
     args = ap.parse_args()
+    source = "placeholder" if args.placeholder else "local" if args.local else "github"
+    years = yearly_fact_files() if source == "github" else []
 
     for table in FILES:
         path = DEF / "tables" / f"{table}.tmdl"
         text = path.read_text(encoding="utf-8")
-        m = PARTITION_RE.search(text)
-        if not m:
+        blocks = list(PARTITION_RE.finditer(text))
+        if not blocks:
             raise SystemExit(f"{table}: partition block not found")
-        cols = columns_from(m.group("body"))
-        new = placeholder_m(cols) if args.placeholder else synthetic_m(table, cols)
-        text = text[:m.start("body")] + indent(new) + text[m.end("body"):]
+        cols = columns_from(blocks[0].group("body"))
+        if source == "placeholder":
+            new = [partition(table, placeholder_m(cols))]
+        elif table == "FactSales" and source == "github":
+            new = [partition(f"'FactSales {f[11:15]}'", data_m(table, cols, f, source)) for f in years]
+        else:
+            new = [partition(table, data_m(table, cols, FILES[table], source))]
+        # replace every existing partition with the new set, in the place of the first one
+        for b in reversed(blocks[1:]):
+            text = text[:b.start()].rstrip("\n") + text[b.end():]
+        first = blocks[0]
+        text = text[:first.start()] + "\n\n".join(new) + text[first.end():]
         path.write_text(text, encoding="utf-8")
-        print(f"  {table}: {len(cols)} columns -> {'placeholder' if args.placeholder else FILES[table]}")
+        files = ", ".join(years) if table == "FactSales" and years else FILES[table]
+        print(f"  {table}: {len(cols)} columns -> {'placeholder' if source == 'placeholder' else files}")
 
     model = DEF / "model.tmdl"
     mt = model.read_text(encoding="utf-8")
-    order_old = '["FactSales","FactSalesTarget","DimDate","DimStore","DimProduct","DimCustomer","DimChannel","_Measures"'
-    if args.placeholder:
-        (DEF / "expressions.tmdl").unlink(missing_ok=True)
-        mt = mt.replace(f',"{PARAM}"]', "]")
-    else:
+    if source == "local":
         write_parameter()
         if PARAM not in mt:
-            mt = mt.replace(order_old + "]", order_old + f',"{PARAM}"]')
+            mt = mt.replace(QUERY_ORDER + "]", QUERY_ORDER + f',"{PARAM}"]')
+    else:
+        (DEF / "expressions.tmdl").unlink(missing_ok=True)
+        mt = mt.replace(f',"{PARAM}"]', "]")
     model.write_text(mt, encoding="utf-8")
-    print("  parameter", "removed" if args.placeholder else f"{PARAM} = {DATA}\\")
+    print("  source:", {"github": GITHUB, "local": f"{PARAM} = {DATA}\\", "placeholder": "none"}[source])
 
 
 if __name__ == "__main__":

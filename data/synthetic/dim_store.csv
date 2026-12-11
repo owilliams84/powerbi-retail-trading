@@ -1,0 +1,27 @@
+StoreKey,StoreCode,StoreName,Region,StoreFormat,OpenDate,IsLFL,EffectiveFrom,EffectiveTo,IsCurrent
+1,LON01,Oxford Street,London,High Street,2008-03-14,true,2008-03-14,9999-12-31,true
+2,LON02,Covent Garden,London,High Street,2012-05-02,false,2012-05-02,9999-12-31,true
+3,LON03,Westfield Stratford,London,High Street,2013-09-19,true,2013-09-19,9999-12-31,true
+4,LON04,Brent Cross,London,High Street,2010-04-08,true,2010-04-08,9999-12-31,true
+5,LON05,Croydon Whitgift,London,High Street,2009-10-01,true,2009-10-01,9999-12-31,true
+6,SEA01,Brighton Churchill Sq,South East,High Street,2011-06-23,true,2011-06-23,9999-12-31,true
+7,SEA02,Bluewater,South East,Retail Park,2014-03-06,true,2014-03-06,9999-12-31,true
+8,SEA03,Reading Oracle,South East,High Street,2012-11-15,true,2012-11-15,9999-12-31,true
+9,SEA04,Guildford High St,South East,High Street,2015-02-26,true,2015-02-26,9999-12-31,true
+10,SEA05,Bicester Village,South East,Outlet,2016-07-07,true,2016-07-07,9999-12-31,true
+11,MID01,Birmingham Bullring,Midlands,High Street,2010-09-09,true,2010-09-09,9999-12-31,true
+12,MID02,Nottingham Victoria,Midlands,High Street,2013-04-18,true,2013-04-18,9999-12-31,true
+13,MID03,Leicester Highcross,Midlands,High Street,2014-10-02,true,2014-10-02,9999-12-31,true
+14,MID04,Merry Hill,Midlands,Retail Park,2017-03-30,true,2017-03-30,9999-12-31,true
+15,MID05,Coventry Cathedral Lanes,Midlands,High Street,2025-04-10,true,2025-04-10,9999-12-31,true
+16,NWE01,Manchester Arndale,North West,High Street,2009-08-20,true,2009-08-20,9999-12-31,true
+17,NWE02,Liverpool One,North West,High Street,2011-10-13,true,2011-10-13,9999-12-31,true
+18,NWE03,Leeds Briggate,North West,High Street,2012-03-01,true,2012-03-01,2024-12-31,false
+19,NWE03,Leeds Briggate,Midlands,High Street,2012-03-01,true,2025-01-01,9999-12-31,true
+20,NWE04,Trafford Centre,North West,Retail Park,2015-05-21,true,2015-05-21,9999-12-31,true
+21,NWE05,Cheshire Oaks,North West,Outlet,2018-09-06,true,2018-09-06,9999-12-31,true
+22,SCO01,Glasgow Buchanan St,Scotland,High Street,2010-11-25,true,2010-11-25,9999-12-31,true
+23,SCO02,Edinburgh Princes St,Scotland,High Street,2011-04-14,true,2011-04-14,9999-12-31,true
+24,SCO03,Aberdeen Union Sq,Scotland,High Street,2016-10-27,true,2016-10-27,9999-12-31,true
+25,SCO04,Fort Kinnaird,Scotland,Retail Park,2019-03-14,true,2019-03-14,9999-12-31,true
+26,WEB,Online Store,Online,Online,2014-01-01,true,2014-01-01,9999-12-31,true

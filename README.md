@@ -42,15 +42,17 @@ Close Power BI Desktop first, then:
 ```powershell
 python -I etl\generate_synthetic_data.py      # 8.2m order lines into data\synthetic\ (seeded, about 75 s)
 python -I etl\check_synthetic_data.py         # 20 integrity checks, and the reference totals
-python -I etl\point_model_at_synthetic.py     # point the tables at the files (--placeholder reverts)
+python -I etl\point_model_at_synthetic.py     # split the fact file by year and point the tables at GitHub
 python -I design\answer_key.py                # every figure the pages show, from pandas
 python -I etl\build_report.py                 # regenerate the three pages
 powerbi-report-author validate "Retail Trading Merchandising Performance.Report"
 ```
 
-Then open the `.pbip` and refresh. The tables read the files through a Power Query parameter,
-`SyntheticDataFolder`, set to the folder this was built in; change it to your own `data\synthetic\`
-folder (Transform data > Manage parameters) before refreshing.
+Then open the `.pbip` and refresh. The tables read the committed files from raw.githubusercontent.com,
+so the model refreshes in Desktop and in the Power BI service with no gateway. The fact table is one
+partition per year, because GitHub refuses the full 115 MB file. To read your own copy instead, run
+`point_model_at_synthetic.py --local`, which points the tables at this checkout's `data\synthetic\`
+through a Power Query parameter, `SyntheticDataFolder`; `--placeholder` swaps in empty tables.
 
 The month slicers open on the latest complete month at the time the pages were generated; rerun
 `build_report.py` to move them on. The thirteen-month trends use a relative date filter and need nothing.
@@ -68,6 +70,7 @@ The month slicers open on the latest complete month at the time the pages were g
 
 ## Data
 
-`data/synthetic/` holds only its README in this repository: the fact file is over GitHub's 100 MB limit.
-Run the generator to recreate the files exactly. See [data/synthetic/README.md](data/synthetic/README.md)
+`data/synthetic/` holds the generated files the model reads. The full fact file is over GitHub's
+100 MB limit, so it is committed as four yearly files, `fact_sales_2023.csv.gz` to `fact_sales_2026.csv.gz`;
+the generator recreates the full file exactly. See [data/synthetic/README.md](data/synthetic/README.md)
 for what they contain and how they are shaped.

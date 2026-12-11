@@ -1,9 +1,9 @@
 # Power BI Desktop local state
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
-# Synthetic data: regenerate with etl/generate_synthetic_data.py (the fact file exceeds GitHub's 100 MB limit)
-data/synthetic/*.csv
-data/synthetic/*.csv.gz
+# Synthetic data: the full fact file exceeds GitHub's 100 MB limit, so only its yearly splits
+# (fact_sales_YYYY.csv.gz, written by etl/point_model_at_synthetic.py) are committed
+data/synthetic/fact_sales.csv.gz
 # Python
 __pycache__/
 # Local agent settings
