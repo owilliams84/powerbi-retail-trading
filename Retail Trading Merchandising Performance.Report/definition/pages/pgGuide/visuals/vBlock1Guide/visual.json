@@ -1,0 +1,267 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vBlock1Guide",
+  "position": {
+    "x": 340,
+    "y": 140,
+    "z": 101,
+    "width": 340,
+    "height": 420,
+    "tabOrder": 101
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Filtering",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Month picks one month and is shared by every page. The report opens on the latest complete month at the time it was built.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Region is shared by Executive Summary and Store & Channel. Channel, Store format, Department and Season apply to their own page. Click a button again to clear it.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The 13-month trends ignore the month, so they always show the last 13 complete months.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Targets exist by store and month only: with a channel, department or season picked, target figures are blank.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Click a bar or row to filter the rest of the page; click it again to clear.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vGloss2Guide",
+  "position": {
+    "x": 962,
+    "y": 576,
+    "z": 202,
+    "width": 453,
+    "height": 300,
+    "tabOrder": 202
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "TARGETS",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#6B7280",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales Target  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Store-month sales target; blank when sliced by unrelated dimensions.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales vs Target %  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Net sales as a share of target.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales Variance to Target  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Net sales minus target in £.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gross Margin % Target  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Company gross margin target of 40%.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gross Margin % Variance  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Gross margin % minus target, in percentage points.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Average Basket Value Target  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Company average basket value target of £42.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Average Basket Value Variance  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Average basket value minus the £42 target.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "LABELS",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#6B7280",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Selected Period Label  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Text label for the selected date range.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

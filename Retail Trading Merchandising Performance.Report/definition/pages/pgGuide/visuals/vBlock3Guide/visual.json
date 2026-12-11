@@ -1,0 +1,414 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vBlock3Guide",
+  "position": {
+    "x": 1112,
+    "y": 140,
+    "z": 103,
+    "width": 304,
+    "height": 420,
+    "tabOrder": 103
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What the colours mean",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Green ≥ £5,000,000   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#15803D",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Amber ≥ £4,750,000   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B45309",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Red < £4,750,000   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B91C1C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gross Margin",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Green ≥ 40.0%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#15803D",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Amber ≥ 38.0%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B45309",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Red < 38.0%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B91C1C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Average Basket Value",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Green ≥ £42.00   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#15803D",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Amber ≥ £40.00   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B45309",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Red < £40.00   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B91C1C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales vs Target",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Green ≥ 100%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#15803D",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Amber ≥ 95%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B45309",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Red < 95%   ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#B91C1C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "In tables, a tick, an exclamation mark or a cross goes with each colour, so status never depends on colour alone.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Green, amber and red only ever show status against a target, never size.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

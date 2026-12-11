@@ -1,0 +1,305 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vDataAbout",
+  "position": {
+    "x": 24,
+    "y": 542,
+    "z": 140,
+    "width": 900,
+    "height": 334,
+    "tabOrder": 140
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The data",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Synthetic: every row comes from a seeded generator shaped to the design's KPIs. No real retailer, store, product or customer is described.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Net sales are quantity times price less line discount, excluding VAT. Returns are negative lines on their own transactions.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "A basket is an order with positive net sales, so return-only transactions don't count.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Online and Click & Collect orders belong to the web store, in the Online region.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Targets are set by store and month: £5M a month for the whole estate in 2026.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Last year means the same calendar period, cut at the same day as the latest sales.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Designed for Direct Lake over a Fabric Lakehouse, ready by 06:00 daily. This build imports the synthetic files instead.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

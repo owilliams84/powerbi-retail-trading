@@ -1,0 +1,412 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vBlock2Guide",
+  "position": {
+    "x": 696,
+    "y": 140,
+    "z": 102,
+    "width": 400,
+    "height": 420,
+    "tabOrder": 102
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "On each page",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "01  Executive Summary",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The three cards show this month against target and last year, with a status icon and word.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Right-click a region or a department to drill through to its page.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick a channel to see its share; target figures go blank, as targets are set by store.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "02  Merchandise Performance",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The top 10 categories and top 50 SKUs are ranked by net sales in the current filters.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Bubble colour is margin status; the dashed line is the 40% target.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Reached by drill-through, only the department comes across; the month follows.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "03  Store & Channel Performance",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Stores furthest behind: the 10 lowest against target in the current filters.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The league table lists every store, weakest first; scroll for more.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#4F46E5",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Reached by drill-through, only the region comes across; the month follows.",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -43,6 +43,7 @@ From the design (`blueprint.json`, Sales vs Target by Region): London, South Eas
 | Theme stays Corporate Clean Indigo; theme file `name` corrected to `corporate-clean-indigo-theme.json`. | It must equal the file name or Desktop does not load the theme (validator error). |
 | Pages are 1440 × 900 (were 1280 × 720 blanks). | The approved mockup's canvas. |
 | Month slicers default to the latest complete month at build time (Oct 2026), synced across pages; regenerate to move it on. | Power BI has no "latest complete month" slicer default. The 13-month trends use a relative date filter and need no update. |
+| Two pages added in front, 2026-12-11: **About** (what the report answers, a card per page with a button to it, the data, how it was built) and **How to use** (getting around, filtering, each page's interactions, the colour key, a glossary). One more hidden helper, `About Data Coverage`, gives the data's date range and latest complete month. | A pilot of an About page and user guide for every portfolio report. The colour key and glossary are read from the measure descriptions at build time, the page contents from the visual titles, and the coverage line is a measure, so none of it is typed twice. Built by `etl/report_help.py`. |
 | Line-chart data labels on the last point only are not built. | Power BI cannot label only the last point of a series from generated PBIR; the value is on the KPI cards. |
 
 ## Power BI Authoring MCP EULA

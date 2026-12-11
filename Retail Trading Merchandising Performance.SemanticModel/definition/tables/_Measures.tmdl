@@ -396,6 +396,25 @@ table _Measures
 		lineageTag: 2d4a09e7-da53-4e22-81b3-2c2ec6a84f18
 		dataCategory: ImageUrl
 
+	/// Report helper: one line for the About page saying what period the data covers and which month is the latest complete one, worked out from the data so it never goes stale.
+	measure 'About Data Coverage' =
+			VAR _first = CALCULATE ( MIN ( FactSales[DateKey] ), REMOVEFILTERS () )
+			VAR _last = CALCULATE ( MAX ( FactSales[DateKey] ), REMOVEFILTERS () )
+			VAR _firstDate = DATE ( QUOTIENT ( _first, 10000 ), MOD ( QUOTIENT ( _first, 100 ), 100 ), MOD ( _first, 100 ) )
+			VAR _lastDate = DATE ( QUOTIENT ( _last, 10000 ), MOD ( QUOTIENT ( _last, 100 ), 100 ), MOD ( _last, 100 ) )
+			VAR _complete = CALCULATE ( MAX ( DimDate[MonthYearSort] ), DimDate[IsCompleteMonth] = TRUE (), DimDate[Date] <= _lastDate, REMOVEFILTERS () )
+			VAR _completeLabel = CALCULATE ( SELECTEDVALUE ( DimDate[MonthYear] ), DimDate[MonthYearSort] = _complete, REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        ISBLANK ( _last ),
+			        "No sales data loaded yet.",
+			        "Sales from " & FORMAT ( _firstDate, "d mmm yyyy" ) & " to " & FORMAT ( _lastDate, "d mmm yyyy" )
+			            & " · latest complete month " & _completeLabel
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 7d51fc9e-ec1c-42a2-9ab3-316203d9c641
+
 	/// Hidden placeholder column; the table exists only to hold measures.
 	column Column
 		dataType: string

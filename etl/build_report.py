@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import milestone_pbir as mp  # noqa: E402
+import report_help as rh  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "Retail Trading Merchandising Performance.Report"
@@ -31,7 +32,9 @@ mp.GOOD, mp.BAD = GOOD, BAD
 
 M = mp.Fields("_Measures")
 lit, colour, obj, column = mp.lit, mp.colour, mp.obj, mp.column
-PAGE_IDS = {"exec": "420b06b480645f2db969", "merch": "6bb1f82c45a0561db4c7", "store": "79e2808a4891524f9095"}
+# page order is this dict's order: About and How to use first, then the three report pages
+PAGE_IDS = {"about": "pgAbout", "guide": "pgGuide", "exec": "420b06b480645f2db969",
+            "merch": "6bb1f82c45a0561db4c7", "store": "79e2808a4891524f9095"}
 DEFAULT_MONTH = json.loads((ROOT / "design" / "answer_key.json").read_text(encoding="utf-8"))["monthLabel"]
 
 
@@ -193,8 +196,12 @@ def list_slicer(name: str, x: int, y: int, w: int, h: int, table: str, col: str,
 
 
 # ---- masthead -------------------------------------------------------------------------------
-def masthead(slug: str, title: str, ref: str, back: bool = False) -> list[dict]:
+def masthead(slug: str, title: str, ref: str, back: bool = False,
+             period_measure: str | None = "Selected Period Label", period_width: int = 420) -> list[dict]:
     extra = [mp.back_button(f"vBack{slug}", 896, 12, 104, 28, 75, fill=WHITE, text_colour=SECONDARY, outline=WHITE)] if back else []
+    if period_measure:   # 420 wide on report pages, clear of the slicers that start at x 452
+        extra.append(mp.dynamic_text(f"vPeriod{slug}", 18, 98, period_width, 28, 90, M.expr(period_measure),
+                                     size=10.0, color=MUTED))
     return extra + [
         mp.textbox(f"vBand{slug}", 0, 0, mp.CANVAS_W, 52, 50, [[{"text": "", "size": 6, "color": SECONDARY}]], background=SECONDARY),
         mp.textbox(f"vBrand{slug}", 16, 10, 520, 32, 60, [[{"text": "Retail Trading ", "size": 13, "color": WHITE, "bold": True},
@@ -202,7 +209,6 @@ def masthead(slug: str, title: str, ref: str, back: bool = False) -> list[dict]:
         mp.textbox(f"vRef{slug}", 1016, 14, 400, 24, 70, [[{"text": ref, "size": 8, "color": "#C7D2FE", "bold": True,
                                                            "family": "Consolas", "spacing": "2px", "align": "right"}]]),
         mp.textbox(f"vTitle{slug}", 16, 58, 600, 40, 80, [[{"text": title, "size": 20, "color": TEXT, "bold": True}]]),
-        mp.dynamic_text(f"vPeriod{slug}", 18, 98, 420, 28, 90, M.expr("Selected Period Label"), size=10.0, color=MUTED),
     ]
 
 
@@ -404,8 +410,87 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
+# ---- About and How to use -------------------------------------------------------------------
+# What each page's interactions are, written here beside the pages that create them: when an
+# interaction changes, change its line in the same edit.
+HOW_TO = {
+    "exec": ["The three cards show this month against target and last year, with a status icon and word.",
+             "Right-click a region or a department to drill through to its page.",
+             "Pick a channel to see its share; target figures go blank, as targets are set by store."],
+    "merch": ["The top 10 categories and top 50 SKUs are ranked by net sales in the current filters.",
+              "Bubble colour is margin status; the dashed line is the 40% target.",
+              "Reached by drill-through, only the department comes across; the month follows."],
+    "store": ["Stores furthest behind: the 10 lowest against target in the current filters.",
+              "The league table lists every store, weakest first; scroll for more.",
+              "Reached by drill-through, only the region comes across; the month follows."],
+}
+
+THEME = rh.Theme(text=TEXT, muted=MUTED, rule=RULE, card=WHITE, primary=PRIMARY, on_primary=WHITE,
+                 soft="#EEF2FF", good=GOOD, neutral=NEUTRAL, bad=BAD)
+
+REPORT = rh.ReportInfo(
+    purpose="",   # read from blueprint.json in main()
+    audience="",
+    data_notes=[
+        "Synthetic: every row comes from a seeded generator shaped to the design's KPIs. No real retailer, store, "
+        "product or customer is described.",
+        "Net sales are quantity times price less line discount, excluding VAT. Returns are negative lines on their "
+        "own transactions.",
+        "A basket is an order with positive net sales, so return-only transactions don't count.",
+        "Online and Click & Collect orders belong to the web store, in the Online region.",
+        "Targets are set by store and month: £5M a month for the whole estate in 2026.",
+        "Last year means the same calendar period, cut at the same day as the latest sales.",
+        "Designed for Direct Lake over a Fabric Lakehouse, ready by 06:00 daily. This build imports the synthetic "
+        "files instead.",
+    ],
+    built_from="Designed in Blueprint BI and built with Claude Code through the Power BI Modeling MCP. The model's "
+               "data, these pages and the checks are generated from Python, and every figure was compared with pandas.",
+    links=[("Read the case study", "https://www.milestonebi.com/retail-trading/"),
+           ("Source on GitHub", "https://github.com/owilliams84/powerbi-retail-trading")],
+    coverage_measure="About Data Coverage",
+    getting_around=[
+        "Use the page tabs, or the Open page buttons on About.",
+        "Right-click a region or a department on Executive Summary and choose Drill through.",
+        "After a drill, Back at the top of the page returns you. In Power BI Desktop, Ctrl+click buttons.",
+        "Hover a bar, point or cell for its details.",
+    ],
+    filtering=[
+        "Month picks one month and is shared by every page. The report opens on the latest complete month at the "
+        "time it was built.",
+        "Region is shared by Executive Summary and Store & Channel. Channel, Store format, Department and Season "
+        "apply to their own page. Click a button again to clear it.",
+        "The 13-month trends ignore the month, so they always show the last 13 complete months.",
+        "Targets exist by store and month only: with a channel, department or season picked, target figures are blank.",
+        "Click a bar or row to filter the rest of the page; click it again to clear.",
+    ],
+    colour_notes=[
+        "In tables, a tick, an exclamation mark or a cross goes with each colour, so status never depends on colour alone.",
+        "Green, amber and red only ever show status against a target, never size.",
+    ],
+)
+
+
+def help_pages(built: dict[str, tuple[dict, list[dict]]]) -> list[tuple[dict, list[dict]]]:
+    bp = json.loads((ROOT / "blueprint.json").read_text(encoding="utf-8"))
+    REPORT.purpose = bp["scope"]["purpose"]
+    REPORT.audience = bp["audience"]
+    by_title = {p["name"]: p for p in bp["pages"]}
+    pages = []
+    for i, key in enumerate(["exec", "merch", "store"], start=1):
+        pg, visuals = built[key]
+        spec = by_title[pg["displayName"]]
+        pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=f"{i:02d}", question=spec["purpose"],
+                                 audience=spec["audience"], visuals=rh.chart_titles(visuals), how_to=HOW_TO[key]))
+    measures = rh.measure_docs(ROOT / "Retail Trading Merchandising Performance.SemanticModel" / "definition" /
+                               "tables" / "_Measures.tmdl")
+    about = rh.about_page(mp, THEME, masthead, PAGE_IDS["about"], PAGE_IDS["guide"], REPORT, pages, M)
+    guide = rh.guide_page(mp, THEME, masthead, PAGE_IDS["guide"], REPORT, pages, measures)
+    return [about, guide]
+
+
 def main() -> None:
-    builds = [page_exec(), page_merch(), page_store()]
+    built = {"exec": page_exec(), "merch": page_merch(), "store": page_store()}
+    builds = help_pages(built) + list(built.values())
     for pid in PAGE_IDS.values():
         shutil.rmtree(PAGES / pid, ignore_errors=True)
     for pg, visuals in builds:
@@ -418,7 +503,7 @@ def main() -> None:
         print(f"  {pg['displayName']}: {len(visuals)} visuals")
     write_json(PAGES / "pages.json", {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
-        "pageOrder": list(PAGE_IDS.values()), "activePageName": PAGE_IDS["exec"]})
+        "pageOrder": list(PAGE_IDS.values()), "activePageName": PAGE_IDS["about"]})
     print(f"default month {DEFAULT_MONTH}")
 
 
