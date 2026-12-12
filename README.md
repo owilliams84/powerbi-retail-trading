@@ -40,7 +40,7 @@ Pages 02 and 03 are also drill-through targets from page 01 (by department and b
 Close Power BI Desktop first, then:
 
 ```powershell
-python -I etl\generate_synthetic_data.py      # 8.2m order lines into data\synthetic\ (seeded, about 75 s)
+python -I etl\generate_synthetic_data.py      # 8.3m order lines into data\synthetic\ (seeded, about 75 s)
 python -I etl\check_synthetic_data.py         # 20 integrity checks, and the reference totals
 python -I etl\point_model_at_synthetic.py     # split the fact file by year and point the tables at GitHub
 python -I design\answer_key.py                # every figure the pages show, from pandas
@@ -50,7 +50,7 @@ powerbi-report-author validate "Retail Trading Merchandising Performance.Report"
 
 Then open the `.pbip` and refresh. The tables read the committed files from raw.githubusercontent.com,
 so the model refreshes in Desktop and in the Power BI service with no gateway. The fact table is one
-partition per year, because GitHub refuses the full 115 MB file. To read your own copy instead, run
+partition per year, because GitHub refuses the full 117 MB file. To read your own copy instead, run
 `point_model_at_synthetic.py --local`, which points the tables at this checkout's `data\synthetic\`
 through a Power Query parameter, `SyntheticDataFolder`; `--placeholder` swaps in empty tables.
 
@@ -62,7 +62,7 @@ The month slicers open on the latest complete month at the time the pages were g
 - **Data:** 20 integrity checks on the generated files (grain, keys, amounts, target totals, the SCD2 store row).
 - **Model:** row count, total sales, baskets, units, cost and target, and month-weighted checksums over 47
   months, all equal to pandas to the penny.
-- **Pages:** every block of all three pages against `design/answer_key.json` for October 2026: the KPIs and their
+- **Pages:** every block of all three pages against `design/answer_key.json` for November 2026: the KPIs and their
   RAG, region order, departments, channels, top 10 categories, the scatter, top 50 SKUs, the bottom 10 stores and
   their ranks, the league table, the store format by channel cells and the 13-month trend.
 - **Rendering:** validated with `powerbi-report-author` and screenshot in Power BI Desktop; drill-through

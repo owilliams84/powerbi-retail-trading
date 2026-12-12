@@ -18,7 +18,7 @@ Close Power BI Desktop before running `point_model_at_synthetic.py`, then open t
 
 | File | Rows | Notes |
 |---|---|---|
-| `fact_sales_2023.csv.gz` to `fact_sales_2026.csv.gz` | 8,215,674 | Order lines, 1 Jan 2023 to 25 Nov 2026, one file per year. Returns are negative lines on their own return-only transactions |
+| `fact_sales_2023.csv.gz` to `fact_sales_2026.csv.gz` | 8,325,706 | Order lines, 1 Jan 2023 to 10 Dec 2026, one file per year. Returns are negative lines on their own return-only transactions |
 | `fact_sales_target.csv` | 1,173 | Store × month. Each 2026 month sums to £5,000,000; earlier years are deflated by 3.8% a year |
 | `dim_date.csv` | 1,461 | 1 Jan 2023 to 31 Dec 2026, contiguous |
 | `dim_store.csv` | 26 | 24 stores, the WEB online store, and a second SCD2 row for Leeds Briggate (North West to Midlands, 1 Jan 2025) |
@@ -35,7 +35,7 @@ Online and Click & Collect sit on the WEB store, and cost is the standard cost f
 - Gross margin is about 43% in full-price months, about 34% in the January and July sales, and Footwear runs lowest.
 - Average basket is about £41 to £44, falling to about £36 in sale months.
 - Online and Click & Collect grow faster than stores. In 2026 the new Coventry store, Manchester Arndale,
-  Croydon Whitgift, Leeds Briggate and Birmingham Bullring trail their targets the most (86% to 91%).
+  Croydon Whitgift, Leeds Briggate and Birmingham Bullring trail their targets the most (86% to 92%, January to November).
 
-The generator writes the whole fact table to `fact_sales.csv.gz` (115 MB). That file is over GitHub's 100 MB
+The generator writes the whole fact table to `fact_sales.csv.gz` (117 MB). That file is over GitHub's 100 MB
 limit, so it is not committed; `point_model_at_synthetic.py` splits it into the yearly files that are.

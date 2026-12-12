@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 
 SEED = 20261126
-AS_OF = date(2026, 11, 25)          # last day with sales: "yesterday" when this was generated
+AS_OF = date(2026, 12, 10)          # last day with sales: "yesterday" when this was generated
 START = date(2023, 1, 1)
 DATE_END = date(2026, 12, 31)       # the date table runs to the end of the current year
 CURRENT_YEAR = 2026
