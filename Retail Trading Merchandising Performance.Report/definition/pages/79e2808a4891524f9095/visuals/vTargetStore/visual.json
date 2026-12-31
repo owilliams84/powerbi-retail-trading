@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vTargetStore",
+  "position": {
+    "x": 24,
+    "y": 148,
+    "z": 400,
+    "width": 900,
+    "height": 296,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Panel Metrics"
+                    }
+                  },
+                  "Property": "Stores Against Target HTML"
+                }
+              },
+              "queryRef": "Panel Metrics.Stores Against Target HTML",
+              "nativeQueryRef": "Stores Against Target HTML"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #1F2937; } h1, h2, p { margin: 0; } h1 { font-size: 28px; line-height: 1.25; font-weight: 600; color: #1F2937; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { position: relative; padding: 12px 18px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #1F2937; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #6B7280; } .row { display: flex; align-items: center; height: 27px; font-size: 14px; } .row span { flex: 1; } .row span i { display: block; height: 14px; background: #C7C7CC; } .row b { text-align: right; font-weight: 600; color: #1F2937; } .fl { position: relative; height: 212px; } .fl i { position: absolute; display: flex; align-items: center; justify-content: center; width: calc(var(--r) * 2px); height: calc(var(--r) * 2px); margin: calc(var(--r) * -1px); border-radius: 50%; box-shadow: 0 0 0 1px #FFFFFF; font-size: 12px; font-style: normal; font-weight: 600; color: #FFFFFF; animation: run 1.4s cubic-bezier(.2,.7,.2,1) backwards; } @keyframes run { from { transform: translateX(calc(var(--x) * -1px)); opacity: 0; } } .fl .u { background: #B91C1C; } .fl .o { background: #4F46E5; } .goal { position: absolute; top: 0; height: 188px; border-left: 2px dashed #1F2937; } .goal b { position: absolute; top: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: #1F2937; white-space: nowrap; } .goal .r { left: 8px; } .goal .l { right: 10px; } .ax { position: absolute; top: 192px; width: 60px; margin-left: -30px; text-align: center; font-size: 13px; line-height: 18px; color: #6B7280; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "contentFormatting": [
+        {
+          "properties": {
+            "noDataMessage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No target for these choices.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Circles on one line, one for each store: left of the dashed line is behind target, right of it is ahead.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

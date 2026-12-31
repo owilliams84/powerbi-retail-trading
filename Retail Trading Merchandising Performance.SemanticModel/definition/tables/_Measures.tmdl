@@ -281,7 +281,7 @@ table _Measures
 		displayFolder: Report visuals
 		lineageTag: bec3a799-0123-492d-98ba-1cfd790e5183
 
-	/// Report helper: 1 for the store furthest behind target among the stores in the current filters. Kept 1 to 10 by a visual filter for Stores Furthest Behind Target.
+	/// Report helper: 1 for the store furthest behind target among the stores in the current filters.
 	measure 'Store Behind Target Rank' =
 			VAR _me = [Sales vs Target %]
 			RETURN

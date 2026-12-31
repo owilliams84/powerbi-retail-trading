@@ -22,6 +22,7 @@ ref table DimProduct
 ref table DimCustomer
 ref table DimChannel
 ref table _Measures
+ref table 'Panel Metrics'
 
 ref role 'Region - London'
 ref role 'Region - South East'

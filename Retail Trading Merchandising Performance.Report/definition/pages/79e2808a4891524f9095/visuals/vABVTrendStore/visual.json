@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vABVTrendStore",
   "position": {
-    "x": 728,
+    "x": 940,
     "y": 148,
     "z": 400,
-    "width": 688,
+    "width": 476,
     "height": 296,
     "tabOrder": 400
   },
