@@ -247,7 +247,7 @@
                     }
                   },
                   {
-                    "value": "Stores Furthest Behind Target",
+                    "value": "Every store against its target, on one line",
                     "textStyle": {
                       "fontSize": "9.5pt",
                       "color": "#1F2937"

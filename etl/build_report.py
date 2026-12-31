@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import html_panels  # noqa: E402
+import milestone_html  # noqa: E402
 import milestone_pbir as mp  # noqa: E402
 import report_help as rh  # noqa: E402
 
@@ -344,17 +346,13 @@ def page_store() -> tuple[dict, list[dict]]:
     v = masthead(s, "Store & Channel Performance", "03 / STORES & CHANNELS", back=True)
     v += [month_slicer(s, 626, 56, 170), region_slicer(s, 808, 56, 170),
           tile_slicer(f"vFormat{s}", 990, 60, 426, 72, "DimStore", "StoreFormat", 4, "STORE FORMAT")]
-    bot_q = {"queryState": {"Category": {"projections": [cat("DimStore", "StoreName")]},
-                            "Y": {"projections": [M.m("Sales vs Target %")]},
-                            "Tooltips": {"projections": [M.m("Sales Variance to Target")]}},
-             "sortDefinition": mp.sort_by(M.m("Sales vs Target %"), "Ascending")}
-    bot_obj = {"categoryAxis": mp.axis(maxMarginFactor=lit(40)), "valueAxis": [{"properties": {"show": lit(False), "showAxisTitle": lit(False)}}],
-               "labels": [{"properties": {"show": lit(True), "fontSize": lit(9.0), "color": colour(TEXT)}}],
-               "dataPoint": rag_fill("Sales vs Target RAG"), "y1AxisReferenceLine": ref_line(1.0, "Target")}
-    bottom = chart(f"vBehind{s}", "barChart", 24, 148, 688, 296, 400, "Stores Furthest Behind Target",
-                   "Bottom 10 stores by net sales as a share of target · dashed line = 100%", bot_q, bot_obj,
-                   filters=[M.range_filter(f"fBottom10{s}", "Store Behind Target Rank", 1, 10)])
-    abv = trend_line(f"vABVTrend{s}", 728, 148, 688, 296, "Average Basket Value Trend",
+    # Every store against its own target: markup, stylesheet and measure in html_panels.py.
+    target = milestone_html.html(
+        f"vTarget{s}", 24, 148, 900, 296, 400, html_panels.ENTITY, html_panels.TARGET_MEASURE, html_panels.CSS,
+        "Circles on one line, one for each store: left of the dashed line is behind target, right of it is ahead.",
+        "No target for these choices.")
+    target["visual"]["visualContainerObjects"]["border"] = obj(show=lit(True), color=colour(RULE), radius=lit(8))
+    abv = trend_line(f"vABVTrend{s}", 940, 148, 476, 296, "Average Basket Value Trend",
                      "Last 13 complete months · ignores the month slicer · dotted line = £42 target",
                      [("Average Basket Value", PRIMARY, "solid", 3.0), ("Average Basket Value PY", GREY, "dashed", 2.0),
                       ("Average Basket Value Target", SECONDARY, "dotted", 2.0)])
@@ -386,9 +384,11 @@ def page_store() -> tuple[dict, list[dict]]:
     lg_obj["values"].append(rag_icon("Sales vs Target RAG", "Sales vs Target Status"))
     league = chart(f"vLeague{s}", "pivotTable", 24, 704, 1392, 172, 430, "Store League Table",
                    "Every store, weakest against target first · scroll for more", lg_q, lg_obj)
-    v += [bottom, abv, fmt, reg, league]
+    v += [target, abv, fmt, reg, league]
     pg = mp.page(PAGE_IDS["store"], "Store & Channel Performance")
-    pg["visualInteractions"] = [{"source": f"vMonth{s}", "target": abv["name"], "type": "NoFilter"}]
+    pg["visualInteractions"] = [{"source": f"vMonth{s}", "target": abv["name"], "type": "NoFilter"},
+                                # targets have no channel, so a click on a channel would blank the panel
+                                {"source": fmt["name"], "target": target["name"], "type": "NoFilter"}]
     drill(pg, "Store", "DimStore", "Region")
     return pg, v
 
@@ -420,7 +420,7 @@ HOW_TO = {
     "merch": ["The top 10 categories and top 50 SKUs are ranked by net sales in the current filters.",
               "Bubble colour is margin status; the dashed line is the 40% target.",
               "Reached by drill-through, only the department comes across; the month follows."],
-    "store": ["Stores furthest behind: the 10 lowest against target in the current filters.",
+    "store": ["Each circle is a store, sized by its sales. Hover for the figures.",
               "The league table lists every store, weakest first; scroll for more.",
               "Reached by drill-through, only the region comes across; the month follows."],
 }
@@ -480,7 +480,7 @@ def help_pages(built: dict[str, tuple[dict, list[dict]]]) -> list[tuple[dict, li
         pg, visuals = built[key]
         spec = by_title[pg["displayName"]]
         pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=f"{i:02d}", question=spec["purpose"],
-                                 audience=spec["audience"], visuals=rh.chart_titles(visuals), how_to=HOW_TO[key]))
+                                 audience=spec["audience"], visuals=(["Every store against its target, on one line"] if key == "store" else []) + rh.chart_titles(visuals), how_to=HOW_TO[key]))
     measures = rh.measure_docs(ROOT / "Retail Trading Merchandising Performance.SemanticModel" / "definition" /
                                "tables" / "_Measures.tmdl")
     about = rh.about_page(mp, THEME, masthead, PAGE_IDS["about"], PAGE_IDS["guide"], REPORT, pages, M)

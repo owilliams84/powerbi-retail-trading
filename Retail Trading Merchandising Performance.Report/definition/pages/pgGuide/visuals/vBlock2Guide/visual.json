@@ -346,7 +346,7 @@
                     }
                   },
                   {
-                    "value": "Stores furthest behind: the 10 lowest against target in the current filters.",
+                    "value": "Each circle is a store, sized by its sales. Hover for the figures.",
                     "textStyle": {
                       "fontSize": "9.0pt",
                       "color": "#1F2937"

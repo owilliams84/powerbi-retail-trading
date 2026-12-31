@@ -49,6 +49,11 @@
       "source": "vMonthStore",
       "target": "vABVTrendStore",
       "type": "NoFilter"
+    },
+    {
+      "source": "vFormatChannelStore",
+      "target": "vTargetStore",
+      "type": "NoFilter"
     }
   ],
   "filterConfig": {
